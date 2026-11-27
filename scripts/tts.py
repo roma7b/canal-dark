@@ -19,7 +19,8 @@ import sys
 from pathlib import Path
 
 VOICE = os.environ.get("ELEVEN_VOICE", "4XmhZ74tBbUVCXIYNMMo")  # default: Leonardo (pt-BR). Vai Bem uses Jenifer: GOkMqfyKMLVUcYfO2WbB (stability 0.5, style 0.15)
-MODEL = "eleven_multilingual_v2"
+MODEL = os.environ.get("ELEVEN_MODEL", "eleven_multilingual_v2")
+LANG = os.environ.get("ELEVEN_LANG", "pt")  # "en" for English videos
 SETTINGS = {
     "stability": float(os.environ.get("ELEVEN_STABILITY", 0.45)),
     "similarity_boost": 0.75,
@@ -80,7 +81,7 @@ def main():
     lines = text.split("\n")
     if os.environ.get("ELEVEN_MODE", "lines") == "full":
         # whole script in one request: most natural flow, but long texts can drift at the end
-        data = call({"text": text, "model_id": MODEL, "voice_settings": SETTINGS, "language_code": "pt", "seed": 7}, "mp3_44100_128")
+        data = call({"text": text, "model_id": MODEL, "voice_settings": SETTINGS, "language_code": LANG, "seed": 7}, "mp3_44100_128")
         (d / "narracao.mp3").write_bytes(base64.b64decode(data["audio_base64"]))
         words = words_from_alignment(text, data["alignment"])
         (d / "narracao-words.json").write_text(json.dumps(words, ensure_ascii=False, indent=0), encoding="utf-8")
@@ -90,7 +91,7 @@ def main():
     # generations drift and turn robotic towards the end; short ones stay natural.
     pcm, words = bytearray(), []
     for i, line in enumerate(lines):
-        payload = {"text": line, "model_id": MODEL, "voice_settings": SETTINGS, "language_code": "pt", "seed": 7}
+        payload = {"text": line, "model_id": MODEL, "voice_settings": SETTINGS, "language_code": LANG, "seed": 7}
         if i > 0:
             payload["previous_text"] = lines[i - 1]
         if i + 1 < len(lines):

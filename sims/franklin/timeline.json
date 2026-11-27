@@ -1,0 +1,16 @@
+{
+  "duration": 62.4,
+  "voice": "sims/franklin/narracao-fit.wav",
+  "words": "sims/franklin/narracao-fit-words.json",
+  "accent": ["thousand", "nobody", "hundred", "joke", "seriously", "rule", "five", "percent", "dies", "mismanaged", "behind", "century", "clock", "beget", "offspring", "curves", "six", "million", "dollars"],
+  "shots": [
+    {"id": "square", "from": [0, null]},
+    {"id": "paris", "from": [1, null]},
+    {"id": "book", "from": [2, null]},
+    {"id": "parisLaugh", "from": [3, null]},
+    {"id": "study", "from": [3, "franklin"]},
+    {"id": "square", "from": [5, null]},
+    {"id": "chart", "from": [11, null]},
+    {"id": "finale", "from": [13, null]}
+  ]
+}
