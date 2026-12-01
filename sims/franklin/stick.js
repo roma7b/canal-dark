@@ -31,13 +31,14 @@ export const LOOKS = {
   nb2: {coat: '#8a62a8', dark: '#694884', dress: true, hat: 'cloche', hatColor: '#e0b84a'},
   clerk30: {coat: '#3d4250', dark: '#2b2f3a', hairStyle: 'short', hair: '#2a1d16', tie: '#c0392b', glasses: true},
   gran: {coat: '#5b8fc9', dark: '#41709f', hairStyle: 'bun', hair: '#dcd7cf', glasses: true, buttons: '#f4ecd8'},
+  teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
 };
 
-export function createChar(THREE, lookName) {
+export function createChar(THREE, lookName, res = 1) {
   const L = LOOKS[lookName];
   const cv = document.createElement('canvas');
-  cv.width = W;
-  cv.height = H;
+  cv.width = W * res;
+  cv.height = H * res;
   const c = cv.getContext('2d');
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -516,6 +517,7 @@ export function createChar(THREE, lookName) {
   };
 
   const draw = (s = {}) => {
+    c.setTransform(res, 0, 0, res, 0, 0);
     c.clearRect(0, 0, W, H);
     c.save();
     c.translate(CX, FEET);
