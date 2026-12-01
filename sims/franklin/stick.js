@@ -24,6 +24,13 @@ export const LOOKS = {
   jobs: {coat: '#b08a5a', dark: '#8a6a40', hairStyle: 'long', hair: '#2a1d16', beard: '#2a1d16'},
   woz: {coat: '#3f6fa8', dark: '#2f5583', hairStyle: 'short', hair: '#3a2a20', beard: '#3a2a20', glasses: true},
   bishop: {coat: '#7b3fa0', dark: '#5a2c78', hat: 'mitre', hatColor: '#f4f1ea', dress: true, trim: '#e8c75a'},
+  // mailhouse (own profile): a 1920s family, their neighbours, a Sears clerk, today's homeowner
+  dad20: {coat: '#ece6d6', dark: '#c9c0aa', vest: '#6b4a32', hat: 'cap', hatColor: '#6e5c48', mustache: '#5a3a22'},
+  mom20: {coat: '#d06d7a', dark: '#a8505c', dress: true, hairStyle: 'bun', hair: '#7a4a2a', apron: '#f6efe0'},
+  nb1: {coat: '#7c8f4e', dark: '#5d6d38', hat: 'fedora', hatColor: '#4a3f36', mustache: '#3a2a20', tie: '#8a3a2a'},
+  nb2: {coat: '#8a62a8', dark: '#694884', dress: true, hat: 'cloche', hatColor: '#e0b84a'},
+  clerk30: {coat: '#3d4250', dark: '#2b2f3a', hairStyle: 'short', hair: '#2a1d16', tie: '#c0392b', glasses: true},
+  gran: {coat: '#5b8fc9', dark: '#41709f', hairStyle: 'bun', hair: '#dcd7cf', glasses: true, buttons: '#f4ecd8'},
 };
 
 export function createChar(THREE, lookName) {
@@ -210,6 +217,57 @@ export function createChar(THREE, lookName) {
       blob(8, -68, 18, 13, '#ffffff', 5);
     } else if (kind === 'finger') {
       stroke([[0, 0], [side * 2, -36]], 9);
+    } else if (kind === 'mug') {
+      c.rotate(side * 0.1);
+      c.fillStyle = '#e05a47';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-24, -54, 48, 60, 8);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.arc(side * 30, -24, 14, -Math.PI / 2, Math.PI / 2, side < 0);
+      c.stroke();
+      c.fillStyle = '#ffffff';
+      c.fillRect(-14, -40, 28, 8);
+    } else if (kind === 'letter') {
+      c.rotate(side * 0.2 + rad(ang * 0.3));
+      c.fillStyle = '#fbf3df';
+      c.strokeStyle = INK;
+      c.lineWidth = 5;
+      c.beginPath();
+      c.roundRect(-40, -30, 80, 54, 4);
+      c.fill();
+      c.stroke();
+      stroke([[-40, -30], [0, 0], [40, -30]], 4);
+      c.fillStyle = '#d64545';
+      c.fillRect(20, -24, 14, 16);
+    } else if (kind === 'hammer') {
+      c.rotate(-side * 0.6 + rad(ang * 0.4));
+      stroke([[0, 20], [0, -70]], 12, '#9a6532');
+      stroke([[0, 20], [0, -70]], 4, INK);
+      c.fillStyle = '#5a5f6e';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-30, -92, 60, 26, 6);
+      c.fill();
+      c.stroke();
+    } else if (kind === 'flashlight') {
+      c.rotate(-side * 1.2);
+      c.fillStyle = '#d64545';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-14, -70, 28, 80, 6);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#fff6c4';
+      c.beginPath();
+      c.roundRect(-20, -86, 40, 20, 5);
+      c.fill();
+      c.stroke();
     }
     c.restore();
   };
@@ -294,6 +352,37 @@ export function createChar(THREE, lookName) {
       c.stroke();
       stroke([[hx, hy - 200], [hx, hy - 100]], 10, '#e8b53a');
       stroke([[hx - 28, hy - 160], [hx + 28, hy - 160]], 10, '#e8b53a');
+    } else if (L.hat === 'fedora') {
+      c.fillStyle = col;
+      c.strokeStyle = INK;
+      c.lineWidth = 9;
+      c.beginPath();
+      c.ellipse(hx, hy - 80, 160, 26, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.moveTo(hx - 96, hy - 84);
+      c.lineTo(hx - 84, hy - 170);
+      c.quadraticCurveTo(hx, hy - 150, hx + 84, hy - 170);
+      c.lineTo(hx + 96, hy - 84);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      stroke([[hx - 92, hy - 104], [hx + 92, hy - 104]], 14, '#2b2d42');
+    } else if (L.hat === 'cloche') {
+      c.fillStyle = col;
+      c.strokeStyle = INK;
+      c.lineWidth = 9;
+      c.beginPath();
+      c.ellipse(hx, hy - 40, 132, 104, 0, Math.PI * 1.02, Math.PI * 1.98);
+      c.quadraticCurveTo(hx + 140, hy - 10, hx + 120, hy + 10);
+      c.quadraticCurveTo(hx, hy - 50, hx - 120, hy + 10);
+      c.quadraticCurveTo(hx - 140, hy - 10, hx - 131, hy - 58);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      stroke([[hx - 118, hy - 60], [hx + 118, hy - 60]], 12, '#c0392b');
+      blob(hx + 84, hy - 70, 20, 16, '#f4ecd8', 6);
     } else if (L.hat === 'beanie') {
       c.fillStyle = col;
       c.strokeStyle = INK;
