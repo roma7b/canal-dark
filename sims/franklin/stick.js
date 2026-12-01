@@ -18,6 +18,7 @@ export const LOOKS = {
   hoodie: {coat: '#e05a47', dark: '#b8402f', hairStyle: 'bun', hair: '#5a3a22', hoodie: true},
   tee: {coat: '#3aa76d', dark: '#2a7d50', hat: 'beanie', hatColor: '#2b2d42'},
   tourist: {coat: '#f2b134', dark: '#c98d1c', hat: 'capB', hatColor: '#3557a6'},
+  bishop: {coat: '#7b3fa0', dark: '#5a2c78', hat: 'mitre', hatColor: '#f4f1ea', dress: true, trim: '#e8c75a'},
 };
 
 export function createChar(THREE, lookName) {
@@ -155,6 +156,20 @@ export function createChar(THREE, lookName) {
       c.stroke();
       c.fillStyle = '#9fd3ff';
       c.fillRect(-12, -27, 24, 44);
+    } else if (kind === 'beer') {
+      c.rotate(side * 0.1);
+      c.fillStyle = '#f2b134';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-26, -62, 52, 72, 8);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.arc(side * 34, -26, 16, -Math.PI / 2, Math.PI / 2, side < 0);
+      c.stroke();
+      blob(-14, -64, 16, 12, '#ffffff', 5);
+      blob(8, -68, 18, 13, '#ffffff', 5);
     } else if (kind === 'finger') {
       stroke([[0, 0], [side * 2, -36]], 9);
     }
@@ -211,6 +226,19 @@ export function createChar(THREE, lookName) {
       c.stroke();
       stroke([[hx - 40, hy + 112], [hx - 70, hy + 150]], 7, '#d64545');
       stroke([[hx + 40, hy + 112], [hx + 70, hy + 150]], 7, '#d64545');
+    } else if (L.hat === 'mitre') {
+      c.fillStyle = col;
+      c.strokeStyle = INK;
+      c.lineWidth = 9;
+      c.beginPath();
+      c.moveTo(hx - 92, hy - 70);
+      c.quadraticCurveTo(hx - 100, hy - 170, hx, hy - 236);
+      c.quadraticCurveTo(hx + 100, hy - 170, hx + 92, hy - 70);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      stroke([[hx, hy - 200], [hx, hy - 100]], 10, '#e8b53a');
+      stroke([[hx - 28, hy - 160], [hx + 28, hy - 160]], 10, '#e8b53a');
     } else if (L.hat === 'beanie') {
       c.fillStyle = col;
       c.strokeStyle = INK;

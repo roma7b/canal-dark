@@ -1,0 +1,6 @@
+{
+  "duration": 66.4,
+  "voice": "sims/europa/narracao-fit.wav",
+  "words": "sims/europa/narracao-fit-words.json",
+  "accent": ["ukraine", "elbrus", "crowded", "emptiest", "four", "fjord", "half", "ninety", "quarter", "richest", "free", "two", "bishop", "government", "oldest", "unesco", "beer", "castle", "bunkers", "snakes", "real", "next"]
+}
