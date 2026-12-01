@@ -19,6 +19,10 @@ export const LOOKS = {
   tee: {coat: '#3aa76d', dark: '#2a7d50', hat: 'beanie', hatColor: '#2b2d42'},
   tourist: {coat: '#f2b134', dark: '#c98d1c', hat: 'capB', hatColor: '#3557a6'},
   cowboy: {coat: '#c0392b', dark: '#962d22', hat: 'cowboy', hatColor: '#8a5a2b', vest: '#5a3a22'},
+  wayne: {coat: '#7a5230', dark: '#5a3a22', hairStyle: 'short', hair: '#4a3426', glasses: true, mustache: '#4a3426', tie: '#2f5d8a'},
+  wayneOld: {coat: '#5d6b7a', dark: '#46525e', hairStyle: 'short', hair: '#d8d3ca', glasses: true, mustache: '#e9e5dd'},
+  jobs: {coat: '#b08a5a', dark: '#8a6a40', hairStyle: 'long', hair: '#2a1d16', beard: '#2a1d16'},
+  woz: {coat: '#3f6fa8', dark: '#2f5583', hairStyle: 'short', hair: '#3a2a20', beard: '#3a2a20', glasses: true},
   bishop: {coat: '#7b3fa0', dark: '#5a2c78', hat: 'mitre', hatColor: '#f4f1ea', dress: true, trim: '#e8c75a'},
 };
 
@@ -157,6 +161,39 @@ export function createChar(THREE, lookName) {
       c.stroke();
       c.fillStyle = '#9fd3ff';
       c.fillRect(-12, -27, 24, 44);
+    } else if (kind === 'cash') {
+      c.rotate(side * 0.15);
+      for (let i = 0; i < 4; i++) {
+        c.fillStyle = i % 2 ? '#7fc47a' : '#9ad694';
+        c.strokeStyle = INK;
+        c.lineWidth = 5;
+        c.beginPath();
+        c.roundRect(-46 + (i % 2) * 5, -34 - i * 12, 92, 40, 5);
+        c.fill();
+        c.stroke();
+      }
+      c.font = '900 30px Inter';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = '#1f5e2a';
+      c.fillText('$', 2, -54);
+    } else if (kind === 'cert') {
+      c.rotate(side * 0.12);
+      c.fillStyle = '#fff6d8';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-52, -78, 104, 80, 6);
+      c.fill();
+      c.stroke();
+      c.strokeStyle = '#c9a227';
+      c.lineWidth = 4;
+      c.strokeRect(-44, -70, 88, 64);
+      c.font = '900 34px Inter';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = INK;
+      c.fillText('10%', 0, -38);
     } else if (kind === 'beer') {
       c.rotate(side * 0.1);
       c.fillStyle = '#f2b134';
@@ -506,8 +543,9 @@ export function createChar(THREE, lookName) {
     if (L.hairStyle === 'franklin') {
       for (const sd of [-1, 1]) blob(hx + sd * 104, hy + 52, 40, 78, L.hair, 8, sd * -0.15);
     }
+    if (L.hairStyle === 'long') blob(hx, hy + 34, 142, 150, L.hair, 9);
     blob(hx, hy, 122, 118, HEAD, 12);
-    if (L.hairStyle === 'short' || L.hairStyle === 'bun') {
+    if (L.hairStyle === 'short' || L.hairStyle === 'bun' || L.hairStyle === 'long') {
       c.save();
       c.beginPath();
       c.ellipse(hx, hy, 122, 118, 0, 0, Math.PI * 2);
@@ -544,7 +582,40 @@ export function createChar(THREE, lookName) {
       }
       stroke([[hx - 70, hy - 76], [hx + 70, hy - 76]], 5, '#c9c2b4');
     }
+    if (L.beard) {
+      c.save();
+      c.beginPath();
+      c.ellipse(hx, hy, 122, 118, 0, 0, Math.PI * 2);
+      c.clip();
+      c.fillStyle = L.beard;
+      c.beginPath();
+      c.moveTo(hx - 130, hy + 4);
+      c.lineTo(hx - 100, hy + 4);
+      c.quadraticCurveTo(hx - 84, hy + 92, hx, hy + 96);
+      c.quadraticCurveTo(hx + 84, hy + 92, hx + 100, hy + 4);
+      c.lineTo(hx + 130, hy + 4);
+      c.lineTo(hx + 130, hy + 130);
+      c.lineTo(hx - 130, hy + 130);
+      c.closePath();
+      c.fill();
+      c.restore();
+      blob(hx, hy, 122, 118, null, 12);
+    }
     face(s, hx, hy);
+    if (L.mustache || L.beard) {
+      const mc = L.mustache || L.beard, my = hy + 46 + (s.lookY || 0) * 4, mx = hx + (s.lookX || 0) * 8;
+      c.fillStyle = mc;
+      c.strokeStyle = INK;
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(mx - 44, my + 10);
+      c.quadraticCurveTo(mx - 24, my - 12, mx, my - 2);
+      c.quadraticCurveTo(mx + 24, my - 12, mx + 44, my + 10);
+      c.quadraticCurveTo(mx, my + 4, mx - 44, my + 10);
+      c.closePath();
+      c.fill();
+      c.stroke();
+    }
     if (L.hat) hatOn(hx, hy);
     c.restore();
     c.restore();
