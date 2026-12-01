@@ -18,6 +18,7 @@ export const LOOKS = {
   hoodie: {coat: '#e05a47', dark: '#b8402f', hairStyle: 'bun', hair: '#5a3a22', hoodie: true},
   tee: {coat: '#3aa76d', dark: '#2a7d50', hat: 'beanie', hatColor: '#2b2d42'},
   tourist: {coat: '#f2b134', dark: '#c98d1c', hat: 'capB', hatColor: '#3557a6'},
+  cowboy: {coat: '#c0392b', dark: '#962d22', hat: 'cowboy', hatColor: '#8a5a2b', vest: '#5a3a22'},
   bishop: {coat: '#7b3fa0', dark: '#5a2c78', hat: 'mitre', hatColor: '#f4f1ea', dress: true, trim: '#e8c75a'},
 };
 
@@ -226,6 +227,23 @@ export function createChar(THREE, lookName) {
       c.stroke();
       stroke([[hx - 40, hy + 112], [hx - 70, hy + 150]], 7, '#d64545');
       stroke([[hx + 40, hy + 112], [hx + 70, hy + 150]], 7, '#d64545');
+    } else if (L.hat === 'cowboy') {
+      c.fillStyle = col;
+      c.strokeStyle = INK;
+      c.lineWidth = 9;
+      c.beginPath();
+      c.ellipse(hx, hy - 78, 176, 30, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.moveTo(hx - 92, hy - 84);
+      c.quadraticCurveTo(hx - 100, hy - 190, hx - 30, hy - 176);
+      c.quadraticCurveTo(hx, hy - 150, hx + 30, hy - 176);
+      c.quadraticCurveTo(hx + 100, hy - 190, hx + 92, hy - 84);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      stroke([[hx - 88, hy - 104], [hx + 88, hy - 104]], 12, '#2b2d42');
     } else if (L.hat === 'mitre') {
       c.fillStyle = col;
       c.strokeStyle = INK;
