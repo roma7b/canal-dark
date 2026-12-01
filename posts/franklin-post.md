@@ -1,6 +1,6 @@
 # Post: Franklin's 200-year joke (pilot, English, Facebook Reels)
 
-File: `videos/franklin-piloto.mp4` (1080×1920, 62 s, 30 fps, −14 LUFS)
+File: `videos/franklin-piloto.mp4` (1080×1920, 62 s, 30 fps, −14 LUFS) | Cover: `posts/capa-franklin.png`
 
 ## Caption (Facebook Reels)
 
