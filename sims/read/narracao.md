@@ -11,12 +11,14 @@ For decades, he worked at a gas station, then as a janitor at a department store
 He drove a used Toyota, cut his own firewood, and almost never spent a dime.
 Nobody in town had any idea he had money.
 Then in twenty fourteen, he died at ninety two, and his lawyer opened the will.
+Two million went to friends, caregivers and his stepchildren.
+Then came the part nobody expected.
 Four point eight million dollars to the local hospital.
 One point two million to the town library.
 The biggest gifts either of them had ever received.
 So where does a janitor get eight million dollars?
 Every day, he read the Wall Street Journal and bought small pieces of companies he understood.
-Boring ones, that paid him a little cash every year. And every dollar they paid, he used to buy more.
+Boring ones. No tech, no get rich quick. They paid him a little cash every year, and every dollar they paid, he used to buy more.
 He almost never sold. By the end, he owned pieces of ninety five companies.
 No lottery. No inheritance. Just a janitor's paycheck, left alone long enough to become eight million dollars.
 ```
@@ -32,6 +34,7 @@ No lottery. No inheritance. Just a janitor's paycheck, left alone long enough to
 | Died June 2014 at 92; estate nearly $8 million | Wikipedia, Boston Globe |
 | $4.8 million to Brattleboro Memorial Hospital, $1.2 million to Brooks Memorial Library, the largest gifts either had received | Wikipedia, Boston Globe |
 | Read the Wall Street Journal; bought dividend-paying blue chips he understood (e.g. P&G, J&J), avoided tech, reinvested dividends, held long term | IOL (AP), Nasdaq/Motley Fool, Ritholtz, MoneySense |
+| About $2 million of the estate went to stepchildren, caregivers and friends | Wikipedia |
 | Owned at least 95 companies at his death | Nasdaq, Ritholtz, Wikipedia |
 
 Kept out because sources disagree: how many years at each job; the safe deposit box of certificates.

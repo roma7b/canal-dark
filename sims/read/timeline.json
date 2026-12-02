@@ -1,0 +1,6 @@
+{
+  "duration": 62.0,
+  "voice": "sims/read/narracao-fit.wav",
+  "words": "sims/read/narracao-fit-words.json",
+  "accent": ["pins", "eight", "million", "dollars", "dime", "nobody", "money", "will", "expected", "hospital", "library", "biggest", "janitor", "journal", "boring", "tech", "cash", "more", "sold", "ninety", "lottery", "inheritance", "paycheck"]
+}
