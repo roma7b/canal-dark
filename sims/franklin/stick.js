@@ -31,6 +31,21 @@ export const LOOKS = {
   nb2: {coat: '#8a62a8', dark: '#694884', dress: true, hat: 'cloche', hatColor: '#e0b84a'},
   clerk30: {coat: '#3d4250', dark: '#2b2f3a', hairStyle: 'short', hair: '#2a1d16', tie: '#c0392b', glasses: true},
   gran: {coat: '#5b8fc9', dark: '#41709f', hairStyle: 'bun', hair: '#dcd7cf', glasses: true, buttons: '#f4ecd8'},
+  // winton (own profile): the rescuer young and old, his wife, a TV host, refugee kids and adults, a 1988 audience
+  winton: {coat: '#2e3440', dark: '#1f242d', hairStyle: 'short', hair: '#2a1d16', tie: '#c0392b', buttons: '#8a8f9a'},
+  wintonOld: {coat: '#4a4f5c', dark: '#363a44', hairStyle: 'short', hair: '#ece8e0', glasses: true, tie: '#3f6fa8'},
+  grete: {coat: '#8a5a7a', dark: '#6b4260', dress: true, hairStyle: 'bun', hair: '#cfc8bd', glasses: true},
+  host: {coat: '#d64545', dark: '#a83232', hairStyle: 'short', hair: '#e8c06a', buttons: '#f4ecd8'},
+  kid1: {coat: '#7a6a5a', dark: '#5a4a3a', hat: 'cap', hatColor: '#4a4f5c'},
+  kid2: {coat: '#b04a5a', dark: '#86344f', dress: true, hairStyle: 'bun', hair: '#5a3a22'},
+  kid3: {coat: '#3f6f5a', dark: '#2a4f40', hat: 'beanie', hatColor: '#c0392b'},
+  kid4: {coat: '#c9a46a', dark: '#a8844a', dress: true, hairStyle: 'long', hair: '#c98a3a'},
+  refA: {coat: '#5a5f6e', dark: '#43474f', hat: 'fedora', hatColor: '#3a3a3a', mustache: '#3a2a20'},
+  refB: {coat: '#6b4f5a', dark: '#4f3a42', dress: true, hat: 'bonnet', hatColor: '#8a7a6a'},
+  aud1: {coat: '#3f6fa8', dark: '#2f5583', hairStyle: 'short', hair: '#bdb6aa', glasses: true},
+  aud2: {coat: '#c96a5a', dark: '#a04a3a', dress: true, hairStyle: 'bun', hair: '#8a6a4a'},
+  aud3: {coat: '#3aa76d', dark: '#2a7d50', hairStyle: 'short', hair: '#d8d3ca', mustache: '#d8d3ca'},
+  aud4: {coat: '#8a62a8', dark: '#694884', hairStyle: 'long', hair: '#d9d4cc', glasses: true},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
 };
 
@@ -218,6 +233,31 @@ export function createChar(THREE, lookName, res = 1) {
       blob(8, -68, 18, 13, '#ffffff', 5);
     } else if (kind === 'finger') {
       stroke([[0, 0], [side * 2, -36]], 9);
+    } else if (kind === 'suitcase') {
+      c.fillStyle = '#8a5a2b';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-44, 14, 88, 64, 8);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.arc(0, 14, 14, Math.PI, 0);
+      c.stroke();
+      c.fillStyle = '#e8b53a';
+      c.fillRect(-30, 40, 10, 10);
+      c.fillRect(20, 40, 10, 10);
+    } else if (kind === 'stamp') {
+      c.rotate(side * 0.1);
+      stroke([[0, 0], [0, -40]], 14, '#7a4a2a');
+      blob(0, -48, 16, 14, '#7a4a2a', 6);
+      c.fillStyle = '#c0392b';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-30, 0, 60, 22, 4);
+      c.fill();
+      c.stroke();
     } else if (kind === 'mug') {
       c.rotate(side * 0.1);
       c.fillStyle = '#e05a47';
@@ -503,6 +543,18 @@ export function createChar(THREE, lookName, res = 1) {
       c.quadraticCurveTo(mx, my + 16, mx + 20, my + 2);
       c.stroke();
     }
+    if (s.tear) {
+      const tx = hx - ex + lx + 8, ty = ey + 30 + (s.tear > 1 ? 0 : 0);
+      c.fillStyle = '#7fd4ff';
+      c.strokeStyle = INK;
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(tx, ty);
+      c.quadraticCurveTo(tx + 16, ty + 30, tx, ty + 36);
+      c.quadraticCurveTo(tx - 16, ty + 30, tx, ty);
+      c.fill();
+      c.stroke();
+    }
     if (e === 'worried' || s.sweat) {
       c.fillStyle = '#7fd4ff';
       c.strokeStyle = INK;
@@ -623,7 +675,7 @@ export function createChar(THREE, lookName, res = 1) {
 
     const aL = s.armL || [14, 6], aR = s.armR || [14, 6];
     arm(-1, aL[0], aL[1], s.propL);
-    arm(1, aR[0], aR[1], s.propR);
+    if (!s.shh) arm(1, aR[0], aR[1], s.propR);
 
     // head (tilts around the neck)
     const hx = CX + (s.lookX || 0) * 6, hy = 196 + (s.headY || 0);
@@ -708,6 +760,14 @@ export function createChar(THREE, lookName, res = 1) {
       c.stroke();
     }
     if (L.hat) hatOn(hx, hy);
+    if (s.shh) {
+      // finger on the lips, drawn over the face
+      const fx = hx + (s.lookX || 0) * 8 + 6, fy = hy + 54;
+      stroke([[CX + 64, 362], [fx + 46, fy + 96], [fx + 4, fy + 70]], 11);
+      stroke([[fx + 4, fy + 70], [fx, fy - 28]], 15);
+      stroke([[fx + 4, fy + 70], [fx, fy - 28]], 7, HEAD);
+      blob(fx + 6, fy + 72, 14, 14, INK, 0);
+    }
     c.restore();
     c.restore();
     tex.needsUpdate = true;
