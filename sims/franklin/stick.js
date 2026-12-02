@@ -49,6 +49,12 @@ export const LOOKS = {
   // gimli (own profile): the two pilots of Flight 143
   captain: {coat: '#f4f4f4', dark: '#d2d2d2', hat: 'pilot', hatColor: '#1f2a44', mustache: '#6b4a32', tie: '#1d1b2e'},
   fo: {coat: '#f4f4f4', dark: '#d2d2d2', hat: 'pilot', hatColor: '#1f2a44', tie: '#1d1b2e', glasses: true},
+  // petrov (own profile): Soviet duty officers in the bunker, and Petrov old
+  petrov: {coat: '#5a6b3a', dark: '#46552c', hat: 'pilot', hatColor: '#4f5f34', band: '#c0392b', tie: '#3a3f2a'},
+  petrovOld: {coat: '#6b6f7a', dark: '#50545e', hairStyle: 'short', hair: '#e2ddd4', glasses: true},
+  sold1: {coat: '#5a6b3a', dark: '#46552c', hairStyle: 'short', hair: '#3a2a20', tie: '#3a3f2a'},
+  sold2: {coat: '#5a6b3a', dark: '#46552c', hat: 'pilot', hatColor: '#4f5f34', band: '#c0392b', mustache: '#3a2a20', tie: '#3a3f2a', glasses: true},
+  sold3: {coat: '#5a6b3a', dark: '#46552c', hairStyle: 'short', hair: '#8a6a4a', tie: '#3a3f2a'},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
 };
 
@@ -261,6 +267,17 @@ export function createChar(THREE, lookName, res = 1) {
       c.roundRect(-30, 0, 60, 22, 4);
       c.fill();
       c.stroke();
+    } else if (kind === 'receiver') {
+      c.rotate(side * 0.25);
+      c.fillStyle = '#2b2d42';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-11, -58, 22, 100, 10);
+      c.fill();
+      c.stroke();
+      blob(-4, -58, 18, 14, '#2b2d42', 6);
+      blob(-4, 42, 18, 14, '#2b2d42', 6);
     } else if (kind === 'mug') {
       c.rotate(side * 0.1);
       c.fillStyle = '#e05a47';
@@ -408,7 +425,7 @@ export function createChar(THREE, lookName, res = 1) {
       c.roundRect(hx - 104, hy - 112, 208, 42, 10);
       c.fill();
       c.stroke();
-      stroke([[hx - 100, hy - 84], [hx + 100, hy - 84]], 10, '#e8b53a');
+      stroke([[hx - 100, hy - 84], [hx + 100, hy - 84]], 10, L.band || '#e8b53a');
       c.fillStyle = INK;
       c.beginPath();
       c.ellipse(hx + 10, hy - 66, 120, 20, 0.03, 0, Math.PI);
