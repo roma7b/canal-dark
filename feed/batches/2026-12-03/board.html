@@ -29,8 +29,15 @@ h2:first-child{margin-top:0}
 .time b{display:block;font:900 40px/1 Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .time span{display:block;color:var(--soft);font-size:14px;margin-top:4px;white-space:nowrap}
 .thumb img{display:block;width:100%;border-radius:10px;border:2px solid var(--line)}
-.thumb a{display:block}
-.thumb small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.imgbtn{display:block;width:100%;min-height:0;padding:0;border:0;border-radius:10px;background:none;cursor:zoom-in}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.tools button{background:#1d1b2e;color:#ffd23f;border-color:#1d1b2e}
+.tools small{font-weight:500}
+[hidden]{display:none!important}
+.file{font:700 14px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);margin:0 0 8px;overflow-wrap:anywhere}
+#lb{position:fixed;inset:0;z-index:9;background:rgba(10,8,20,.88);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+#lb img{max-width:100%;max-height:100%;border-radius:12px;border:3px solid #fff}
+#lb button{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));background:#fff;color:#1d1b2e;border-color:#fff;font-size:22px;width:52px;padding:0}
 .meta{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 6px}
 .cap{font:700 20px/1.35 Inter,sans-serif;margin:0 0 10px;overflow-wrap:anywhere}
 .com{margin:0 0 10px;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
@@ -50,14 +57,17 @@ label.chk input{width:22px;height:22px;accent-color:#1d1b2e}
 <h1>Posts da semana</h1>
 <p class="sub">15 posts · quinta-feira, 03 de dezembro a quarta-feira, 09 de dezembro · horários de Brasília, com Nova York ao lado</p>
 <div class="prog"><div class="bar"><i id="bar"></i></div><span id="count">0 de 15 agendados</span></div>
+<div class="tools"><button id="zip" hidden>Baixar as 15 imagens em ordem (.zip)</button><small id="zipmsg"></small></div>
 </div></header>
 <main class="band"><div class="wrap">
-<p class="how">Para cada post: toque na imagem e salve, copie a legenda, agende no Facebook no horário indicado e marque "Agendado". O comentário é para fixar depois de publicar.</p>
+<p class="how">No computador: abra "Criar post" no Planner do Facebook, clique em <b>Copiar imagem</b> e cole no post (Ctrl+V), depois <b>Copiar legenda</b> e cole. Programe no horário indicado e marque "Agendado". Se o Facebook não aceitar colar a imagem, use <b>Baixar imagem</b> ou baixe todas no topo: os arquivos vêm numerados na ordem de postagem, com dia e hora no nome (o mesmo nome aparece em cada post), e o .zip traz um 00_legendas.txt com todas as legendas. Clique na imagem para ampliar.</p>
 <div id="list"></div>
 </div></main>
+<div id="lb" hidden><img alt=""><button aria-label="Fechar">✕</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
-const POSTS = [{"id":"p01","day":"quinta-feira, 03 de dezembro","brt":"11:00","ny":"09:00","img":"images/p01.png","format":"Fato","caption":"The pyramids most people never hear about 🔺","comment":"Sudan has at least 230 standing ancient pyramids 🔺","commentWhen":"","sources":"Guinness World Records, Most ancient pyramids (country), 2025"},{"id":"p15","day":"quinta-feira, 03 de dezembro","brt":"15:00","ny":"13:00","img":"images/p15.png","format":"Fato","caption":"Rest in peace, Warren Buffett 🕊️","comment":"Berkshire's stock grew about 19.9% a year from 1965 to 2024, almost double the S&P 500 (Berkshire 2024 letter).","commentWhen":"","sources":"Berkshire Hathaway press release, 2026-12-01 (death at 96) · Fortune, 2026-12-01 (Bloomberg estimate of about $160 billion) · Fortune, 2023-08-30 and Berkshire 2010 letter (house bought in 1958 for $31,500)"},{"id":"p02","day":"quinta-feira, 03 de dezembro","brt":"21:00","ny":"19:00","img":"images/p02.png","format":"Fato","caption":"The power of doubling 🪙","comment":"That's the same math behind compound interest.","commentWhen":"","sources":"Math: $0.01 × 2^29 = $5,368,709.12; day 20 = $0.01 × 2^19 = $5,242.88"},{"id":"p03","day":"sexta-feira, 04 de dezembro","brt":"11:00","ny":"09:00","img":"images/p03.png","format":"Fato","caption":"The janitor nobody suspected 🧹💰","comment":"He bought boring dividend stocks, reinvested and almost never sold.","commentWhen":"","sources":"Boston Globe, 2015-02-04 · Wikipedia, Ronald Read (philanthropist)"},{"id":"p04","day":"sexta-feira, 04 de dezembro","brt":"21:00","ny":"19:00","img":"images/p04.png","format":"Mito × fato","caption":"Tallest on average isn't tallest ever 🇹🇷","comment":"Sultan Kösen is 251 cm (8 ft 3 in) tall 😮","commentWhen":"","sources":"Guinness World Records (Sultan Kösen 251 cm, Rumeysa Gelgi 215 cm) · NCD-RisC (average height by country)"},{"id":"p05","day":"sábado, 05 de dezembro","brt":"11:00","ny":"09:00","img":"images/p05.png","format":"Fato","caption":"Alaska's coastline is unreal 🇺🇸","comment":"6,640 of the 12,383 miles of US coastline are in Alaska.","commentWhen":"","sources":"NOAA: Alaska 6,640 mi of general coastline, US total 12,383 mi"},{"id":"p06","day":"sábado, 05 de dezembro","brt":"21:00","ny":"19:00","img":"images/p06.png","format":"Fato","caption":"Two extremes, one continent 🌍","comment":"","commentWhen":"","sources":"UN / World Bank population density · Statistics Iceland"},{"id":"p07","day":"domingo, 06 de dezembro","brt":"11:00","ny":"09:00","img":"images/p07.png","format":"Fato","caption":"A rule only New Jersey still has ⛽","comment":"The ban dates back to 1949.","commentWhen":"","sources":"NJ Senate bill S1047 text (2026) · CBS News"},{"id":"p08","day":"domingo, 06 de dezembro","brt":"21:00","ny":"19:00","img":"images/p08.png","format":"Fato","caption":"Franklin's 200-year money lesson 🪙","comment":"The secret: interest that earns interest of its own.","commentWhen":"","sources":"Founders Online (Franklin to Richard Price, 1785) · Historynet · My Modern Met"},{"id":"p09","day":"segunda-feira, 07 de dezembro","brt":"11:00","ny":"09:00","img":"images/p09.png","format":"Mito × fato","caption":"Europe's real highest mountain 🏔️","comment":"It depends on counting the Caucasus as Europe, which most geographers do.","commentWhen":"","sources":"Common reference: Elbrus 5,642 m, Mont Blanc 4,806 m (Caucasus counted as Europe)"},{"id":"p10","day":"segunda-feira, 07 de dezembro","brt":"21:00","ny":"19:00","img":"images/p10.png","format":"Fato","caption":"The $800 decision 🍎","comment":"He says he has no regrets.","commentWhen":"","sources":"Fortune (2025) · Cult of Mac · Snopes"},{"id":"p11","day":"terça-feira, 08 de dezembro","brt":"11:00","ny":"09:00","img":"images/p11.png","format":"Fato","caption":"Texas is bigger than you think 🤠","comment":"Ukraine, the biggest country fully in Europe, is about 233,000 sq mi.","commentWhen":"","sources":"U.S. Census Bureau (Texas 268,596 sq mi) · Ukraine 603,628 km² (233,062 sq mi)"},{"id":"p12","day":"terça-feira, 08 de dezembro","brt":"21:00","ny":"19:00","img":"images/p12.png","format":"Fato","caption":"The strangest border in Europe 🏠","comment":"Some houses there even have two addresses, one Belgian and one Dutch.","commentWhen":"","sources":"Wikipedia, Baarle-Hertog · Atlas Obscura, House with two numbers"},{"id":"p13","day":"quarta-feira, 09 de dezembro","brt":"11:00","ny":"09:00","img":"images/p13.png","format":"Fato","caption":"Sweden's island count is wild 🇸🇪","comment":"","commentWhen":"","sources":"Statistics Sweden (SCB), 2013"},{"id":"p14","day":"quarta-feira, 09 de dezembro","brt":"21:00","ny":"19:00","img":"images/p14.png","format":"Fato","caption":"Kentucky's bourbon math 🥃","comment":"Almost all the world's bourbon is made in Kentucky.","commentWhen":"","sources":"Kentucky Distillers' Association (2024): about 14 million barrels aging · U.S. Census Bureau: about 4.5 million people"}];
+const POSTS = [{"id":"p01","day":"quinta-feira, 03 de dezembro","brt":"11:00","ny":"09:00","img":"images/p01.png","file":"01_qui-03dez_11h00.png","format":"Fato","caption":"The pyramids most people never hear about 🔺","comment":"Sudan has at least 230 standing ancient pyramids 🔺","commentWhen":"","sources":"Guinness World Records, Most ancient pyramids (country), 2025"},{"id":"p15","day":"quinta-feira, 03 de dezembro","brt":"15:00","ny":"13:00","img":"images/p15.png","file":"02_qui-03dez_15h00.png","format":"Fato","caption":"Rest in peace, Warren Buffett 🕊️","comment":"Berkshire's stock grew about 19.9% a year from 1965 to 2024, almost double the S&P 500 (Berkshire 2024 letter).","commentWhen":"","sources":"Berkshire Hathaway press release, 2026-12-01 (death at 96) · Fortune, 2026-12-01 (Bloomberg estimate of about $160 billion) · Fortune, 2023-08-30 and Berkshire 2010 letter (house bought in 1958 for $31,500)"},{"id":"p02","day":"quinta-feira, 03 de dezembro","brt":"21:00","ny":"19:00","img":"images/p02.png","file":"03_qui-03dez_21h00.png","format":"Fato","caption":"The power of doubling 🪙","comment":"That's the same math behind compound interest.","commentWhen":"","sources":"Math: $0.01 × 2^29 = $5,368,709.12; day 20 = $0.01 × 2^19 = $5,242.88"},{"id":"p03","day":"sexta-feira, 04 de dezembro","brt":"11:00","ny":"09:00","img":"images/p03.png","file":"04_sex-04dez_11h00.png","format":"Fato","caption":"The janitor nobody suspected 🧹💰","comment":"He bought boring dividend stocks, reinvested and almost never sold.","commentWhen":"","sources":"Boston Globe, 2015-02-04 · Wikipedia, Ronald Read (philanthropist)"},{"id":"p04","day":"sexta-feira, 04 de dezembro","brt":"21:00","ny":"19:00","img":"images/p04.png","file":"05_sex-04dez_21h00.png","format":"Mito × fato","caption":"Tallest on average isn't tallest ever 🇹🇷","comment":"Sultan Kösen is 251 cm (8 ft 3 in) tall 😮","commentWhen":"","sources":"Guinness World Records (Sultan Kösen 251 cm, Rumeysa Gelgi 215 cm) · NCD-RisC (average height by country)"},{"id":"p05","day":"sábado, 05 de dezembro","brt":"11:00","ny":"09:00","img":"images/p05.png","file":"06_sab-05dez_11h00.png","format":"Fato","caption":"Alaska's coastline is unreal 🇺🇸","comment":"6,640 of the 12,383 miles of US coastline are in Alaska.","commentWhen":"","sources":"NOAA: Alaska 6,640 mi of general coastline, US total 12,383 mi"},{"id":"p06","day":"sábado, 05 de dezembro","brt":"21:00","ny":"19:00","img":"images/p06.png","file":"07_sab-05dez_21h00.png","format":"Fato","caption":"Two extremes, one continent 🌍","comment":"","commentWhen":"","sources":"UN / World Bank population density · Statistics Iceland"},{"id":"p07","day":"domingo, 06 de dezembro","brt":"11:00","ny":"09:00","img":"images/p07.png","file":"08_dom-06dez_11h00.png","format":"Fato","caption":"A rule only New Jersey still has ⛽","comment":"The ban dates back to 1949.","commentWhen":"","sources":"NJ Senate bill S1047 text (2026) · CBS News"},{"id":"p08","day":"domingo, 06 de dezembro","brt":"21:00","ny":"19:00","img":"images/p08.png","file":"09_dom-06dez_21h00.png","format":"Fato","caption":"Franklin's 200-year money lesson 🪙","comment":"The secret: interest that earns interest of its own.","commentWhen":"","sources":"Founders Online (Franklin to Richard Price, 1785) · Historynet · My Modern Met"},{"id":"p09","day":"segunda-feira, 07 de dezembro","brt":"11:00","ny":"09:00","img":"images/p09.png","file":"10_seg-07dez_11h00.png","format":"Mito × fato","caption":"Europe's real highest mountain 🏔️","comment":"It depends on counting the Caucasus as Europe, which most geographers do.","commentWhen":"","sources":"Common reference: Elbrus 5,642 m, Mont Blanc 4,806 m (Caucasus counted as Europe)"},{"id":"p10","day":"segunda-feira, 07 de dezembro","brt":"21:00","ny":"19:00","img":"images/p10.png","file":"11_seg-07dez_21h00.png","format":"Fato","caption":"The $800 decision 🍎","comment":"He says he has no regrets.","commentWhen":"","sources":"Fortune (2025) · Cult of Mac · Snopes"},{"id":"p11","day":"terça-feira, 08 de dezembro","brt":"11:00","ny":"09:00","img":"images/p11.png","file":"12_ter-08dez_11h00.png","format":"Fato","caption":"Texas is bigger than you think 🤠","comment":"Ukraine, the biggest country fully in Europe, is about 233,000 sq mi.","commentWhen":"","sources":"U.S. Census Bureau (Texas 268,596 sq mi) · Ukraine 603,628 km² (233,062 sq mi)"},{"id":"p12","day":"terça-feira, 08 de dezembro","brt":"21:00","ny":"19:00","img":"images/p12.png","file":"13_ter-08dez_21h00.png","format":"Fato","caption":"The strangest border in Europe 🏠","comment":"Some houses there even have two addresses, one Belgian and one Dutch.","commentWhen":"","sources":"Wikipedia, Baarle-Hertog · Atlas Obscura, House with two numbers"},{"id":"p13","day":"quarta-feira, 09 de dezembro","brt":"11:00","ny":"09:00","img":"images/p13.png","file":"14_qua-09dez_11h00.png","format":"Fato","caption":"Sweden's island count is wild 🇸🇪","comment":"","commentWhen":"","sources":"Statistics Sweden (SCB), 2013"},{"id":"p14","day":"quarta-feira, 09 de dezembro","brt":"21:00","ny":"19:00","img":"images/p14.png","file":"15_qua-09dez_21h00.png","format":"Fato","caption":"Kentucky's bourbon math 🥃","comment":"Almost all the world's bourbon is made in Kentucky.","commentWhen":"","sources":"Kentucky Distillers' Association (2024): about 14 million barrels aging · U.S. Census Bureau: about 4.5 million people"}];
 const KEY = 'board-2026-12-03';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 let done = {};
@@ -69,9 +79,11 @@ for (const p of POSTS) {
   if (p.day !== day) { day = p.day; html += '<h2>' + esc(day.charAt(0).toUpperCase() + day.slice(1)) + '</h2>'; }
   html += '<article class="post' + (done[p.id] ? ' done' : '') + '" id="' + esc(p.id) + '">'
     + '<div class="time"><b>' + esc(p.brt) + '</b><span>Brasília</span><span>' + esc(p.ny) + ' Nova York</span></div>'
-    + '<div class="thumb"><a href="' + esc(p.img) + '"><img src="' + esc(p.img) + '" alt="Imagem do post ' + esc(p.id) + '" loading="lazy"></a><small>Toque para abrir e salvar</small></div>'
+    + '<div class="thumb"><button class="imgbtn" data-zoom="' + esc(p.id) + '" aria-label="Ampliar imagem do post ' + esc(p.id) + '"><img src="' + esc(p.img) + '" alt="Imagem do post ' + esc(p.id) + '" loading="lazy"></button></div>'
     + '<div class="body"><p class="meta">' + esc(p.id.toUpperCase()) + ' · ' + esc(p.format) + '</p>'
+    + '<p class="file">Arquivo: ' + esc(p.file) + '</p>'
     + '<p class="cap">' + esc(p.caption) + '</p>'
+    + '<div class="row"><button data-act="img" data-id="' + esc(p.id) + '">Copiar imagem</button><button class="alt dl" data-act="dl" data-id="' + esc(p.id) + '" hidden>Baixar imagem</button></div>'
     + '<div class="row"><button data-copy="cap" data-id="' + esc(p.id) + '">Copiar legenda</button>'
     + (p.comment ? '<button class="alt" data-copy="com" data-id="' + esc(p.id) + '">Copiar comentário</button>' : '') + '</div>'
     + (p.comment ? '<p class="com">' + (p.commentWhen ? esc(p.commentWhen) + ': ' : 'Comentário para fixar: ') + esc(p.comment) + '</p>' : '')
@@ -97,7 +109,71 @@ const copy = async (text, btn) => {
   btn.classList.toggle('ok', ok);
   setTimeout(() => { btn.textContent = was; btn.classList.remove('ok'); }, 1600);
 };
-list.addEventListener('click', (e) => {
+const flash = (btn, ok, okText, failText) => {
+  const was = btn.dataset.label || btn.textContent;
+  btn.dataset.label = was;
+  btn.textContent = ok ? okText : failText;
+  btn.classList.toggle('ok', ok);
+  setTimeout(() => { btn.textContent = was; btn.classList.remove('ok'); }, 2200);
+};
+const blobOf = (src) => fetch(src).then((r) => { if (!r.ok) throw new Error('fetch'); return r.blob(); });
+let DL = null;
+(async () => {
+  try { DL = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { DL = null; }
+  if (!DL) return;
+  document.querySelectorAll('.dl').forEach((b) => (b.hidden = false));
+  document.getElementById('zip').hidden = false;
+})();
+const lb = document.getElementById('lb');
+const closeLb = () => { lb.hidden = true; lb.querySelector('img').removeAttribute('src'); };
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('button')) closeLb(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+document.getElementById('zip').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, msg = document.getElementById('zipmsg');
+  if (!DL || !window.JSZip) { msg.textContent = 'Não deu para gerar o .zip aqui.'; return; }
+  btn.disabled = true;
+  msg.textContent = 'Preparando…';
+  try {
+    const zip = new window.JSZip();
+    let n = 0;
+    for (const p of POSTS) {
+      zip.file(p.file, await blobOf(p.img));
+      msg.textContent = 'Preparando… ' + (++n) + ' de ' + POSTS.length;
+    }
+    zip.file('00_legendas.txt', POSTS.map((p) => p.file + '\n' + p.day + ', ' + p.brt + ' (Brasília)\nLegenda: ' + p.caption + (p.comment ? '\nComentário: ' + p.comment : '')).join('\n\n') + '\n');
+    const blob = await zip.generateAsync({type: 'blob'});
+    msg.textContent = 'Confirme o download';
+    await DL.save({filename: 'posts-2026-12-03.zip', data: blob});
+    msg.textContent = 'Baixado ✓';
+  } catch (err) {
+    msg.textContent = err && err.code === 'declined' ? 'Download cancelado.' : 'Não deu para baixar agora.';
+  }
+  btn.disabled = false;
+});
+list.addEventListener('click', async (e) => {
+  const z = e.target.closest('button[data-zoom]');
+  if (z) {
+    const p = POSTS.find((x) => x.id === z.dataset.zoom);
+    lb.querySelector('img').src = p.img;
+    lb.querySelector('img').alt = 'Imagem do post ' + p.id;
+    lb.hidden = false;
+    lb.querySelector('button').focus();
+    return;
+  }
+  const a = e.target.closest('button[data-act]');
+  if (a) {
+    const p = POSTS.find((x) => x.id === a.dataset.id);
+    if (a.dataset.act === 'img') {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({'image/png': blobOf(p.img)})]);
+        flash(a, true, 'Imagem copiada ✓', '');
+      } catch (err) { flash(a, false, '', 'Não deu: use Baixar'); }
+    } else if (DL) {
+      try { await DL.save({filename: p.file, data: await blobOf(p.img)}); flash(a, true, 'Baixada ✓', ''); }
+      catch (err) { flash(a, false, '', err && err.code === 'declined' ? 'Cancelado' : 'Não deu'); }
+    }
+    return;
+  }
   const b = e.target.closest('button[data-copy]');
   if (!b) return;
   const p = POSTS.find((x) => x.id === b.dataset.id);

@@ -29,8 +29,15 @@ h2:first-child{margin-top:0}
 .time b{display:block;font:900 40px/1 Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .time span{display:block;color:var(--soft);font-size:14px;margin-top:4px;white-space:nowrap}
 .thumb img{display:block;width:100%;border-radius:10px;border:2px solid var(--line)}
-.thumb a{display:block}
-.thumb small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.imgbtn{display:block;width:100%;min-height:0;padding:0;border:0;border-radius:10px;background:none;cursor:zoom-in}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.tools button{background:#1d1b2e;color:#ffd23f;border-color:#1d1b2e}
+.tools small{font-weight:500}
+[hidden]{display:none!important}
+.file{font:700 14px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);margin:0 0 8px;overflow-wrap:anywhere}
+#lb{position:fixed;inset:0;z-index:9;background:rgba(10,8,20,.88);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+#lb img{max-width:100%;max-height:100%;border-radius:12px;border:3px solid #fff}
+#lb button{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));background:#fff;color:#1d1b2e;border-color:#fff;font-size:22px;width:52px;padding:0}
 .meta{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 6px}
 .cap{font:700 20px/1.35 Inter,sans-serif;margin:0 0 10px;overflow-wrap:anywhere}
 .com{margin:0 0 10px;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
@@ -50,14 +57,17 @@ label.chk input{width:22px;height:22px;accent-color:#1d1b2e}
 <h1>Posts 10 a 16 dez</h1>
 <p class="sub">14 posts · quinta-feira, 10 de dezembro a quarta-feira, 16 de dezembro · horários de Brasília, com Nova York ao lado</p>
 <div class="prog"><div class="bar"><i id="bar"></i></div><span id="count">0 de 14 agendados</span></div>
+<div class="tools"><button id="zip" hidden>Baixar as 14 imagens em ordem (.zip)</button><small id="zipmsg"></small></div>
 </div></header>
 <main class="band"><div class="wrap">
-<p class="how">Para cada post: toque na imagem e salve, copie a legenda, agende no Facebook no horário indicado e marque "Agendado". O comentário é para fixar depois de publicar.</p>
+<p class="how">No computador: abra "Criar post" no Planner do Facebook, clique em <b>Copiar imagem</b> e cole no post (Ctrl+V), depois <b>Copiar legenda</b> e cole. Programe no horário indicado e marque "Agendado". Se o Facebook não aceitar colar a imagem, use <b>Baixar imagem</b> ou baixe todas no topo: os arquivos vêm numerados na ordem de postagem, com dia e hora no nome (o mesmo nome aparece em cada post), e o .zip traz um 00_legendas.txt com todas as legendas. Clique na imagem para ampliar.</p>
 <div id="list"></div>
 </div></main>
+<div id="lb" hidden><img alt=""><button aria-label="Fechar">✕</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
-const POSTS = [{"id":"n01","day":"quinta-feira, 10 de dezembro","brt":"11:00","ny":"09:00","img":"images/n01.png","format":"Mapa","caption":"The 9 states with no tax on wages 💸","comment":"","commentWhen":"","sources":"Kiplinger, 9 States Without Income Tax in 2026 · Tax Foundation 2026 State Tax Competitiveness Index"},{"id":"n02","day":"quinta-feira, 10 de dezembro","brt":"21:00","ny":"19:00","img":"images/n02.png","format":"Mito × fato","caption":"The Viking helmet myth 🪖","comment":"","commentWhen":"","sources":"Gjermundbu helmet, the only near-complete Viking-age helmet found, has no horns · Carl Emil Doepler's costumes for Wagner's Ring cycle, Bayreuth 1876 (Smithsonian Magazine, History.com)"},{"id":"n03","day":"sexta-feira, 11 de dezembro","brt":"11:00","ny":"09:00","img":"images/n03.png","format":"Opinião","caption":"Patience is the whole trick 🌱","comment":"","commentWhen":"","sources":"Math: 10,000 × 1.07^10 = 19,672; 10,000 × 1.07^30 = 76,123"},{"id":"n04","day":"sexta-feira, 11 de dezembro","brt":"21:00","ny":"19:00","img":"images/n04.png","format":"Mapa","caption":"The 13 states that touch Canada 🇨🇦","comment":"","commentWhen":"","sources":"International Boundary Commission (US–Canada boundary)"},{"id":"n05","day":"sábado, 12 de dezembro","brt":"11:00","ny":"09:00","img":"images/n05.png","format":"Fato","caption":"History's timeline is wild 📜","comment":"","commentWhen":"","sources":"University of Oxford, history (evidence of teaching as far back as 1096) · Britannica, Tenochtitlán (founded c. 1325)"},{"id":"n06","day":"sábado, 12 de dezembro","brt":"21:00","ny":"19:00","img":"images/n06.png","format":"Opinião","caption":"Rich vs looking rich 💰","comment":"","commentWhen":"","sources":""},{"id":"n07","day":"domingo, 13 de dezembro","brt":"11:00","ny":"09:00","img":"images/n07.png","format":"Mapa","caption":"Where the United States began 🇺🇸","comment":"","commentWhen":"","sources":"U.S. National Archives (the 13 original states) · Maine statehood 1820; Vermont statehood 1791"},{"id":"n08","day":"domingo, 13 de dezembro","brt":"21:00","ny":"19:00","img":"images/n08.png","format":"Fato","caption":"Same year, very different futures 🎮","comment":"","commentWhen":"","sources":"Nintendo company history (founded 1889 in Kyoto, hanafuda playing cards) · toureiffel.paris (inaugurated 31 March 1889)"},{"id":"n09","day":"segunda-feira, 14 de dezembro","brt":"11:00","ny":"09:00","img":"images/n09.png","format":"Fato","caption":"Vacation by law: US vs UK vs Canada 🏖️","comment":"","commentWhen":"","sources":"US Department of Labor: the FLSA does not require paid vacation · gov.uk holiday entitlement: 5.6 weeks · Canada Labour Code: 2 weeks after 1 year (provinces similar)"},{"id":"n10","day":"segunda-feira, 14 de dezembro","brt":"21:00","ny":"19:00","img":"images/n10.png","format":"Mito × fato","caption":"The Napoleon myth, explained 🎩","comment":"","commentWhen":"","sources":"Britannica, Napoleon I · Fondation Napoléon (height in French units, 5 pieds 2 pouces ≈ 1.69 m)"},{"id":"n11","day":"terça-feira, 15 de dezembro","brt":"11:00","ny":"09:00","img":"images/n11.png","format":"Mapa","caption":"3 states that were once countries 🏳️","comment":"","commentWhen":"","sources":"Texas State Historical Association (Republic of Texas) · Vermont Secretary of State (Vermont Republic) · Hawaii State Archives (Kingdom and Republic of Hawaii)"},{"id":"n12","day":"terça-feira, 15 de dezembro","brt":"21:00","ny":"19:00","img":"images/n12.png","format":"Opinião","caption":"Why the first $100K matters most 💵","comment":"","commentWhen":"","sources":"Math: 100,000 × 0.07 = 7,000"},{"id":"n13","day":"quarta-feira, 16 de dezembro","brt":"11:00","ny":"09:00","img":"images/n13.png","format":"Fato","caption":"Alaska breaks the map 🧭","comment":"","commentWhen":"","sources":"USGS / NOAA: Semisopochnoi Island (Aleutians) lies at about 179°46'E"},{"id":"n14","day":"quarta-feira, 16 de dezembro","brt":"21:00","ny":"19:00","img":"images/n14.png","format":"Mapa","caption":"These 2 states keep the same time ⏰","comment":"","commentWhen":"","sources":"U.S. Department of Transportation (time zones and DST) · Arizona and Hawaii state law"}];
+const POSTS = [{"id":"n01","day":"quinta-feira, 10 de dezembro","brt":"11:00","ny":"09:00","img":"images/n01.png","file":"01_qui-10dez_11h00.png","format":"Mapa","caption":"The 9 states with no tax on wages 💸","comment":"","commentWhen":"","sources":"Kiplinger, 9 States Without Income Tax in 2026 · Tax Foundation 2026 State Tax Competitiveness Index"},{"id":"n02","day":"quinta-feira, 10 de dezembro","brt":"21:00","ny":"19:00","img":"images/n02.png","file":"02_qui-10dez_21h00.png","format":"Mito × fato","caption":"The Viking helmet myth 🪖","comment":"","commentWhen":"","sources":"Gjermundbu helmet, the only near-complete Viking-age helmet found, has no horns · Carl Emil Doepler's costumes for Wagner's Ring cycle, Bayreuth 1876 (Smithsonian Magazine, History.com)"},{"id":"n03","day":"sexta-feira, 11 de dezembro","brt":"11:00","ny":"09:00","img":"images/n03.png","file":"03_sex-11dez_11h00.png","format":"Opinião","caption":"Patience is the whole trick 🌱","comment":"","commentWhen":"","sources":"Math: 10,000 × 1.07^10 = 19,672; 10,000 × 1.07^30 = 76,123"},{"id":"n04","day":"sexta-feira, 11 de dezembro","brt":"21:00","ny":"19:00","img":"images/n04.png","file":"04_sex-11dez_21h00.png","format":"Mapa","caption":"The 13 states that touch Canada 🇨🇦","comment":"","commentWhen":"","sources":"International Boundary Commission (US–Canada boundary)"},{"id":"n05","day":"sábado, 12 de dezembro","brt":"11:00","ny":"09:00","img":"images/n05.png","file":"05_sab-12dez_11h00.png","format":"Fato","caption":"History's timeline is wild 📜","comment":"","commentWhen":"","sources":"University of Oxford, history (evidence of teaching as far back as 1096) · Britannica, Tenochtitlán (founded c. 1325)"},{"id":"n06","day":"sábado, 12 de dezembro","brt":"21:00","ny":"19:00","img":"images/n06.png","file":"06_sab-12dez_21h00.png","format":"Opinião","caption":"Rich vs looking rich 💰","comment":"","commentWhen":"","sources":""},{"id":"n07","day":"domingo, 13 de dezembro","brt":"11:00","ny":"09:00","img":"images/n07.png","file":"07_dom-13dez_11h00.png","format":"Mapa","caption":"Where the United States began 🇺🇸","comment":"","commentWhen":"","sources":"U.S. National Archives (the 13 original states) · Maine statehood 1820; Vermont statehood 1791"},{"id":"n08","day":"domingo, 13 de dezembro","brt":"21:00","ny":"19:00","img":"images/n08.png","file":"08_dom-13dez_21h00.png","format":"Fato","caption":"Same year, very different futures 🎮","comment":"","commentWhen":"","sources":"Nintendo company history (founded 1889 in Kyoto, hanafuda playing cards) · toureiffel.paris (inaugurated 31 March 1889)"},{"id":"n09","day":"segunda-feira, 14 de dezembro","brt":"11:00","ny":"09:00","img":"images/n09.png","file":"09_seg-14dez_11h00.png","format":"Fato","caption":"Vacation by law: US vs UK vs Canada 🏖️","comment":"","commentWhen":"","sources":"US Department of Labor: the FLSA does not require paid vacation · gov.uk holiday entitlement: 5.6 weeks · Canada Labour Code: 2 weeks after 1 year (provinces similar)"},{"id":"n10","day":"segunda-feira, 14 de dezembro","brt":"21:00","ny":"19:00","img":"images/n10.png","file":"10_seg-14dez_21h00.png","format":"Mito × fato","caption":"The Napoleon myth, explained 🎩","comment":"","commentWhen":"","sources":"Britannica, Napoleon I · Fondation Napoléon (height in French units, 5 pieds 2 pouces ≈ 1.69 m)"},{"id":"n11","day":"terça-feira, 15 de dezembro","brt":"11:00","ny":"09:00","img":"images/n11.png","file":"11_ter-15dez_11h00.png","format":"Mapa","caption":"3 states that were once countries 🏳️","comment":"","commentWhen":"","sources":"Texas State Historical Association (Republic of Texas) · Vermont Secretary of State (Vermont Republic) · Hawaii State Archives (Kingdom and Republic of Hawaii)"},{"id":"n12","day":"terça-feira, 15 de dezembro","brt":"21:00","ny":"19:00","img":"images/n12.png","file":"12_ter-15dez_21h00.png","format":"Opinião","caption":"Why the first $100K matters most 💵","comment":"","commentWhen":"","sources":"Math: 100,000 × 0.07 = 7,000"},{"id":"n13","day":"quarta-feira, 16 de dezembro","brt":"11:00","ny":"09:00","img":"images/n13.png","file":"13_qua-16dez_11h00.png","format":"Fato","caption":"Alaska breaks the map 🧭","comment":"","commentWhen":"","sources":"USGS / NOAA: Semisopochnoi Island (Aleutians) lies at about 179°46'E"},{"id":"n14","day":"quarta-feira, 16 de dezembro","brt":"21:00","ny":"19:00","img":"images/n14.png","file":"14_qua-16dez_21h00.png","format":"Mapa","caption":"These 2 states keep the same time ⏰","comment":"","commentWhen":"","sources":"U.S. Department of Transportation (time zones and DST) · Arizona and Hawaii state law"}];
 const KEY = 'board-2026-12-10';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 let done = {};
@@ -69,9 +79,11 @@ for (const p of POSTS) {
   if (p.day !== day) { day = p.day; html += '<h2>' + esc(day.charAt(0).toUpperCase() + day.slice(1)) + '</h2>'; }
   html += '<article class="post' + (done[p.id] ? ' done' : '') + '" id="' + esc(p.id) + '">'
     + '<div class="time"><b>' + esc(p.brt) + '</b><span>Brasília</span><span>' + esc(p.ny) + ' Nova York</span></div>'
-    + '<div class="thumb"><a href="' + esc(p.img) + '"><img src="' + esc(p.img) + '" alt="Imagem do post ' + esc(p.id) + '" loading="lazy"></a><small>Toque para abrir e salvar</small></div>'
+    + '<div class="thumb"><button class="imgbtn" data-zoom="' + esc(p.id) + '" aria-label="Ampliar imagem do post ' + esc(p.id) + '"><img src="' + esc(p.img) + '" alt="Imagem do post ' + esc(p.id) + '" loading="lazy"></button></div>'
     + '<div class="body"><p class="meta">' + esc(p.id.toUpperCase()) + ' · ' + esc(p.format) + '</p>'
+    + '<p class="file">Arquivo: ' + esc(p.file) + '</p>'
     + '<p class="cap">' + esc(p.caption) + '</p>'
+    + '<div class="row"><button data-act="img" data-id="' + esc(p.id) + '">Copiar imagem</button><button class="alt dl" data-act="dl" data-id="' + esc(p.id) + '" hidden>Baixar imagem</button></div>'
     + '<div class="row"><button data-copy="cap" data-id="' + esc(p.id) + '">Copiar legenda</button>'
     + (p.comment ? '<button class="alt" data-copy="com" data-id="' + esc(p.id) + '">Copiar comentário</button>' : '') + '</div>'
     + (p.comment ? '<p class="com">' + (p.commentWhen ? esc(p.commentWhen) + ': ' : 'Comentário para fixar: ') + esc(p.comment) + '</p>' : '')
@@ -97,7 +109,71 @@ const copy = async (text, btn) => {
   btn.classList.toggle('ok', ok);
   setTimeout(() => { btn.textContent = was; btn.classList.remove('ok'); }, 1600);
 };
-list.addEventListener('click', (e) => {
+const flash = (btn, ok, okText, failText) => {
+  const was = btn.dataset.label || btn.textContent;
+  btn.dataset.label = was;
+  btn.textContent = ok ? okText : failText;
+  btn.classList.toggle('ok', ok);
+  setTimeout(() => { btn.textContent = was; btn.classList.remove('ok'); }, 2200);
+};
+const blobOf = (src) => fetch(src).then((r) => { if (!r.ok) throw new Error('fetch'); return r.blob(); });
+let DL = null;
+(async () => {
+  try { DL = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { DL = null; }
+  if (!DL) return;
+  document.querySelectorAll('.dl').forEach((b) => (b.hidden = false));
+  document.getElementById('zip').hidden = false;
+})();
+const lb = document.getElementById('lb');
+const closeLb = () => { lb.hidden = true; lb.querySelector('img').removeAttribute('src'); };
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('button')) closeLb(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+document.getElementById('zip').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, msg = document.getElementById('zipmsg');
+  if (!DL || !window.JSZip) { msg.textContent = 'Não deu para gerar o .zip aqui.'; return; }
+  btn.disabled = true;
+  msg.textContent = 'Preparando…';
+  try {
+    const zip = new window.JSZip();
+    let n = 0;
+    for (const p of POSTS) {
+      zip.file(p.file, await blobOf(p.img));
+      msg.textContent = 'Preparando… ' + (++n) + ' de ' + POSTS.length;
+    }
+    zip.file('00_legendas.txt', POSTS.map((p) => p.file + '\n' + p.day + ', ' + p.brt + ' (Brasília)\nLegenda: ' + p.caption + (p.comment ? '\nComentário: ' + p.comment : '')).join('\n\n') + '\n');
+    const blob = await zip.generateAsync({type: 'blob'});
+    msg.textContent = 'Confirme o download';
+    await DL.save({filename: 'posts-2026-12-10.zip', data: blob});
+    msg.textContent = 'Baixado ✓';
+  } catch (err) {
+    msg.textContent = err && err.code === 'declined' ? 'Download cancelado.' : 'Não deu para baixar agora.';
+  }
+  btn.disabled = false;
+});
+list.addEventListener('click', async (e) => {
+  const z = e.target.closest('button[data-zoom]');
+  if (z) {
+    const p = POSTS.find((x) => x.id === z.dataset.zoom);
+    lb.querySelector('img').src = p.img;
+    lb.querySelector('img').alt = 'Imagem do post ' + p.id;
+    lb.hidden = false;
+    lb.querySelector('button').focus();
+    return;
+  }
+  const a = e.target.closest('button[data-act]');
+  if (a) {
+    const p = POSTS.find((x) => x.id === a.dataset.id);
+    if (a.dataset.act === 'img') {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({'image/png': blobOf(p.img)})]);
+        flash(a, true, 'Imagem copiada ✓', '');
+      } catch (err) { flash(a, false, '', 'Não deu: use Baixar'); }
+    } else if (DL) {
+      try { await DL.save({filename: p.file, data: await blobOf(p.img)}); flash(a, true, 'Baixada ✓', ''); }
+      catch (err) { flash(a, false, '', err && err.code === 'declined' ? 'Cancelado' : 'Não deu'); }
+    }
+    return;
+  }
   const b = e.target.closest('button[data-copy]');
   if (!b) return;
   const p = POSTS.find((x) => x.id === b.dataset.id);
