@@ -1,7 +1,7 @@
 {
   "id": "2026-12-03",
   "profile": "lucas",
-  "note": "First batch. Facts reused from the sourced narration files of the videos (sims/*/narracao.md). Revised 2026-12-03 for Lucas's rules: no would-you-rather cards, no questions in captions or comments.",
+  "note": "First batch. Facts reused from the sourced narration files of the videos (sims/*/narracao.md). Revised 2026-12-03 for Lucas's rules: no would-you-rather cards, no questions in captions or comments. p15 added 2026-12-03 as the hook of the day (Buffett died 2026-12-01).",
   "posts": [
     {
       "id": "p01",
@@ -415,6 +415,38 @@
       "caption": "Kentucky's bourbon math 🥃",
       "comment": "Almost all the world's bourbon is made in Kentucky.",
       "image": "images/p14.png"
+    },
+    {
+      "id": "p15",
+      "slot": "2026-12-03T13:00:00-05:00",
+      "pillar": "money",
+      "format": "fact",
+      "theme": "navy",
+      "status": "exported",
+      "topic": "buffett-house-31500",
+      "tag": "1930–2026",
+      "headline": "Warren Buffett was worth about *$160 billion*. He lived in a house he bought for:",
+      "big": "$31,500",
+      "body": "He bought it in Omaha in *1958* and lived there for more than *60 years*.",
+      "char": {
+        "look": "buffett",
+        "expr": "grin",
+        "armR": [
+          40,
+          10
+        ],
+        "lookX": -0.4,
+        "side": "right"
+      },
+      "source": "Berkshire Hathaway; Fortune",
+      "sources": [
+        "Berkshire Hathaway press release, 2026-12-01 (death at 96)",
+        "Fortune, 2026-12-01 (Bloomberg estimate of about $160 billion)",
+        "Fortune, 2023-08-30 and Berkshire 2010 letter (house bought in 1958 for $31,500)"
+      ],
+      "caption": "Rest in peace, Warren Buffett 🕊️",
+      "comment": "Berkshire's stock grew about 19.9% a year from 1965 to 2024, almost double the S&P 500 (Berkshire 2024 letter).",
+      "image": "images/p15.png"
     }
   ]
 }

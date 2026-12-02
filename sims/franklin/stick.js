@@ -25,6 +25,7 @@ export const LOOKS = {
   woz: {coat: '#3f6fa8', dark: '#2f5583', hairStyle: 'short', hair: '#3a2a20', beard: '#3a2a20', glasses: true},
   read: {coat: '#6b7a4a', dark: '#4e5a34', hat: 'cap', hatColor: '#7a3b2e', glasses: true, pins: true, patch: '#a8925a'},
   readOld: {coat: '#6b7a4a', dark: '#4e5a34', hat: 'cap', hatColor: '#7a3b2e', glasses: true, pins: true, patch: '#a8925a', hairStyle: 'short', hair: '#e2ddd3'},
+  buffett: {coat: '#2e3440', dark: '#1f242d', hairStyle: 'short', hair: '#ece8df', glasses: true, tie: '#c0392b'},
   bishop: {coat: '#7b3fa0', dark: '#5a2c78', hat: 'mitre', hatColor: '#f4f1ea', dress: true, trim: '#e8c75a'},
 };
 

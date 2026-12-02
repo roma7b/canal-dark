@@ -1,4 +1,4 @@
-# Batch 2026-12-03: 14 posts
+# Batch 2026-12-03: 15 posts
 
 Schedule each image with its caption at the time below (New York / Brasília).
 
@@ -11,6 +11,16 @@ The pyramids most people never hear about 🔺
 ```
 
 Sources: Guinness World Records, Most ancient pyramids (country), 2025
+
+## p15 · Thu 03 Dec, 13:00 NY · Thu 03 Dec, 15:00 BRT
+
+![p15](images/p15.png)
+
+```
+Rest in peace, Warren Buffett 🕊️
+```
+
+Sources: Berkshire Hathaway press release, 2026-12-01 (death at 96); Fortune, 2026-12-01 (Bloomberg estimate of about $160 billion); Fortune, 2023-08-30 and Berkshire 2010 letter (house bought in 1958 for $31,500)
 
 ## p02 · Thu 03 Dec, 19:00 NY · Thu 03 Dec, 21:00 BRT
 

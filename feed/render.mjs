@@ -28,6 +28,7 @@ const histFile = path.join(HERE, 'history.jsonl');
 const history = fs.existsSync(histFile) ? fs.readFileSync(histFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
 
 // ------------------------------------------------------------------ validate everything first
+const US_NAMES = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/us-atlas/states-albers-10m.json'), 'utf8')).objects.states.geometries.map((g) => g.properties.name));
 const L = config.limits;
 const plain = (s) => String(s || '').replace(/\*/g, '');
 const errors = [], warnings = [];
@@ -57,8 +58,21 @@ for (const p of manifest.posts) {
     if (p.big) need(p.big.length <= L.big, `big number over ${L.big} chars`);
   }
   if (p.format === 'myth') for (const k of ['myth', 'fact']) need(p[k] && plain(p[k]).length <= L.mythFact, `${k} missing or over ${L.mythFact} chars`);
-  need(Array.isArray(p.sources) && p.sources.length > 0, 'every post needs at least one source');
-  const text = [p.headline, p.body, p.a, p.b, p.myth, p.fact, p.caption].filter(Boolean).join(' ').toLowerCase();
+  if (p.format === 'opinion') {
+    need(p.statement && plain(p.statement).length <= L.statement, `statement missing or over ${L.statement} chars`);
+    if (p.body) need(plain(p.body).length <= L.body, `body over ${L.body} chars`);
+  }
+  if (p.format === 'map') {
+    need(p.headline && plain(p.headline).length <= L.headline, `headline missing or over ${L.headline} chars`);
+    need(p.states && Object.keys(p.states).length > 0, 'map needs states');
+    for (const [st, key] of Object.entries(p.states || {})) {
+      need(US_NAMES.has(st), `unknown state "${st}"`);
+      need(p.legend && p.legend[key], `state "${st}" uses legend key "${key}" that is not in legend`);
+    }
+    if (p.note) need(plain(p.note).length <= L.note, `note over ${L.note} chars`);
+  }
+  if (p.format !== 'opinion' || /\d/.test(plain(p.body))) need(Array.isArray(p.sources) && p.sources.length > 0, 'posts with facts need at least one source');
+  const text = [p.headline, p.statement, p.note, p.body, p.a, p.b, p.myth, p.fact, p.caption].filter(Boolean).join(' ').toLowerCase();
   for (const bad of config.noGo) need(!text.includes(bad), `contains no-go phrase "${bad}"`);
 }
 for (const w of warnings) console.warn('warn', w);

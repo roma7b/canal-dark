@@ -1,0 +1,481 @@
+{
+  "id": "2026-12-10",
+  "profile": "lucas",
+  "note": "Second batch, built on feed/research/2026-12-02-posts.md: maps where readers find their own state, opinion cards with a clear stance, short facts. Facts checked 2026-12-03.",
+  "posts": [
+    {
+      "id": "n01",
+      "slot": "2026-12-10T09:00:00-05:00",
+      "pillar": "usa",
+      "format": "map",
+      "theme": "cream",
+      "topic": "states-no-income-tax-wages",
+      "tag": "MONEY MAP",
+      "headline": "*9 states* don't tax your paycheck.",
+      "states": {
+        "Alaska": "a",
+        "Florida": "a",
+        "Nevada": "a",
+        "New Hampshire": "a",
+        "South Dakota": "a",
+        "Tennessee": "a",
+        "Texas": "a",
+        "Washington": "a",
+        "Wyoming": "a"
+      },
+      "legend": {
+        "a": {
+          "label": "No state tax on wages",
+          "color": "#ffd23f"
+        }
+      },
+      "note": "Washington taxes some capital gains. New Hampshire dropped its last income tax in *2025*.",
+      "source": "Kiplinger; Tax Foundation (2026)",
+      "sources": [
+        "Kiplinger, 9 States Without Income Tax in 2026",
+        "Tax Foundation 2026 State Tax Competitiveness Index"
+      ],
+      "caption": "The 9 states with no tax on wages 💸",
+      "status": "exported",
+      "char": {
+        "look": "tourist",
+        "expr": "grin",
+        "armR": [
+          150,
+          170
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "image": "images/n01.png"
+    },
+    {
+      "id": "n02",
+      "slot": "2026-12-10T19:00:00-05:00",
+      "pillar": "history",
+      "format": "myth",
+      "theme": "navy",
+      "topic": "viking-horned-helmets",
+      "myth": "Vikings wore *horned helmets* into battle.",
+      "fact": "No Viking helmet with horns has ever been found. The look comes from *opera costumes from 1876*.",
+      "char": {
+        "look": "hoodie",
+        "expr": "shock",
+        "lookX": -0.6,
+        "side": "right"
+      },
+      "source": "Gjermundbu helmet; Wagner's Ring costumes (1876)",
+      "sources": [
+        "Gjermundbu helmet, the only near-complete Viking-age helmet found, has no horns",
+        "Carl Emil Doepler's costumes for Wagner's Ring cycle, Bayreuth 1876 (Smithsonian Magazine, History.com)"
+      ],
+      "caption": "The Viking helmet myth 🪖",
+      "status": "exported",
+      "image": "images/n02.png"
+    },
+    {
+      "id": "n03",
+      "slot": "2026-12-11T09:00:00-05:00",
+      "pillar": "money",
+      "format": "opinion",
+      "theme": "cream",
+      "topic": "money-grows-slowly-then-all-at-once",
+      "tag": "MONEY TRUTH",
+      "statement": "Money grows *slowly*, then all at once.",
+      "body": "At 7% a year, *$10,000* becomes about *$19,700* in 10 years and *$76,000* in 30.",
+      "char": {
+        "look": "suit",
+        "expr": "smug",
+        "armR": [
+          70,
+          30
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "Math: $10,000 × 1.07^n",
+      "sources": [
+        "Math: 10,000 × 1.07^10 = 19,672; 10,000 × 1.07^30 = 76,123"
+      ],
+      "caption": "Patience is the whole trick 🌱",
+      "status": "exported",
+      "image": "images/n03.png"
+    },
+    {
+      "id": "n04",
+      "slot": "2026-12-11T19:00:00-05:00",
+      "pillar": "usa",
+      "format": "map",
+      "theme": "navy",
+      "topic": "states-bordering-canada",
+      "tag": "USA",
+      "headline": "*13 states* touch Canada.",
+      "states": {
+        "Alaska": "a",
+        "Washington": "a",
+        "Idaho": "a",
+        "Montana": "a",
+        "North Dakota": "a",
+        "Minnesota": "a",
+        "Michigan": "a",
+        "Ohio": "a",
+        "Pennsylvania": "a",
+        "New York": "a",
+        "Vermont": "a",
+        "New Hampshire": "a",
+        "Maine": "a"
+      },
+      "legend": {
+        "a": {
+          "label": "Borders Canada",
+          "color": "#ffd23f"
+        }
+      },
+      "note": "Ohio and Pennsylvania only meet Canada in the middle of *Lake Erie*.",
+      "source": "International Boundary Commission",
+      "sources": [
+        "International Boundary Commission (US–Canada boundary)"
+      ],
+      "caption": "The 13 states that touch Canada 🇨🇦",
+      "status": "exported",
+      "char": {
+        "look": "hoodie",
+        "expr": "grin",
+        "armR": [
+          150,
+          170
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "image": "images/n04.png"
+    },
+    {
+      "id": "n05",
+      "slot": "2026-12-12T09:00:00-05:00",
+      "pillar": "history",
+      "format": "fact",
+      "theme": "cream",
+      "topic": "oxford-older-than-tenochtitlan",
+      "tag": "HISTORY",
+      "headline": "*Oxford* was teaching students before the *Aztec capital* even existed.",
+      "big": "1096",
+      "body": "Teaching at Oxford goes back to about *1096*. Tenochtitlan was founded around *1325*.",
+      "char": {
+        "look": "tourist",
+        "expr": "shock",
+        "armR": [
+          150,
+          170
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "University of Oxford; Britannica",
+      "sources": [
+        "University of Oxford, history (evidence of teaching as far back as 1096)",
+        "Britannica, Tenochtitlán (founded c. 1325)"
+      ],
+      "caption": "History's timeline is wild 📜",
+      "status": "exported",
+      "image": "images/n05.png"
+    },
+    {
+      "id": "n06",
+      "slot": "2026-12-12T19:00:00-05:00",
+      "pillar": "money",
+      "format": "opinion",
+      "theme": "red",
+      "topic": "looking-rich-vs-being-rich",
+      "tag": "MONEY TRUTH",
+      "statement": "Looking rich and being rich are *two different things*.",
+      "body": "A new car, a bigger house, a nicer watch: none of it adds to your *net worth*.",
+      "char": {
+        "look": "suit",
+        "expr": "serious",
+        "armR": [
+          100,
+          70
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "caption": "Rich vs looking rich 💰",
+      "status": "exported",
+      "image": "images/n06.png"
+    },
+    {
+      "id": "n07",
+      "slot": "2026-12-13T09:00:00-05:00",
+      "pillar": "history",
+      "format": "map",
+      "theme": "cream",
+      "topic": "original-13-states",
+      "tag": "HISTORY",
+      "headline": "These *13 states* were the first United States.",
+      "states": {
+        "New Hampshire": "a",
+        "Massachusetts": "a",
+        "Rhode Island": "a",
+        "Connecticut": "a",
+        "New York": "a",
+        "New Jersey": "a",
+        "Pennsylvania": "a",
+        "Delaware": "a",
+        "Maryland": "a",
+        "Virginia": "a",
+        "North Carolina": "a",
+        "South Carolina": "a",
+        "Georgia": "a"
+      },
+      "legend": {
+        "a": {
+          "label": "The original 13",
+          "color": "#ffd23f"
+        }
+      },
+      "note": "Maine was still part of Massachusetts, and Vermont joined in *1791* as the 14th state.",
+      "source": "U.S. National Archives",
+      "sources": [
+        "U.S. National Archives (the 13 original states)",
+        "Maine statehood 1820; Vermont statehood 1791"
+      ],
+      "caption": "Where the United States began 🇺🇸",
+      "status": "exported",
+      "char": {
+        "look": "franklin",
+        "expr": "smug",
+        "armR": [
+          70,
+          30
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "image": "images/n07.png"
+    },
+    {
+      "id": "n08",
+      "slot": "2026-12-13T19:00:00-05:00",
+      "pillar": "history",
+      "format": "fact",
+      "theme": "red",
+      "topic": "nintendo-eiffel-1889",
+      "tag": "WEIRD BUT TRUE",
+      "headline": "*Nintendo* and the *Eiffel Tower* were born in the same year.",
+      "big": "1889",
+      "body": "Nintendo started in Kyoto making *playing cards*. The tower opened in Paris that spring.",
+      "char": {
+        "look": "tee",
+        "expr": "shock",
+        "armR": [
+          150,
+          170
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "Nintendo; Eiffel Tower official site",
+      "sources": [
+        "Nintendo company history (founded 1889 in Kyoto, hanafuda playing cards)",
+        "toureiffel.paris (inaugurated 31 March 1889)"
+      ],
+      "caption": "Same year, very different futures 🎮",
+      "status": "exported",
+      "image": "images/n08.png"
+    },
+    {
+      "id": "n09",
+      "slot": "2026-12-14T09:00:00-05:00",
+      "pillar": "usa",
+      "format": "fact",
+      "theme": "navy",
+      "topic": "paid-vacation-us-uk-canada",
+      "tag": "WORK",
+      "headline": "Paid vacation the law requires in the *United States*:",
+      "big": "0 days",
+      "body": "The *UK* guarantees 5.6 weeks a year. *Canada* guarantees at least 2 weeks in most places.",
+      "char": {
+        "look": "worker",
+        "expr": "worried",
+        "sweat": true,
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "US Dept. of Labor; gov.uk; Canada Labour Code",
+      "sources": [
+        "US Department of Labor: the FLSA does not require paid vacation",
+        "gov.uk holiday entitlement: 5.6 weeks",
+        "Canada Labour Code: 2 weeks after 1 year (provinces similar)"
+      ],
+      "caption": "Vacation by law: US vs UK vs Canada 🏖️",
+      "status": "exported",
+      "image": "images/n09.png"
+    },
+    {
+      "id": "n10",
+      "slot": "2026-12-14T19:00:00-05:00",
+      "pillar": "history",
+      "format": "myth",
+      "theme": "cream",
+      "topic": "napoleon-height",
+      "myth": "*Napoleon* was unusually short.",
+      "fact": "He was about *5 ft 7 in*, normal for his time. French inches were longer, so \"5 feet 2\" fooled the British.",
+      "char": {
+        "look": "tourist",
+        "expr": "think",
+        "armR": [
+          150,
+          125
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "Britannica; Fondation Napoléon",
+      "sources": [
+        "Britannica, Napoleon I",
+        "Fondation Napoléon (height in French units, 5 pieds 2 pouces ≈ 1.69 m)"
+      ],
+      "caption": "The Napoleon myth, explained 🎩",
+      "status": "exported",
+      "image": "images/n10.png"
+    },
+    {
+      "id": "n11",
+      "slot": "2026-12-15T09:00:00-05:00",
+      "pillar": "history",
+      "format": "map",
+      "theme": "red",
+      "topic": "states-once-independent-countries",
+      "tag": "WEIRD BUT TRUE",
+      "headline": "*3 states* were once their own countries.",
+      "states": {
+        "Texas": "a",
+        "Vermont": "a",
+        "Hawaii": "a"
+      },
+      "legend": {
+        "a": {
+          "label": "Once its own country",
+          "color": "#ffd23f"
+        }
+      },
+      "note": "Texas (1836–1845), Vermont (1777–1791) and Hawaii (until *1898*).",
+      "source": "TSHA; Vermont Sec. of State; Hawaii State Archives",
+      "sources": [
+        "Texas State Historical Association (Republic of Texas)",
+        "Vermont Secretary of State (Vermont Republic)",
+        "Hawaii State Archives (Kingdom and Republic of Hawaii)"
+      ],
+      "caption": "3 states that were once countries 🏳️",
+      "status": "exported",
+      "char": {
+        "look": "cowboy",
+        "expr": "smug",
+        "armR": [
+          70,
+          30
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "image": "images/n11.png"
+    },
+    {
+      "id": "n12",
+      "slot": "2026-12-15T19:00:00-05:00",
+      "pillar": "money",
+      "format": "opinion",
+      "theme": "cream",
+      "topic": "first-100k-hardest",
+      "tag": "MONEY TRUTH",
+      "statement": "Your first *$100,000* is the hardest. After that, your money starts working too.",
+      "body": "At 7% a year, *$100,000* earns about *$7,000* in a single year.",
+      "char": {
+        "look": "suit",
+        "expr": "grin",
+        "armR": [
+          120,
+          150
+        ],
+        "propR": "cash",
+        "lookX": -0.4,
+        "side": "right"
+      },
+      "source": "Math: 7% of $100,000",
+      "sources": [
+        "Math: 100,000 × 0.07 = 7,000"
+      ],
+      "caption": "Why the first $100K matters most 💵",
+      "status": "exported",
+      "image": "images/n12.png"
+    },
+    {
+      "id": "n13",
+      "slot": "2026-12-16T09:00:00-05:00",
+      "pillar": "usa",
+      "format": "fact",
+      "theme": "navy",
+      "topic": "alaska-north-west-east",
+      "tag": "USA",
+      "headline": "*Alaska* is the most northern, the most western *and* the most eastern US state.",
+      "body": "Its Aleutian Islands cross the *180° line*, so a few of them sit in the Eastern Hemisphere.",
+      "char": {
+        "look": "tee",
+        "expr": "shock",
+        "armR": [
+          150,
+          170
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "USGS; NOAA",
+      "sources": [
+        "USGS / NOAA: Semisopochnoi Island (Aleutians) lies at about 179°46'E"
+      ],
+      "caption": "Alaska breaks the map 🧭",
+      "status": "exported",
+      "image": "images/n13.png"
+    },
+    {
+      "id": "n14",
+      "slot": "2026-12-16T19:00:00-05:00",
+      "pillar": "usa",
+      "format": "map",
+      "theme": "cream",
+      "topic": "no-daylight-saving-states",
+      "tag": "USA",
+      "headline": "Only *2 states* skip daylight saving time.",
+      "states": {
+        "Arizona": "a",
+        "Hawaii": "a"
+      },
+      "legend": {
+        "a": {
+          "label": "No daylight saving time",
+          "color": "#8fd8ff"
+        }
+      },
+      "note": "Hawaii never changes its clocks. Most of Arizona doesn't either, except the *Navajo Nation*.",
+      "source": "U.S. Department of Transportation",
+      "sources": [
+        "U.S. Department of Transportation (time zones and DST)",
+        "Arizona and Hawaii state law"
+      ],
+      "caption": "These 2 states keep the same time ⏰",
+      "status": "exported",
+      "char": {
+        "look": "tee",
+        "expr": "think",
+        "armR": [
+          150,
+          125
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "image": "images/n14.png"
+    }
+  ]
+}

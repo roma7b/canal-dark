@@ -16,7 +16,9 @@
   },
   "formats": {
     "fact": "one surprising, sourced fact: tag, headline, optional big number, short body, character reacting",
-    "myth": "myth vs fact panels, sourced"
+    "myth": "myth vs fact panels, sourced",
+    "opinion": "one clear statement (a stance, no question) and the fact that backs it",
+    "map": "US map: highlighted states by category, the reader finds their own state"
   },
   "themes": [
     "cream",
@@ -36,7 +38,9 @@
     "mythFact": 120,
     "tag": 22,
     "captionMin": 10,
-    "captionMax": 50
+    "captionMax": 50,
+    "statement": 130,
+    "note": 140
   },
   "noGo": [
     "you should buy",
@@ -60,7 +64,8 @@
     "Every fact and myth card cites at least one source in the manifest",
     "Topic keys are unique across all batches (feed/history.jsonl)",
     "Captions are short statements (10–50 characters): no question marks, nothing asking for comments, likes or shares (Lucas, Dec 2026)",
-    "The optional 'comment' is an extra fact posted by the profile, never a question"
+    "The optional 'comment' is an extra fact posted by the profile, never a question",
+    "Research 2026-12-02 (feed/research/2026-12-02-posts.md): 0–45 words on the image, the reader can locate themselves (state, country), a clear stance, the hook of the day, a fixed visual template"
   ],
   "disabledFormats": {
     "wyr": "asks for comments (engagement bait); Lucas asked for no comment requests, Dec 2026"

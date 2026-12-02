@@ -1,15 +1,16 @@
 // Build the posting board for a batch: one page with every post, its time (New York and
 // Brasília), the image and one-tap copy for the caption and the pinned comment.
 //
-//   node feed/board.mjs feed/batches/<id>      → feed/batches/<id>/board.html (images/ beside it)
+//   node feed/board.mjs feed/batches/<id> [title]   → feed/batches/<id>/board.html (images/ beside it)
 import fs from 'node:fs';
 import path from 'node:path';
 
 const dir = path.resolve(process.argv[2] || '');
+const TITLE = process.argv[3] || 'Posts da semana';
 const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
 const posts = [...manifest.posts].sort((a, b) => Date.parse(a.slot) - Date.parse(b.slot));
 const part = (iso, tz, o) => new Intl.DateTimeFormat('pt-BR', {timeZone: tz, ...o}).format(new Date(iso));
-const FORMAT = {fact: 'Fato', wyr: 'Would you rather', myth: 'Mito × fato'};
+const FORMAT = {fact: 'Fato', wyr: 'Would you rather', myth: 'Mito × fato', opinion: 'Opinião', map: 'Mapa'};
 const data = posts.map((p) => ({
   id: p.id,
   day: part(p.slot, 'America/Sao_Paulo', {weekday: 'long', day: '2-digit', month: 'long'}),
@@ -24,7 +25,7 @@ const data = posts.map((p) => ({
 }));
 const first = data[0], last = data[data.length - 1];
 
-const html = `<title>Posts da semana</title>
+const html = `<title>${TITLE}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
@@ -73,7 +74,7 @@ label.chk input{width:22px;height:22px;accent-color:#1d1b2e}
 @media(max-width:420px){.post{grid-template-columns:130px minmax(0,1fr);gap:14px}.time b{font-size:34px}}
 </style>
 <header class="band"><div class="wrap">
-<h1>Posts da semana</h1>
+<h1>${TITLE}</h1>
 <p class="sub">${data.length} posts · ${first.day} a ${last.day} · horários de Brasília, com Nova York ao lado</p>
 <div class="prog"><div class="bar"><i id="bar"></i></div><span id="count">0 de ${data.length} agendados</span></div>
 </div></header>
