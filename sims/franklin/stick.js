@@ -34,12 +34,16 @@ export function createChar(THREE, lookName) {
   cv.width = W;
   cv.height = H;
   const c = cv.getContext('2d');
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  const geo = new THREE.PlaneGeometry(4 / 3, 2);
-  geo.translate(0, 1 - (2 * (H - FEET)) / H, 0); // feet on y = 0
-  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false}));
+  // THREE = null gives a plain 2D canvas character (feed cards, 2D graphics)
+  let tex = null, mesh = null;
+  if (THREE) {
+    tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const geo = new THREE.PlaneGeometry(4 / 3, 2);
+    geo.translate(0, 1 - (2 * (H - FEET)) / H, 0); // feet on y = 0
+    mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false}));
+  }
 
   const stroke = (pts, w, col = INK) => {
     c.strokeStyle = col;
@@ -704,7 +708,7 @@ export function createChar(THREE, lookName) {
     if (L.hat) hatOn(hx, hy);
     c.restore();
     c.restore();
-    tex.needsUpdate = true;
+    if (tex) tex.needsUpdate = true;
   };
 
   draw();

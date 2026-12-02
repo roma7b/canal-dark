@@ -1,0 +1,418 @@
+{
+  "id": "2026-12-03",
+  "profile": "lucas",
+  "note": "First batch. Facts reused from the sourced narration files of the videos (sims/*/narracao.md).",
+  "posts": [
+    {
+      "id": "p01",
+      "slot": "2026-12-03T09:00:00-05:00",
+      "pillar": "geo",
+      "format": "fact",
+      "theme": "navy",
+      "status": "exported",
+      "topic": "sudan-pyramids",
+      "tag": "DID YOU KNOW?",
+      "headline": "The country with the most pyramids *isn't Egypt*.",
+      "big": "230+",
+      "body": "It's *Sudan*. Egypt has about 120 to 140, and Sudan's are smaller and steeper.",
+      "char": {
+        "look": "tourist",
+        "expr": "shock",
+        "armR": [
+          150,
+          170
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "Guinness World Records",
+      "sources": [
+        "Guinness World Records, Most ancient pyramids (country), 2025"
+      ],
+      "caption": "Did you know this? 🤯 #history",
+      "comment": "Sudan has at least 230 standing ancient pyramids 🔺",
+      "image": "images/p01.png"
+    },
+    {
+      "id": "p02",
+      "slot": "2026-12-03T19:00:00-05:00",
+      "pillar": "question",
+      "format": "wyr",
+      "theme": "cream",
+      "status": "exported",
+      "topic": "wyr-million-vs-penny",
+      "a": "*$1,000,000* in cash today",
+      "b": "*1 penny* that doubles every day for 30 days",
+      "char": {
+        "look": "suit",
+        "expr": "think",
+        "armR": [
+          150,
+          125
+        ],
+        "lookX": -0.6,
+        "side": "right"
+      },
+      "caption": "A or B? Think before you answer 👇",
+      "comment": "On day 30, the penny is worth $5,368,709.12 😱",
+      "sources": [
+        "Math: $0.01 × 2^29 = $5,368,709.12"
+      ],
+      "image": "images/p02.png",
+      "commentWhen": "Responder nos comentários depois de algumas horas (não fixar logo)"
+    },
+    {
+      "id": "p03",
+      "slot": "2026-12-04T09:00:00-05:00",
+      "pillar": "money",
+      "format": "fact",
+      "theme": "cream",
+      "status": "exported",
+      "topic": "ronald-read-janitor",
+      "tag": "TRUE STORY",
+      "headline": "A janitor who held his coat together with safety pins left *$8 million*.",
+      "body": "Ronald Read of Vermont gave *$6 million* of it to his town's hospital and library.",
+      "char": {
+        "look": "readOld",
+        "expr": "smug",
+        "armR": [
+          40,
+          10
+        ],
+        "propR": "mop",
+        "lookX": -0.4,
+        "side": "right"
+      },
+      "source": "Boston Globe; Wikipedia",
+      "sources": [
+        "Boston Globe, 2015-02-04",
+        "Wikipedia, Ronald Read (philanthropist)"
+      ],
+      "caption": "How did a janitor do this? 🧹💰",
+      "comment": "He bought boring dividend stocks, reinvested and almost never sold.",
+      "image": "images/p03.png"
+    },
+    {
+      "id": "p04",
+      "slot": "2026-12-04T19:00:00-05:00",
+      "pillar": "geo",
+      "format": "myth",
+      "theme": "navy",
+      "status": "exported",
+      "topic": "tallest-people-turkiye",
+      "myth": "The tallest people in the world are *Dutch*.",
+      "fact": "The Dutch are tallest *on average*, but the tallest man and woman alive are both from *Türkiye*.",
+      "char": {
+        "look": "tourist",
+        "expr": "shock",
+        "lookX": -0.6,
+        "lookY": -0.6,
+        "side": "right"
+      },
+      "source": "Guinness World Records; NCD-RisC",
+      "sources": [
+        "Guinness World Records (Sultan Kösen 251 cm, Rumeysa Gelgi 215 cm)",
+        "NCD-RisC (average height by country)"
+      ],
+      "caption": "Did you know this one? 🇹🇷",
+      "comment": "Sultan Kösen is 251 cm (8 ft 3 in) tall 😮",
+      "image": "images/p04.png"
+    },
+    {
+      "id": "p05",
+      "slot": "2026-12-05T09:00:00-05:00",
+      "pillar": "usa",
+      "format": "fact",
+      "theme": "navy",
+      "status": "exported",
+      "topic": "alaska-coastline",
+      "tag": "USA",
+      "headline": "*Alaska* has more coastline than all the other states *combined*.",
+      "big": "6,640 mi",
+      "body": "That's more than half of America's entire coastline.",
+      "char": {
+        "look": "tee",
+        "expr": "grin",
+        "armR": [
+          150,
+          170
+        ],
+        "lookX": -0.4,
+        "side": "right"
+      },
+      "source": "NOAA Office for Coastal Management",
+      "sources": [
+        "NOAA: Alaska 6,640 mi of general coastline, US total 12,383 mi"
+      ],
+      "caption": "Have you ever been to Alaska? 🇺🇸",
+      "comment": "6,640 of the 12,383 miles of US coastline are in Alaska.",
+      "image": "images/p05.png"
+    },
+    {
+      "id": "p06",
+      "slot": "2026-12-05T19:00:00-05:00",
+      "pillar": "question",
+      "format": "wyr",
+      "theme": "red",
+      "status": "exported",
+      "topic": "wyr-monaco-vs-iceland",
+      "a": "The most *crowded* country on Earth (Monaco)",
+      "b": "The *emptiest* country in Europe (Iceland)",
+      "char": {
+        "look": "hoodie",
+        "expr": "think",
+        "armR": [
+          150,
+          125
+        ],
+        "lookX": -0.6,
+        "side": "right"
+      },
+      "caption": "Where would you rather live? 👇",
+      "comment": "Monaco: about 19,000 people per km². Iceland: about 4.",
+      "sources": [
+        "UN / World Bank population density; Statistics Iceland"
+      ],
+      "image": "images/p06.png"
+    },
+    {
+      "id": "p07",
+      "slot": "2026-12-06T09:00:00-05:00",
+      "pillar": "usa",
+      "format": "fact",
+      "theme": "cream",
+      "status": "exported",
+      "topic": "nj-self-serve-gas",
+      "tag": "USA",
+      "headline": "In *New Jersey*, you're not allowed to pump your own gas.",
+      "body": "It's the *only state* left with a full ban. An attendant does it for you.",
+      "char": {
+        "look": "worker",
+        "expr": "smug",
+        "armR": [
+          70,
+          30
+        ],
+        "propR": "nozzle",
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "NJ Senate bill S1047 (2026); CBS News",
+      "sources": [
+        "NJ Senate bill S1047 text (2026)",
+        "CBS News"
+      ],
+      "caption": "Would you like this rule? ⛽",
+      "comment": "The ban dates back to 1949.",
+      "image": "images/p07.png"
+    },
+    {
+      "id": "p08",
+      "slot": "2026-12-06T19:00:00-05:00",
+      "pillar": "money",
+      "format": "fact",
+      "theme": "cream",
+      "status": "exported",
+      "topic": "franklin-200-years",
+      "tag": "TRUE STORY",
+      "headline": "Ben Franklin left two cities *£1,000* each and banned spending it for *200 years*.",
+      "body": "By the end, those two little gifts had grown into more than *$6 million*.",
+      "char": {
+        "look": "franklin",
+        "expr": "smug",
+        "armR": [
+          118,
+          150
+        ],
+        "propR": "bag",
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "Founders Online; Historynet",
+      "sources": [
+        "Founders Online (Franklin to Richard Price, 1785)",
+        "Historynet",
+        "My Modern Met"
+      ],
+      "caption": "Could you wait 200 years? 🪙",
+      "comment": "The secret: interest that earns interest of its own.",
+      "image": "images/p08.png"
+    },
+    {
+      "id": "p09",
+      "slot": "2026-12-07T09:00:00-05:00",
+      "pillar": "geo",
+      "format": "myth",
+      "theme": "navy",
+      "status": "exported",
+      "topic": "elbrus-vs-mont-blanc",
+      "myth": "*Mont Blanc* is the highest mountain in Europe.",
+      "fact": "It's *Mount Elbrus* in Russia: 18,510 ft. Mont Blanc is about 15,770 ft.",
+      "char": {
+        "look": "hoodie",
+        "expr": "shock",
+        "lookX": -0.6,
+        "side": "right"
+      },
+      "source": "Elbrus 5,642 m; Mont Blanc 4,806 m",
+      "sources": [
+        "Common reference: Elbrus 5,642 m, Mont Blanc 4,806 m (Caucasus counted as Europe)"
+      ],
+      "caption": "Did you get this one right? 🏔️",
+      "comment": "It depends on counting the Caucasus as Europe, which most geographers do.",
+      "image": "images/p09.png"
+    },
+    {
+      "id": "p10",
+      "slot": "2026-12-07T19:00:00-05:00",
+      "pillar": "money",
+      "format": "fact",
+      "theme": "red",
+      "status": "exported",
+      "topic": "wayne-apple-800",
+      "tag": "TRUE STORY",
+      "headline": "Apple's third co-founder sold his *10%* for *$800*.",
+      "body": "Twelve days in, Ronald Wayne walked away. Today that stake would be worth *hundreds of billions*.",
+      "char": {
+        "look": "wayne",
+        "expr": "grin",
+        "armR": [
+          125,
+          150
+        ],
+        "propR": "cash",
+        "lookX": -0.3,
+        "side": "right"
+      },
+      "source": "Fortune; Cult of Mac",
+      "sources": [
+        "Fortune (2025)",
+        "Cult of Mac",
+        "Snopes"
+      ],
+      "caption": "Would you have sold? 🍎",
+      "comment": "He says he has no regrets.",
+      "image": "images/p10.png"
+    },
+    {
+      "id": "p11",
+      "slot": "2026-12-08T09:00:00-05:00",
+      "pillar": "usa",
+      "format": "fact",
+      "theme": "navy",
+      "status": "exported",
+      "topic": "texas-vs-europe",
+      "tag": "USA",
+      "headline": "*Texas* is bigger than every country in Europe *except Russia*.",
+      "big": "268,596 sq mi",
+      "body": "Bigger than France, Ukraine or Spain.",
+      "char": {
+        "look": "cowboy",
+        "expr": "smug",
+        "armR": [
+          70,
+          30
+        ],
+        "lookX": -0.4,
+        "side": "right"
+      },
+      "source": "U.S. Census Bureau",
+      "sources": [
+        "U.S. Census Bureau (Texas 268,596 sq mi)",
+        "Ukraine 603,628 km² (233,062 sq mi)"
+      ],
+      "caption": "Texans, did you know this? 🤠",
+      "comment": "Ukraine, the biggest country fully in Europe, is about 233,000 sq mi.",
+      "image": "images/p11.png"
+    },
+    {
+      "id": "p12",
+      "slot": "2026-12-08T19:00:00-05:00",
+      "pillar": "geo",
+      "format": "fact",
+      "theme": "cream",
+      "status": "exported",
+      "topic": "baarle-border-houses",
+      "tag": "WEIRD BUT TRUE",
+      "headline": "In one town, the border between *Belgium* and the *Netherlands* runs through houses.",
+      "body": "In Baarle, your *front door* decides which country you live in.",
+      "char": {
+        "look": "tourist",
+        "expr": "think",
+        "armR": [
+          150,
+          125
+        ],
+        "lookX": -0.5,
+        "side": "right"
+      },
+      "source": "Wikipedia; Atlas Obscura",
+      "sources": [
+        "Wikipedia, Baarle-Hertog",
+        "Atlas Obscura, House with two numbers"
+      ],
+      "caption": "Which side would you pick? 🏠",
+      "comment": "Some houses there even have two addresses, one Belgian and one Dutch.",
+      "image": "images/p12.png"
+    },
+    {
+      "id": "p13",
+      "slot": "2026-12-09T09:00:00-05:00",
+      "pillar": "question",
+      "format": "wyr",
+      "theme": "red",
+      "status": "exported",
+      "topic": "wyr-10pct-startup-vs-800",
+      "a": "*10%* of a tiny startup run out of a garage",
+      "b": "*$800* cash today, no risk at all",
+      "char": {
+        "look": "wayne",
+        "expr": "think",
+        "armR": [
+          150,
+          125
+        ],
+        "lookX": -0.6,
+        "side": "right"
+      },
+      "caption": "Be honest: A or B? 👇",
+      "comment": "Ronald Wayne picked B in 1976. The garage startup was Apple.",
+      "sources": [
+        "Fortune (2025)"
+      ],
+      "image": "images/p13.png"
+    },
+    {
+      "id": "p14",
+      "slot": "2026-12-09T19:00:00-05:00",
+      "pillar": "usa",
+      "format": "fact",
+      "theme": "red",
+      "status": "exported",
+      "topic": "kentucky-bourbon-barrels",
+      "tag": "USA",
+      "headline": "*Kentucky* has more barrels of bourbon than people.",
+      "big": "14M barrels",
+      "body": "That's about *3 barrels* for every person in the state.",
+      "char": {
+        "look": "tee",
+        "expr": "grin",
+        "armR": [
+          130,
+          160
+        ],
+        "propR": "beer",
+        "lookX": -0.4,
+        "side": "right"
+      },
+      "source": "Kentucky Distillers' Association",
+      "sources": [
+        "Kentucky Distillers' Association (2024): about 14 million barrels aging",
+        "U.S. Census Bureau: about 4.5 million people"
+      ],
+      "caption": "Who here has tried bourbon? 🥃",
+      "comment": "Almost all the world's bourbon is made in Kentucky.",
+      "image": "images/p14.png"
+    }
+  ]
+}

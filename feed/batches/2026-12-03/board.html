@@ -1,0 +1,115 @@
+<title>Posts da semana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, the brand of the posts themselves
+   IDEA a printed weekly posting schedule pinned next to the phone
+   PICTURE the schedule itself: big hanging times, each post's card image beside its caption
+   COLOUR yellow #ffd23f band, ink #1d1b2e, cream #f6ecd8 ground; night ink ground
+   TYPE Inter 900 display + Inter 500/700 text
+   LAYOUT laptop: time column | image | caption and actions; phone: time over image and actions */
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd8,#15131f);--ink:light-dark(#1d1b2e,#f4efe4);--card:light-dark(#fffaf0,#211e30);--line:light-dark(#1d1b2e,#4a4560);--soft:light-dark(#5a5468,#b9b2c8);--yel:#ffd23f;--ok:light-dark(#2f7a3f,#6fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.band{background:var(--yel);color:#1d1b2e;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px;border-bottom:6px solid #1d1b2e}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:900 clamp(32px,6vw,48px)/1.05 Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:8px 0 0;font-weight:500}
+.prog{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}
+.bar{flex:1;max-width:360px;height:14px;border:3px solid #1d1b2e;border-radius:10px;background:#fffaf0;overflow:hidden}
+.bar i{display:block;height:100%;background:#1d1b2e;width:0;transition:width .3s}
+main.band{padding-block:28px 56px}
+h2{font:900 22px/1.2 Inter,sans-serif;margin:30px 0 12px;text-transform:none}
+h2:first-child{margin-top:0}
+.post{display:grid;grid-template-columns:110px 220px minmax(0,1fr);gap:20px;align-items:start;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:6px 6px 0 var(--line)}
+.post.done{opacity:.55}
+.time b{display:block;font:900 40px/1 Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.time span{display:block;color:var(--soft);font-size:14px;margin-top:4px;white-space:nowrap}
+.thumb img{display:block;width:100%;border-radius:10px;border:2px solid var(--line)}
+.thumb a{display:block}
+.thumb small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.meta{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 6px}
+.cap{font:700 20px/1.35 Inter,sans-serif;margin:0 0 10px;overflow-wrap:anywhere}
+.com{margin:0 0 10px;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+button{font:700 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:3px solid var(--line);background:var(--yel);color:#1d1b2e;cursor:pointer}
+button.alt{background:var(--card);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+label.chk{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+label.chk input{width:22px;height:22px;accent-color:#1d1b2e}
+.src{font-size:13px;color:var(--soft);margin:4px 0 0}
+.how{font-size:15px;color:var(--soft);max-width:70ch}
+@media(max-width:720px){.post{grid-template-columns:150px minmax(0,1fr)}.thumb{grid-column:1;grid-row:1}.time{grid-column:2;grid-row:1}.body{grid-column:1/-1;grid-row:2}}
+@media(max-width:420px){.post{grid-template-columns:130px minmax(0,1fr);gap:14px}.time b{font-size:34px}}
+</style>
+<header class="band"><div class="wrap">
+<h1>Posts da semana</h1>
+<p class="sub">14 posts · quinta-feira, 03 de dezembro a quarta-feira, 09 de dezembro · horários de Brasília, com Nova York ao lado</p>
+<div class="prog"><div class="bar"><i id="bar"></i></div><span id="count">0 de 14 agendados</span></div>
+</div></header>
+<main class="band"><div class="wrap">
+<p class="how">Para cada post: toque na imagem e salve, copie a legenda, agende no Facebook no horário indicado e marque "Agendado". O comentário é para fixar depois de publicar.</p>
+<div id="list"></div>
+</div></main>
+<script>
+{
+const POSTS = [{"id":"p01","day":"quinta-feira, 03 de dezembro","brt":"11:00","ny":"09:00","img":"images/p01.png","format":"Fato","caption":"Did you know this? 🤯 #history","comment":"Sudan has at least 230 standing ancient pyramids 🔺","commentWhen":"","sources":"Guinness World Records, Most ancient pyramids (country), 2025"},{"id":"p02","day":"quinta-feira, 03 de dezembro","brt":"21:00","ny":"19:00","img":"images/p02.png","format":"Would you rather","caption":"A or B? Think before you answer 👇","comment":"On day 30, the penny is worth $5,368,709.12 😱","commentWhen":"Responder nos comentários depois de algumas horas (não fixar logo)","sources":"Math: $0.01 × 2^29 = $5,368,709.12"},{"id":"p03","day":"sexta-feira, 04 de dezembro","brt":"11:00","ny":"09:00","img":"images/p03.png","format":"Fato","caption":"How did a janitor do this? 🧹💰","comment":"He bought boring dividend stocks, reinvested and almost never sold.","commentWhen":"","sources":"Boston Globe, 2015-02-04 · Wikipedia, Ronald Read (philanthropist)"},{"id":"p04","day":"sexta-feira, 04 de dezembro","brt":"21:00","ny":"19:00","img":"images/p04.png","format":"Mito × fato","caption":"Did you know this one? 🇹🇷","comment":"Sultan Kösen is 251 cm (8 ft 3 in) tall 😮","commentWhen":"","sources":"Guinness World Records (Sultan Kösen 251 cm, Rumeysa Gelgi 215 cm) · NCD-RisC (average height by country)"},{"id":"p05","day":"sábado, 05 de dezembro","brt":"11:00","ny":"09:00","img":"images/p05.png","format":"Fato","caption":"Have you ever been to Alaska? 🇺🇸","comment":"6,640 of the 12,383 miles of US coastline are in Alaska.","commentWhen":"","sources":"NOAA: Alaska 6,640 mi of general coastline, US total 12,383 mi"},{"id":"p06","day":"sábado, 05 de dezembro","brt":"21:00","ny":"19:00","img":"images/p06.png","format":"Would you rather","caption":"Where would you rather live? 👇","comment":"Monaco: about 19,000 people per km². Iceland: about 4.","commentWhen":"","sources":"UN / World Bank population density; Statistics Iceland"},{"id":"p07","day":"domingo, 06 de dezembro","brt":"11:00","ny":"09:00","img":"images/p07.png","format":"Fato","caption":"Would you like this rule? ⛽","comment":"The ban dates back to 1949.","commentWhen":"","sources":"NJ Senate bill S1047 text (2026) · CBS News"},{"id":"p08","day":"domingo, 06 de dezembro","brt":"21:00","ny":"19:00","img":"images/p08.png","format":"Fato","caption":"Could you wait 200 years? 🪙","comment":"The secret: interest that earns interest of its own.","commentWhen":"","sources":"Founders Online (Franklin to Richard Price, 1785) · Historynet · My Modern Met"},{"id":"p09","day":"segunda-feira, 07 de dezembro","brt":"11:00","ny":"09:00","img":"images/p09.png","format":"Mito × fato","caption":"Did you get this one right? 🏔️","comment":"It depends on counting the Caucasus as Europe, which most geographers do.","commentWhen":"","sources":"Common reference: Elbrus 5,642 m, Mont Blanc 4,806 m (Caucasus counted as Europe)"},{"id":"p10","day":"segunda-feira, 07 de dezembro","brt":"21:00","ny":"19:00","img":"images/p10.png","format":"Fato","caption":"Would you have sold? 🍎","comment":"He says he has no regrets.","commentWhen":"","sources":"Fortune (2025) · Cult of Mac · Snopes"},{"id":"p11","day":"terça-feira, 08 de dezembro","brt":"11:00","ny":"09:00","img":"images/p11.png","format":"Fato","caption":"Texans, did you know this? 🤠","comment":"Ukraine, the biggest country fully in Europe, is about 233,000 sq mi.","commentWhen":"","sources":"U.S. Census Bureau (Texas 268,596 sq mi) · Ukraine 603,628 km² (233,062 sq mi)"},{"id":"p12","day":"terça-feira, 08 de dezembro","brt":"21:00","ny":"19:00","img":"images/p12.png","format":"Fato","caption":"Which side would you pick? 🏠","comment":"Some houses there even have two addresses, one Belgian and one Dutch.","commentWhen":"","sources":"Wikipedia, Baarle-Hertog · Atlas Obscura, House with two numbers"},{"id":"p13","day":"quarta-feira, 09 de dezembro","brt":"11:00","ny":"09:00","img":"images/p13.png","format":"Would you rather","caption":"Be honest: A or B? 👇","comment":"Ronald Wayne picked B in 1976. The garage startup was Apple.","commentWhen":"","sources":"Fortune (2025)"},{"id":"p14","day":"quarta-feira, 09 de dezembro","brt":"21:00","ny":"19:00","img":"images/p14.png","format":"Fato","caption":"Who here has tried bourbon? 🥃","comment":"Almost all the world's bourbon is made in Kentucky.","commentWhen":"","sources":"Kentucky Distillers' Association (2024): about 14 million barrels aging · U.S. Census Bureau: about 4.5 million people"}];
+const KEY = 'board-2026-12-03';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+const list = document.getElementById('list');
+let html = '', day = '';
+for (const p of POSTS) {
+  if (p.day !== day) { day = p.day; html += '<h2>' + esc(day.charAt(0).toUpperCase() + day.slice(1)) + '</h2>'; }
+  html += '<article class="post' + (done[p.id] ? ' done' : '') + '" id="' + esc(p.id) + '">'
+    + '<div class="time"><b>' + esc(p.brt) + '</b><span>Brasília</span><span>' + esc(p.ny) + ' Nova York</span></div>'
+    + '<div class="thumb"><a href="' + esc(p.img) + '"><img src="' + esc(p.img) + '" alt="Imagem do post ' + esc(p.id) + '" loading="lazy"></a><small>Toque para abrir e salvar</small></div>'
+    + '<div class="body"><p class="meta">' + esc(p.id.toUpperCase()) + ' · ' + esc(p.format) + '</p>'
+    + '<p class="cap">' + esc(p.caption) + '</p>'
+    + '<div class="row"><button data-copy="cap" data-id="' + esc(p.id) + '">Copiar legenda</button>'
+    + (p.comment ? '<button class="alt" data-copy="com" data-id="' + esc(p.id) + '">Copiar comentário</button>' : '') + '</div>'
+    + (p.comment ? '<p class="com">' + (p.commentWhen ? esc(p.commentWhen) + ': ' : 'Comentário para fixar: ') + esc(p.comment) + '</p>' : '')
+    + '<label class="chk"><input type="checkbox" data-done="' + esc(p.id) + '"' + (done[p.id] ? ' checked' : '') + '> Agendado</label>'
+    + (p.sources ? '<p class="src">Fontes: ' + esc(p.sources) + '</p>' : '') + '</div></article>';
+}
+list.innerHTML = html;
+const count = () => {
+  const n = POSTS.filter((p) => done[p.id]).length;
+  document.getElementById('count').textContent = n + ' de ' + POSTS.length + ' agendados';
+  document.getElementById('bar').style.width = (100 * n / POSTS.length) + '%';
+};
+count();
+const copy = async (text, btn) => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    t.remove();
+  }
+  const was = btn.textContent;
+  btn.textContent = ok ? 'Copiado ✓' : 'Não deu: selecione o texto';
+  btn.classList.toggle('ok', ok);
+  setTimeout(() => { btn.textContent = was; btn.classList.remove('ok'); }, 1600);
+};
+list.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-copy]');
+  if (!b) return;
+  const p = POSTS.find((x) => x.id === b.dataset.id);
+  copy(b.dataset.copy === 'cap' ? p.caption : p.comment, b);
+});
+list.addEventListener('change', (e) => {
+  const c = e.target.closest('input[data-done]');
+  if (!c) return;
+  done[c.dataset.done] = c.checked;
+  save();
+  c.closest('.post').classList.toggle('done', c.checked);
+  count();
+});
+}
+</script>
