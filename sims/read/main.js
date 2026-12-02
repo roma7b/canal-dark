@@ -597,7 +597,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   // ---------------------------------------------------------------- town update (hook, life, gifts, payoff)
   const townUpd = (t, mode) => {
     scene.background = mode === 'payoff' ? skyDusk : skyWinter;
-    scene.fog = new THREE.Fog(mode === 'payoff' ? '#d9a7a0' : '#dfe6f2', 16, 60);
+    scene.fog = new THREE.Fog(mode === 'payoff' ? '#d9a7a0' : '#dfe6f2', mode === 'payoff' ? 24 : 16, 70);
     hemi.color.set('#ffffff');
     hemi.groundColor.set('#8a90b0');
     hemi.intensity = 1.25;
@@ -706,13 +706,13 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     const PL = TW.pile;
     PL.begin();
     if (mode === 'payoff') {
-      const pk = prog(t, T.paycheck, T.eight15 + 0.2, easeInOutCubic);
+      const pk = prog(t, T.lottery - 0.2, T.eight15 + 0.2, easeInOutCubic);
       const r = rng(19);
       const H = 4.6 * pk;
       for (let i = 0; i < 760; i++) {
         const u = r(), a = r() * Math.PI * 2, rr = Math.sqrt(r());
         if (pk <= 0) break;
-        PL.push(4.4 + Math.cos(a) * (1 - u) * 3.0 * rr, u * H, -4.6 + Math.sin(a) * (1 - u) * 2.0 * rr, (r() - 0.5) * 0.8, r() * 3, (r() - 0.5) * 0.8, 1.6);
+        PL.push(6.9 + Math.cos(a) * (1 - u) * 1.9 * rr, u * H, -3.2 + Math.sin(a) * (1 - u) * 1.6 * rr, (r() - 0.5) * 0.8, r() * 3, (r() - 0.5) * 0.8, 1.6);
       }
       if (t > T.dollars - 0.05) {
         for (let i = 0; i < 240; i++) {
@@ -720,10 +720,10 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
           const a = r() * Math.PI * 2, sp = 1.2 + r() * 2.4, up = 4 + r() * 4;
           const tau = t - t0;
           if (tau <= 0) continue;
-          PL.push(4.4 + Math.cos(a) * sp * tau, Math.max(0.02, 4.0 + up * tau - 4.9 * tau * tau), -4.6 + Math.sin(a) * sp * tau * 0.6 + 2.0 * tau, tau * 9, tau * 6, i, 1.4);
+          PL.push(6.9 + Math.cos(a) * sp * tau, Math.max(0.02, 4.0 + up * tau - 4.9 * tau * tau), -3.0 + Math.sin(a) * sp * tau * 0.6 + 2.0 * tau, tau * 9, tau * 6, i, 1.4);
         }
       }
-      warm.position.set(4.4, 3, -3);
+      warm.position.set(6.9, 3, -1.6);
       warm.intensity = 4 * pk;
       warm.color.set('#ffcf5a');
     } else warm.intensity = 0;
@@ -854,10 +854,10 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
       [SHOTS[4].end, 1.0, 1.6, 5.8, 1.0, 1.45, -0.4],
     ])},
     payoff: {g: town, upd: (t) => townUpd(t, 'payoff'), cam: camPath([
-      [SHOTS[5].start, 4.4, 1.8, 4.6, 4.4, 1.6, -1.4],
-      [T.paycheck, 4.4, 2.0, 6.2, 4.4, 2.0, -2.0],
-      [T.eight15, 4.4, 2.6, 9.6, 4.4, 2.8, -3.0],
-      [TL.duration, 4.4, 2.8, 10.4, 4.4, 3.0, -3.0],
+      [SHOTS[5].start, 5.4, 2.6, 6.6, 5.6, 1.9, -2.0],
+      [T.paycheck, 5.5, 2.9, 8.0, 5.7, 2.3, -2.4],
+      [T.eight15, 5.6, 3.2, 10.4, 5.8, 2.8, -2.8],
+      [TL.duration, 5.6, 3.4, 11.2, 5.8, 3.0, -2.8],
     ])},
   };
 
