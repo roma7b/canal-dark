@@ -1,0 +1,6 @@
+{
+  "duration": 31.2,
+  "voice": "sims/soundfake/narracao-fit.wav",
+  "words": "sims/soundfake/narracao-fit-words.json",
+  "accent": ["five", "fake", "true", "west", "two", "four", "miles", "europe", "brazil", "canada", "mammoths", "alive", "pyramid", "island", "russia"]
+}
