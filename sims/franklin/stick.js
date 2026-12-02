@@ -23,6 +23,8 @@ export const LOOKS = {
   wayneOld: {coat: '#5d6b7a', dark: '#46525e', hairStyle: 'short', hair: '#d8d3ca', glasses: true, mustache: '#e9e5dd'},
   jobs: {coat: '#b08a5a', dark: '#8a6a40', hairStyle: 'long', hair: '#2a1d16', beard: '#2a1d16'},
   woz: {coat: '#3f6fa8', dark: '#2f5583', hairStyle: 'short', hair: '#3a2a20', beard: '#3a2a20', glasses: true},
+  read: {coat: '#6b7a4a', dark: '#4e5a34', hat: 'cap', hatColor: '#7a3b2e', glasses: true, pins: true, patch: '#a8925a'},
+  readOld: {coat: '#6b7a4a', dark: '#4e5a34', hat: 'cap', hatColor: '#7a3b2e', glasses: true, pins: true, patch: '#a8925a', hairStyle: 'short', hair: '#e2ddd3'},
   bishop: {coat: '#7b3fa0', dark: '#5a2c78', hat: 'mitre', hatColor: '#f4f1ea', dress: true, trim: '#e8c75a'},
 };
 
@@ -161,6 +163,61 @@ export function createChar(THREE, lookName) {
       c.stroke();
       c.fillStyle = '#9fd3ff';
       c.fillRect(-12, -27, 24, 44);
+    } else if (kind === 'nozzle') {
+      c.rotate(-side * 0.6);
+      c.fillStyle = '#2b2d42';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-14, -20, 28, 44, 6);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.moveTo(0, -20);
+      c.lineTo(side * 40, -46);
+      c.lineWidth = 12;
+      c.strokeStyle = INK;
+      c.stroke();
+      c.beginPath();
+      c.moveTo(0, 24);
+      c.quadraticCurveTo(-side * 30, 90, -side * 80, 110);
+      c.lineWidth = 9;
+      c.stroke();
+    } else if (kind === 'mop') {
+      c.rotate(side * 0.25);
+      stroke([[0, -150], [0, 150]], 10, '#a8763e');
+      c.beginPath();
+      c.roundRect(-40, 140, 80, 46, 14);
+      c.fillStyle = '#e8e2cf';
+      c.fill();
+      c.lineWidth = 6;
+      c.strokeStyle = INK;
+      c.stroke();
+      for (let i = -30; i <= 30; i += 12) stroke([[i, 186], [i * 1.2, 214]], 7, '#d8d0b8');
+    } else if (kind === 'news') {
+      c.rotate(side * 0.08);
+      c.fillStyle = '#f4f1e8';
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.roundRect(-70, -96, 140, 110, 6);
+      c.fill();
+      c.stroke();
+      c.font = '900 20px Inter';
+      c.textAlign = 'center';
+      c.fillStyle = INK;
+      c.fillText('JOURNAL', 0, -72);
+      c.fillStyle = '#9a8f80';
+      for (let i = 0; i < 5; i++) c.fillRect(-58, -58 + i * 14, i % 2 ? 50 : 116, 6);
+      c.fillStyle = '#2f7a3f';
+      c.beginPath();
+      c.moveTo(14, -6);
+      c.lineTo(34, -26);
+      c.lineTo(46, -18);
+      c.lineTo(60, -40);
+      c.lineWidth = 5;
+      c.strokeStyle = '#2f7a3f';
+      c.stroke();
     } else if (kind === 'cash') {
       c.rotate(side * 0.15);
       for (let i = 0; i < 4; i++) {
@@ -510,6 +567,34 @@ export function createChar(THREE, lookName) {
       stroke([[CX + 14, 326], [CX + 18, 392]], 5);
     }
     if (L.buttons) for (let i = 0; i < 4; i++) blob(CX + (L.vest ? 0 : 40), 380 + i * 42, 7, 7, L.buttons, 4);
+    if (L.patch) {
+      c.fillStyle = L.patch;
+      c.beginPath();
+      c.roundRect(CX - 58, 470, 46, 40, 6);
+      c.fill();
+      c.setLineDash([8, 6]);
+      c.lineWidth = 4;
+      c.strokeStyle = INK;
+      c.stroke();
+      c.setLineDash([]);
+    }
+    if (L.pins) {
+      for (const [y, a] of [[372, 0.3], [430, -0.2], [494, 0.25]]) {
+        c.save();
+        c.translate(CX + 6, y);
+        c.rotate(a);
+        c.lineWidth = 5;
+        c.strokeStyle = '#c9ccd6';
+        c.beginPath();
+        c.ellipse(0, 0, 22, 7, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = '#e8b53a';
+        c.beginPath();
+        c.arc(-22, 0, 6, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+    }
     c.restore();
     bodyPath();
     c.lineWidth = 11;
