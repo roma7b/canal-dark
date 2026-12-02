@@ -46,6 +46,9 @@ export const LOOKS = {
   aud2: {coat: '#c96a5a', dark: '#a04a3a', dress: true, hairStyle: 'bun', hair: '#8a6a4a'},
   aud3: {coat: '#3aa76d', dark: '#2a7d50', hairStyle: 'short', hair: '#d8d3ca', mustache: '#d8d3ca'},
   aud4: {coat: '#8a62a8', dark: '#694884', hairStyle: 'long', hair: '#d9d4cc', glasses: true},
+  // gimli (own profile): the two pilots of Flight 143
+  captain: {coat: '#f4f4f4', dark: '#d2d2d2', hat: 'pilot', hatColor: '#1f2a44', mustache: '#6b4a32', tie: '#1d1b2e'},
+  fo: {coat: '#f4f4f4', dark: '#d2d2d2', hat: 'pilot', hatColor: '#1f2a44', tie: '#1d1b2e', glasses: true},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
 };
 
@@ -393,6 +396,24 @@ export function createChar(THREE, lookName, res = 1) {
       c.stroke();
       stroke([[hx, hy - 200], [hx, hy - 100]], 10, '#e8b53a');
       stroke([[hx - 28, hy - 160], [hx + 28, hy - 160]], 10, '#e8b53a');
+    } else if (L.hat === 'pilot') {
+      c.fillStyle = col;
+      c.strokeStyle = INK;
+      c.lineWidth = 9;
+      c.beginPath();
+      c.ellipse(hx, hy - 108, 134, 50, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.roundRect(hx - 104, hy - 112, 208, 42, 10);
+      c.fill();
+      c.stroke();
+      stroke([[hx - 100, hy - 84], [hx + 100, hy - 84]], 10, '#e8b53a');
+      c.fillStyle = INK;
+      c.beginPath();
+      c.ellipse(hx + 10, hy - 66, 120, 20, 0.03, 0, Math.PI);
+      c.fill();
+      blob(hx, hy - 120, 18, 14, '#e8b53a', 5);
     } else if (L.hat === 'fedora') {
       c.fillStyle = col;
       c.strokeStyle = INK;
