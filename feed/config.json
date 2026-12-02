@@ -4,37 +4,65 @@
   "audience": "US 76.5 %, Canada 8.6 %, UK 5.3 % (Facebook insights, Dec 2026)",
   "timezone": "America/New_York",
   "timezoneNote": "09:00 and 19:00 New York = 11:00 and 21:00 Brasília (Dec–Feb, no daylight saving in Brazil)",
-  "slotsPerDay": ["09:00", "19:00"],
+  "slotsPerDay": [
+    "09:00",
+    "19:00"
+  ],
   "postsPerBatch": 14,
-  "image": {"width": 1080, "height": 1350, "note": "4:5 portrait, takes the most room in the mobile feed"},
+  "image": {
+    "width": 1080,
+    "height": 1350,
+    "note": "4:5 portrait, takes the most room in the mobile feed"
+  },
   "formats": {
     "fact": "one surprising, sourced fact: tag, headline, optional big number, short body, character reacting",
-    "wyr": "would-you-rather with two options A and B, asks for a comment; no answer on the card",
     "myth": "myth vs fact panels, sourced"
   },
-  "themes": ["cream", "navy", "red"],
+  "themes": [
+    "cream",
+    "navy",
+    "red"
+  ],
   "pillars": {
     "money": "true money stories and money math (no investment advice, no promises of gains)",
     "geo": "country and geography records",
     "usa": "US state records and curiosities for the US audience",
-    "question": "would-you-rather and opinion questions that invite comments"
+    "history": "US and world history told as true stories (neutral, factual)"
   },
   "limits": {
     "headline": 90,
     "body": 170,
     "big": 16,
-    "option": 72,
     "mythFact": 120,
     "tag": 22,
     "captionMin": 10,
-    "captionMax": 60,
-    "captionWarn": 50
+    "captionMax": 50
   },
-  "noGo": ["you should buy", "guaranteed", "get rich quick scheme", "financial advice", "invest in"],
+  "noGo": [
+    "you should buy",
+    "guaranteed",
+    "get rich quick scheme",
+    "financial advice",
+    "invest in",
+    "comment a or b",
+    "comment below",
+    "comment yes",
+    "tag a friend",
+    "tag someone",
+    "share if",
+    "let us know",
+    "drop a",
+    "type yes",
+    "vote in the comments"
+  ],
   "rules": [
     "Original text and art only: topics may be inspired by other pages, wording and images never copied",
     "Every fact and myth card cites at least one source in the manifest",
     "Topic keys are unique across all batches (feed/history.jsonl)",
-    "Captions stay short (Facebook's own tip: 10–50 characters get more views) and end with a question when possible"
-  ]
+    "Captions are short statements (10–50 characters): no question marks, nothing asking for comments, likes or shares (Lucas, Dec 2026)",
+    "The optional 'comment' is an extra fact posted by the profile, never a question"
+  ],
+  "disabledFormats": {
+    "wyr": "asks for comments (engagement bait); Lucas asked for no comment requests, Dec 2026"
+  }
 }

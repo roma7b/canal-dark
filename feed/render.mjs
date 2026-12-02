@@ -37,7 +37,8 @@ for (const p of manifest.posts) {
   const need = (cond, msg) => cond || errors.push(`${at} ${msg}`);
   need(p.id && !ids.has(p.id), 'missing or duplicate id');
   ids.add(p.id);
-  need(config.formats[p.format], `unknown format "${p.format}"`);
+  need(!(config.disabledFormats || {})[p.format], `format "${p.format}" is disabled: ${(config.disabledFormats || {})[p.format]}`);
+  need(config.formats[p.format] || (config.disabledFormats || {})[p.format], `unknown format "${p.format}"`);
   need(config.themes.includes(p.theme), `unknown theme "${p.theme}"`);
   need(config.pillars[p.pillar], `unknown pillar "${p.pillar}"`);
   need(p.slot && !Number.isNaN(Date.parse(p.slot)), 'slot must be an ISO date-time with offset');
@@ -47,16 +48,16 @@ for (const p of manifest.posts) {
   need(!seen, `topic "${p.topic}" already used in batch ${seen && seen.batch}`);
   const cap = String(p.caption || '');
   need(cap.length >= L.captionMin && cap.length <= L.captionMax, `caption must be ${L.captionMin}-${L.captionMax} chars (has ${cap.length})`);
-  if (cap.length > L.captionWarn) warnings.push(`${at} caption over ${L.captionWarn} chars`);
+  need(!cap.includes('?'), 'caption must not ask a question');
+  need(!String(p.comment || '').includes('?'), 'comment must not ask a question');
   if (p.tag) need(p.tag.length <= L.tag, `tag over ${L.tag} chars`);
   if (p.format === 'fact') {
     need(p.headline && plain(p.headline).length <= L.headline, `headline missing or over ${L.headline} chars`);
     if (p.body) need(plain(p.body).length <= L.body, `body over ${L.body} chars`);
     if (p.big) need(p.big.length <= L.big, `big number over ${L.big} chars`);
   }
-  if (p.format === 'wyr') for (const k of ['a', 'b']) need(p[k] && plain(p[k]).length <= L.option, `option ${k} missing or over ${L.option} chars`);
   if (p.format === 'myth') for (const k of ['myth', 'fact']) need(p[k] && plain(p[k]).length <= L.mythFact, `${k} missing or over ${L.mythFact} chars`);
-  if (p.format !== 'wyr') need(Array.isArray(p.sources) && p.sources.length > 0, 'fact and myth posts need at least one source');
+  need(Array.isArray(p.sources) && p.sources.length > 0, 'every post needs at least one source');
   const text = [p.headline, p.body, p.a, p.b, p.myth, p.fact, p.caption].filter(Boolean).join(' ').toLowerCase();
   for (const bad of config.noGo) need(!text.includes(bad), `contains no-go phrase "${bad}"`);
 }

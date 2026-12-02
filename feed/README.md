@@ -14,7 +14,7 @@ platform limits kept as data (postiz-agent).
 | Path | What |
 |---|---|
 | `config.json` | Profile, audience, time slots, formats, themes, pillars, text limits, no-go phrases, rules |
-| `card.js`, `card.css` | The three card templates (`fact`, `wyr`, `myth`), characters from `sims/franklin/stick.js` |
+| `card.js`, `card.css` | Card templates `fact` and `myth` (`wyr` kept but disabled in config: it asks for comments), characters from `sims/franklin/stick.js` |
 | `render.mjs` | Validates a batch, renders every card to `images/`, writes `posts.md`, updates history |
 | `board.mjs` | Builds `board.html`: times (Brasília and New York), image, copy buttons, "scheduled" checkbox |
 | `history.jsonl` | Every topic ever used, so batches never repeat one |
@@ -34,10 +34,11 @@ platform limits kept as data (postiz-agent).
 `id`, `slot` (ISO with offset), `pillar`, `format`, `theme`, `status` (draft → exported → posted),
 `topic` (unique key), text fields per format (`tag`, `headline`, `big`, `body` · `a`, `b` ·
 `myth`, `fact`; `*word*` is highlighted), `char` (look, expression, arms, prop, side),
-`source` (printed on the card), `sources` (full list), `caption` (10–60 characters),
-`comment` (to pin or reply), optional `commentWhen`.
+`source` (printed on the card), `sources` (full list), `caption` (10–50 characters, a statement,
+no question), optional `comment` (an extra fact the profile posts, never a question).
 
 ## Rules
 
 Original wording and art only; other pages can inspire a topic, never the text or image.
-Every fact and myth card has a source. No investment advice or promises of gains.
+Every card has a source. No investment advice or promises of gains. Nothing that asks for
+comments, likes or shares (engagement bait): the validator rejects questions in captions.

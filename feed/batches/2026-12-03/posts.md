@@ -7,7 +7,7 @@ Schedule each image with its caption at the time below (New York / Brasília).
 ![p01](images/p01.png)
 
 ```
-Did you know this? 🤯 #history
+The pyramids most people never hear about 🔺
 ```
 
 Sources: Guinness World Records, Most ancient pyramids (country), 2025
@@ -17,17 +17,17 @@ Sources: Guinness World Records, Most ancient pyramids (country), 2025
 ![p02](images/p02.png)
 
 ```
-A or B? Think before you answer 👇
+The power of doubling 🪙
 ```
 
-Sources: Math: $0.01 × 2^29 = $5,368,709.12
+Sources: Math: $0.01 × 2^29 = $5,368,709.12; day 20 = $0.01 × 2^19 = $5,242.88
 
 ## p03 · Fri 04 Dec, 09:00 NY · Fri 04 Dec, 11:00 BRT
 
 ![p03](images/p03.png)
 
 ```
-How did a janitor do this? 🧹💰
+The janitor nobody suspected 🧹💰
 ```
 
 Sources: Boston Globe, 2015-02-04; Wikipedia, Ronald Read (philanthropist)
@@ -37,7 +37,7 @@ Sources: Boston Globe, 2015-02-04; Wikipedia, Ronald Read (philanthropist)
 ![p04](images/p04.png)
 
 ```
-Did you know this one? 🇹🇷
+Tallest on average isn't tallest ever 🇹🇷
 ```
 
 Sources: Guinness World Records (Sultan Kösen 251 cm, Rumeysa Gelgi 215 cm); NCD-RisC (average height by country)
@@ -47,7 +47,7 @@ Sources: Guinness World Records (Sultan Kösen 251 cm, Rumeysa Gelgi 215 cm); NC
 ![p05](images/p05.png)
 
 ```
-Have you ever been to Alaska? 🇺🇸
+Alaska's coastline is unreal 🇺🇸
 ```
 
 Sources: NOAA: Alaska 6,640 mi of general coastline, US total 12,383 mi
@@ -57,7 +57,7 @@ Sources: NOAA: Alaska 6,640 mi of general coastline, US total 12,383 mi
 ![p06](images/p06.png)
 
 ```
-Where would you rather live? 👇
+Two extremes, one continent 🌍
 ```
 
 Sources: UN / World Bank population density; Statistics Iceland
@@ -67,7 +67,7 @@ Sources: UN / World Bank population density; Statistics Iceland
 ![p07](images/p07.png)
 
 ```
-Would you like this rule? ⛽
+A rule only New Jersey still has ⛽
 ```
 
 Sources: NJ Senate bill S1047 text (2026); CBS News
@@ -77,7 +77,7 @@ Sources: NJ Senate bill S1047 text (2026); CBS News
 ![p08](images/p08.png)
 
 ```
-Could you wait 200 years? 🪙
+Franklin's 200-year money lesson 🪙
 ```
 
 Sources: Founders Online (Franklin to Richard Price, 1785); Historynet; My Modern Met
@@ -87,7 +87,7 @@ Sources: Founders Online (Franklin to Richard Price, 1785); Historynet; My Moder
 ![p09](images/p09.png)
 
 ```
-Did you get this one right? 🏔️
+Europe's real highest mountain 🏔️
 ```
 
 Sources: Common reference: Elbrus 5,642 m, Mont Blanc 4,806 m (Caucasus counted as Europe)
@@ -97,7 +97,7 @@ Sources: Common reference: Elbrus 5,642 m, Mont Blanc 4,806 m (Caucasus counted 
 ![p10](images/p10.png)
 
 ```
-Would you have sold? 🍎
+The $800 decision 🍎
 ```
 
 Sources: Fortune (2025); Cult of Mac; Snopes
@@ -107,7 +107,7 @@ Sources: Fortune (2025); Cult of Mac; Snopes
 ![p11](images/p11.png)
 
 ```
-Texans, did you know this? 🤠
+Texas is bigger than you think 🤠
 ```
 
 Sources: U.S. Census Bureau (Texas 268,596 sq mi); Ukraine 603,628 km² (233,062 sq mi)
@@ -117,7 +117,7 @@ Sources: U.S. Census Bureau (Texas 268,596 sq mi); Ukraine 603,628 km² (233,062
 ![p12](images/p12.png)
 
 ```
-Which side would you pick? 🏠
+The strangest border in Europe 🏠
 ```
 
 Sources: Wikipedia, Baarle-Hertog; Atlas Obscura, House with two numbers
@@ -127,17 +127,17 @@ Sources: Wikipedia, Baarle-Hertog; Atlas Obscura, House with two numbers
 ![p13](images/p13.png)
 
 ```
-Be honest: A or B? 👇
+Sweden's island count is wild 🇸🇪
 ```
 
-Sources: Fortune (2025)
+Sources: Statistics Sweden (SCB), 2013
 
 ## p14 · Wed 09 Dec, 19:00 NY · Wed 09 Dec, 21:00 BRT
 
 ![p14](images/p14.png)
 
 ```
-Who here has tried bourbon? 🥃
+Kentucky's bourbon math 🥃
 ```
 
 Sources: Kentucky Distillers' Association (2024): about 14 million barrels aging; U.S. Census Bureau: about 4.5 million people

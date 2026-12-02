@@ -1,7 +1,7 @@
 {
   "id": "2026-12-03",
   "profile": "lucas",
-  "note": "First batch. Facts reused from the sourced narration files of the videos (sims/*/narracao.md).",
+  "note": "First batch. Facts reused from the sourced narration files of the videos (sims/*/narracao.md). Revised 2026-12-03 for Lucas's rules: no would-you-rather cards, no questions in captions or comments.",
   "posts": [
     {
       "id": "p01",
@@ -29,37 +29,39 @@
       "sources": [
         "Guinness World Records, Most ancient pyramids (country), 2025"
       ],
-      "caption": "Did you know this? 🤯 #history",
+      "caption": "The pyramids most people never hear about 🔺",
       "comment": "Sudan has at least 230 standing ancient pyramids 🔺",
       "image": "images/p01.png"
     },
     {
       "id": "p02",
       "slot": "2026-12-03T19:00:00-05:00",
-      "pillar": "question",
-      "format": "wyr",
+      "pillar": "money",
+      "format": "fact",
       "theme": "cream",
       "status": "exported",
-      "topic": "wyr-million-vs-penny",
-      "a": "*$1,000,000* in cash today",
-      "b": "*1 penny* that doubles every day for 30 days",
+      "topic": "penny-doubling-30-days",
+      "tag": "MONEY MATH",
+      "headline": "A penny that doubles every day for *30 days* ends up worth:",
+      "big": "$5,368,709",
+      "body": "On day 20 it's only about *$5,243*. Half of the total arrives on the very last day.",
       "char": {
         "look": "suit",
-        "expr": "think",
+        "expr": "shock",
         "armR": [
           150,
-          125
+          170
         ],
-        "lookX": -0.6,
+        "lookX": -0.5,
         "side": "right"
       },
-      "caption": "A or B? Think before you answer 👇",
-      "comment": "On day 30, the penny is worth $5,368,709.12 😱",
+      "source": "Math: $0.01 × 2^29",
       "sources": [
-        "Math: $0.01 × 2^29 = $5,368,709.12"
+        "Math: $0.01 × 2^29 = $5,368,709.12; day 20 = $0.01 × 2^19 = $5,242.88"
       ],
-      "image": "images/p02.png",
-      "commentWhen": "Responder nos comentários depois de algumas horas (não fixar logo)"
+      "caption": "The power of doubling 🪙",
+      "comment": "That's the same math behind compound interest.",
+      "image": "images/p02.png"
     },
     {
       "id": "p03",
@@ -88,7 +90,7 @@
         "Boston Globe, 2015-02-04",
         "Wikipedia, Ronald Read (philanthropist)"
       ],
-      "caption": "How did a janitor do this? 🧹💰",
+      "caption": "The janitor nobody suspected 🧹💰",
       "comment": "He bought boring dividend stocks, reinvested and almost never sold.",
       "image": "images/p03.png"
     },
@@ -114,7 +116,7 @@
         "Guinness World Records (Sultan Kösen 251 cm, Rumeysa Gelgi 215 cm)",
         "NCD-RisC (average height by country)"
       ],
-      "caption": "Did you know this one? 🇹🇷",
+      "caption": "Tallest on average isn't tallest ever 🇹🇷",
       "comment": "Sultan Kösen is 251 cm (8 ft 3 in) tall 😮",
       "image": "images/p04.png"
     },
@@ -144,35 +146,33 @@
       "sources": [
         "NOAA: Alaska 6,640 mi of general coastline, US total 12,383 mi"
       ],
-      "caption": "Have you ever been to Alaska? 🇺🇸",
+      "caption": "Alaska's coastline is unreal 🇺🇸",
       "comment": "6,640 of the 12,383 miles of US coastline are in Alaska.",
       "image": "images/p05.png"
     },
     {
       "id": "p06",
       "slot": "2026-12-05T19:00:00-05:00",
-      "pillar": "question",
-      "format": "wyr",
+      "pillar": "geo",
+      "format": "fact",
       "theme": "red",
       "status": "exported",
-      "topic": "wyr-monaco-vs-iceland",
-      "a": "The most *crowded* country on Earth (Monaco)",
-      "b": "The *emptiest* country in Europe (Iceland)",
+      "topic": "monaco-vs-iceland-density",
+      "tag": "TWO EXTREMES",
+      "headline": "*Monaco* is the most crowded country on Earth. *Iceland* is the emptiest in Europe.",
+      "body": "About *18,000* people per km² in Monaco. About *4* in Iceland.",
       "char": {
         "look": "hoodie",
-        "expr": "think",
-        "armR": [
-          150,
-          125
-        ],
-        "lookX": -0.6,
+        "expr": "shock",
+        "lookX": -0.5,
         "side": "right"
       },
-      "caption": "Where would you rather live? 👇",
-      "comment": "Monaco: about 19,000 people per km². Iceland: about 4.",
+      "source": "UN / World Bank; Statistics Iceland",
       "sources": [
-        "UN / World Bank population density; Statistics Iceland"
+        "UN / World Bank population density",
+        "Statistics Iceland"
       ],
+      "caption": "Two extremes, one continent 🌍",
       "image": "images/p06.png"
     },
     {
@@ -202,7 +202,7 @@
         "NJ Senate bill S1047 text (2026)",
         "CBS News"
       ],
-      "caption": "Would you like this rule? ⛽",
+      "caption": "A rule only New Jersey still has ⛽",
       "comment": "The ban dates back to 1949.",
       "image": "images/p07.png"
     },
@@ -234,7 +234,7 @@
         "Historynet",
         "My Modern Met"
       ],
-      "caption": "Could you wait 200 years? 🪙",
+      "caption": "Franklin's 200-year money lesson 🪙",
       "comment": "The secret: interest that earns interest of its own.",
       "image": "images/p08.png"
     },
@@ -258,7 +258,7 @@
       "sources": [
         "Common reference: Elbrus 5,642 m, Mont Blanc 4,806 m (Caucasus counted as Europe)"
       ],
-      "caption": "Did you get this one right? 🏔️",
+      "caption": "Europe's real highest mountain 🏔️",
       "comment": "It depends on counting the Caucasus as Europe, which most geographers do.",
       "image": "images/p09.png"
     },
@@ -290,7 +290,7 @@
         "Cult of Mac",
         "Snopes"
       ],
-      "caption": "Would you have sold? 🍎",
+      "caption": "The $800 decision 🍎",
       "comment": "He says he has no regrets.",
       "image": "images/p10.png"
     },
@@ -321,7 +321,7 @@
         "U.S. Census Bureau (Texas 268,596 sq mi)",
         "Ukraine 603,628 km² (233,062 sq mi)"
       ],
-      "caption": "Texans, did you know this? 🤠",
+      "caption": "Texas is bigger than you think 🤠",
       "comment": "Ukraine, the biggest country fully in Europe, is about 233,000 sq mi.",
       "image": "images/p11.png"
     },
@@ -351,35 +351,37 @@
         "Wikipedia, Baarle-Hertog",
         "Atlas Obscura, House with two numbers"
       ],
-      "caption": "Which side would you pick? 🏠",
+      "caption": "The strangest border in Europe 🏠",
       "comment": "Some houses there even have two addresses, one Belgian and one Dutch.",
       "image": "images/p12.png"
     },
     {
       "id": "p13",
       "slot": "2026-12-09T09:00:00-05:00",
-      "pillar": "question",
-      "format": "wyr",
+      "pillar": "geo",
+      "format": "fact",
       "theme": "red",
       "status": "exported",
-      "topic": "wyr-10pct-startup-vs-800",
-      "a": "*10%* of a tiny startup run out of a garage",
-      "b": "*$800* cash today, no risk at all",
+      "topic": "sweden-islands",
+      "tag": "DID YOU KNOW?",
+      "headline": "*Sweden* has more than *267,000* islands.",
+      "big": "267,570",
+      "body": "That's the official count, from big islands to tiny rocks along its coast and lakes.",
       "char": {
-        "look": "wayne",
-        "expr": "think",
+        "look": "tourist",
+        "expr": "grin",
         "armR": [
           150,
-          125
+          170
         ],
-        "lookX": -0.6,
+        "lookX": -0.5,
         "side": "right"
       },
-      "caption": "Be honest: A or B? 👇",
-      "comment": "Ronald Wayne picked B in 1976. The garage startup was Apple.",
+      "source": "Statistics Sweden (2013)",
       "sources": [
-        "Fortune (2025)"
+        "Statistics Sweden (SCB), 2013"
       ],
+      "caption": "Sweden's island count is wild 🇸🇪",
       "image": "images/p13.png"
     },
     {
@@ -410,7 +412,7 @@
         "Kentucky Distillers' Association (2024): about 14 million barrels aging",
         "U.S. Census Bureau: about 4.5 million people"
       ],
-      "caption": "Who here has tried bourbon? 🥃",
+      "caption": "Kentucky's bourbon math 🥃",
       "comment": "Almost all the world's bourbon is made in Kentucky.",
       "image": "images/p14.png"
     }

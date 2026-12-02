@@ -80,14 +80,14 @@ Os assets precisam ter licença clara. Bons pontos de partida, todos livres:
 Regras:
 - **Uma frase vira uma imagem.** Se a frase não dá para encenar, reescreva.
 - **O personagem faz exatamente o que o narrador diz, na palavra certa.**
-- **Termine no clímax.** Nada de "segue para mais": o vídeo acaba no número ou na revelação e emenda no começo, o que favorece o loop.
+- **Termine no clímax.** Nada de "segue para mais" nem pedido de comentário: o vídeo acaba no número ou na revelação. No Facebook, rever o vídeo não conta como visualização paga, então o loop não é meta.
 - **O desfecho fica para a última palavra.** Nem a legenda do post nem a capa entregam a resposta.
 
 ### Formato lista (variante)
 - Um fato por frase, sempre com a mesma fórmula ("O país mais ___ é ___").
 - **O gancho quebra um mito:** "Quem tem mais pirâmides não é o Egito."
 - Duplas de opostos, como o país mais baixo seguido do mais alto.
-- O final é uma pergunta para os comentários: "Qual te surpreendeu mais?".
+- O final é o recorde mais surpreendente, prometido no começo ("fique até o último"). Nada de pedir comentário.
 
 ### Fatos
 - Cada número tem fonte. Monte a tabela "afirmação → fonte" **antes** de gerar a voz.
@@ -183,9 +183,11 @@ Implementação:
 - **Tremor leve sempre ligado:** `x += 0.03·sin(0.9t)`, `y += 0.02·sin(1.3t + 1)`.
 
 **Enquadramento vertical (9:16):**
-- O rosto fica no **terço de cima**.
-- A legenda fica a **~67–70% da altura**, e nada importante entra embaixo dela.
-- Os rótulos de número ficam no **terço superior** e nunca em cima de um rosto.
+- O topo do quadro é cortado no feed: **nada de texto nos primeiros ~18%** (até ~350 px de 1920).
+- O rosto fica logo abaixo dessa faixa.
+- A legenda fica a **~71–75% da altura** (caixa começando em ~1360 px), acima da faixa de baixo onde o app mostra nome e legenda do post.
+- Os rótulos de número ficam a **~20% da altura** e nunca em cima de um rosto.
+- Nada importante a menos de ~120 px da borda direita, onde ficam os botões.
 
 ---
 
@@ -195,7 +197,7 @@ Implementação:
 - **Visual:**
   - Fonte bem grossa (Inter Black), uns 100 px num quadro de 1080 de largura.
   - Branca, com contorno de ~20 px cor tinta e sombra deslocada para baixo.
-  - Posicionada a **~67% da altura**.
+  - Posicionada a **~71–75% da altura**.
 - **Palavras-chave em amarelo:** números, nomes, a palavra da revelação.
 - **Animação:** "pop" de 0,1 s (escala de 0,75 para 1 com *easeOutBack*). A legenda entra 0,04 s antes da palavra.
 - **Renderize como HTML por cima do canvas**, não dentro do 3D, para o texto sair nítido.
@@ -289,8 +291,8 @@ Depois do render, faça uma folha do **arquivo final** (1 quadro por segundo) e 
 - **Capa:**
   - Um quadro **limpo**, sem legenda (renderize com o overlay desligado).
   - Título grande em duas linhas, com contorno tinta. Ele **provoca sem entregar**: "QUEM TEM MAIS PIRÂMIDES NÃO É O EGITO?", e não a resposta.
-- **Legenda do post:** curta, entre 10 e 50 caracteres, terminando com uma pergunta e 2 a 5 hashtags.
-- **Comentário fixado:** uma pergunta que convide resposta ("O que você teria feito?", "Qual devemos fazer a seguir?").
+- **Legenda do post:** curta, entre 10 e 50 caracteres, uma afirmação (sem pergunta) e 2 a 5 hashtags.
+- **Nada de pedir engajamento:** "comente A ou B", "marque um amigo", "qual devemos fazer a seguir?" e parecidos são tratados como *engagement bait* pela Meta e derrubam alcance. Um comentário do próprio perfil pode trazer um fato extra, nunca uma pergunta.
 - **Público:** veja nos dados do post de que países vem a audiência e adapte (idioma, unidades, temas locais).
 - **Medir:** olhe **tempo médio de visualização e curva de retenção**, não só views.
   - Para comparar formatos, **intercale** (história, lista, história…), poste em horários parecidos e só conclua depois de vários vídeos.
@@ -319,4 +321,4 @@ Depois do render, faça uma folha do **arquivo final** (1 quadro por segundo) e 
 > Gere a narração com timestamps (uma requisição por frase), corte silêncios acima de 0,22 s e acelere 1,12×. Monte as cenas amarrando cada ação, movimento de câmera e legenda às palavras. Gere uma folha de revisão com um quadro em cada beat e corrija até passar no checklist.
 
 **Finalização:**
-> Faça a trilha (pad + arpejo, some na pergunta) e os efeitos amarrados às palavras. Mixe com a voz em destaque e masterize em −14 LUFS. Renderize em 1080×1920, 30 fps. Entregue o vídeo, uma capa (quadro limpo + título que provoca sem entregar) e a legenda curta do post.
+> Faça a trilha (pad + arpejo, some na pergunta de virada) e os efeitos amarrados às palavras. Mixe com a voz em destaque e masterize em −14 LUFS. Renderize em 1080×1920, 30 fps. Entregue o vídeo, uma capa (quadro limpo + título que provoca sem entregar) e a legenda curta do post.
