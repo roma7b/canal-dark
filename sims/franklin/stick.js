@@ -55,6 +55,9 @@ export const LOOKS = {
   sold1: {coat: '#5a6b3a', dark: '#46552c', hairStyle: 'short', hair: '#3a2a20', tie: '#3a3f2a'},
   sold2: {coat: '#5a6b3a', dark: '#46552c', hat: 'pilot', hatColor: '#4f5f34', band: '#c0392b', mustache: '#3a2a20', tie: '#3a3f2a', glasses: true},
   sold3: {coat: '#5a6b3a', dark: '#46552c', hairStyle: 'short', hair: '#8a6a4a', tie: '#3a3f2a'},
+  // autrey (own profile): the subway rescuer and the young man
+  autrey: {coat: '#3f5f8a', dark: '#2f4a6e', hat: 'beanie', hatColor: '#1d1b2e', mustache: '#2a1d16'},
+  holl: {coat: '#c96a5a', dark: '#a04a3a', hairStyle: 'short', hair: '#7a4a2a'},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
 };
 

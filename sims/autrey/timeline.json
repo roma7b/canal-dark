@@ -1,0 +1,30 @@
+{
+  "duration": 31.7,
+  "voice": "sims/autrey/narracao-fit.wav",
+  "words": "sims/autrey/narracao-fit-words.json",
+  "accent": [
+    "train",
+    "jumped",
+    "tracks",
+    "seizure",
+    "fell",
+    "wesley",
+    "autrey",
+    "daughters",
+    "lights",
+    "tunnel",
+    "time",
+    "pushed",
+    "gap",
+    "rails",
+    "top",
+    "make",
+    "right",
+    "grease",
+    "cap",
+    "both",
+    "lived",
+    "special",
+    "help"
+  ]
+}
