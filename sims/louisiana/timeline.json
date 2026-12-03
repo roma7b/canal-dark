@@ -1,0 +1,6 @@
+{
+  "duration": 30.4,
+  "voice": "sims/louisiana/narracao-fit.wav",
+  "words": "sims/louisiana/narracao-fit-words.json",
+  "accent": ["1803", "doubled", "one", "orleans", "ten", "losing", "haiti", "britain", "money", "all", "louisiana", "fifteen", "three", "cents", "states"]
+}
