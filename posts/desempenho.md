@@ -7,17 +7,19 @@ Formatos: **história** (personagem, número e reviravolta), **lista** (globo, v
 
 | Vídeo | Formato | Duração | Postado | Legenda | Coleta 03/12 (views · tempo médio · % assistida) | Coleta ~06/12 | Coleta ~10/12 |
 |---|---|---|---|---|---|---|---|
-| recordes | lista | ~70 s | ? | "Which one surprised you?" | 7.540 · 21 s · 29% | | |
-| franklin | história | ~62 s | ? | "Benjamin Franklin left two cities £1,000…" | 7.228 · 32 s · 51% | | |
-| wayne (Apple) | história | ~60 s | ? (1 dia na coleta) | "Would you have sold?" | 6.124 · 16 s · 32% | | |
-| europa | lista | ~65 s | ? | "The biggest country entirely in Europe…" | 5.948 · 19 s · 29% | | |
-| eua | lista | ~60 s | ? | "Which one surprised you? #usa" | 5.568 · 16 s · 27% | | |
-| europa2 | lista | ~60 s | ? | "You asked for part 2" | 1.205 · 24 s · 39% | | |
-| read (zelador) | história | 62 s | ? | "How did a janitor do this?" | 502 · 16 s · 27% | | |
+| recordes | lista | ~70 s | 02/12 01:28 | "Which one surprised you?" | 7.540 · 21 s · 29% | | |
+| franklin | história | ~62 s | 30/11 19:02 | "Benjamin Franklin left two cities £1,000…" | 7.228 · 32 s · 51% | | |
+| wayne (Apple) | história | ~60 s | 01/12 15:43 | "Would you have sold?" | 6.124 · 16 s · 32% | | |
+| europa | lista | ~65 s | 01/12 11:52 | "The biggest country entirely in Europe…" | 5.948 · 19 s · 29% | | |
+| eua | lista | ~60 s | 01/12 19:46 | "Which one surprised you? #usa" | 5.568 · 16 s · 27% | | |
+| europa2 | lista | ~60 s | 02/12 (hora ?) | "You asked for part 2" | 1.205 · 24 s · 39% | | |
+| read (zelador) | história | 62 s | 02/12 12:06 | "How did a janitor do this?" | 502 · 16 s · 27% | | |
 | soundfake | curto | 31 s | 02/12 noite | "These sound fake. All 5 are true" | 420 · 12 s · 36% (<24 h) | | |
 | groenlandia | curto | 40 s | 02–03/12 | "The 3 times America tried to buy Greenland" | 263 · ? · 38% (<24 h) | | |
 | louisiana | curto (história) | 30 s | | "The deal that doubled America" | | | |
 | soundfake2 | curto | 31 s | | "These sound fake too. Still true" | | | |
+
+Horários de Brasília, tirados da lista de publicações. Em 02/12 saíram 5 reels no mesmo dia (antes era 1–2).
 
 Observação: o reel "These cliffs are soft rock…" (1.430 views) não foi feito neste repositório.
 
