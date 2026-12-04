@@ -1,0 +1,14 @@
+html, body { background: #101018; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ov { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+.capw { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; font: 900 100px/1 Inter, sans-serif; letter-spacing: -0.01em;
+  color: #fff; -webkit-text-stroke: 20px #1d1b2e; paint-order: stroke fill; transform-origin: 50% 50%;
+  text-shadow: 0 8px 0 rgba(29,27,46,0.55); }
+.capw.hot { color: #ffd23f; }
+
+
+.flash { position: absolute; inset: 0; background: #fff3c4; opacity: 0; }
+.lbl { position: absolute; left: 0; top: 0; white-space: nowrap; font: 900 84px/1 Inter, sans-serif; color: #ffd23f;
+  -webkit-text-stroke: 18px #1d1b2e; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(29,27,46,0.55); opacity: 0; letter-spacing: -0.01em; }
+.lbl.b { color: #ffffff; }
