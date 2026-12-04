@@ -1,0 +1,6 @@
+{
+  "duration": 32.6,
+  "voice": "sims/invaded/narracao-fit.wav",
+  "words": "sims/invaded/narracao-fit-words.json",
+  "accent": ["1814", "fire", "alone", "171", "193", "22", "never", "touched", "sweden", "belarus", "luxembourg", "bolivia", "paraguay", "guatemala", "seven", "mongolia", "marshall"]
+}
