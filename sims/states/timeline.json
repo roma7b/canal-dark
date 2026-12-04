@@ -1,0 +1,6 @@
+{
+  "duration": 34.4,
+  "voice": "sims/states/narracao-fit.wav",
+  "words": "sims/states/narracao-fit-words.json",
+  "accent": ["alaska", "combined", "430", "thirty", "only", "one", "eightyfive", "never", "fewer", "four", "bigger", "lava", "northernmost", "westernmost", "easternmost", "180th"]
+}
