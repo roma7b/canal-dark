@@ -1,0 +1,23 @@
+html, body { background: #101018; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ov { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+.capw { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; font: 900 100px/1 Inter, sans-serif; letter-spacing: -0.01em;
+  color: #fff; -webkit-text-stroke: 20px #1d1b2e; paint-order: stroke fill; transform-origin: 50% 50%;
+  text-shadow: 0 8px 0 rgba(29,27,46,0.55); }
+.capw.hot { color: #ffd23f; }
+
+
+.flash { position: absolute; inset: 0; background: #fff3c4; opacity: 0; }
+.lbl { position: absolute; left: 0; top: 0; white-space: nowrap; font: 900 84px/1 Inter, sans-serif; color: #ffd23f;
+  -webkit-text-stroke: 18px #1d1b2e; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(29,27,46,0.55); opacity: 0; letter-spacing: -0.01em; }
+.lbl.b { color: #ffffff; }
+
+/* the real clip and its freeze frame, drawn over the globe */
+.panel { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #2a2550 0%, #141226 70%); overflow: hidden; }
+.pbox { position: absolute; overflow: hidden; background: #000; outline: 10px solid #1d1b2e; }
+.pimg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.ring { position: absolute; left: 0; top: 0; overflow: visible; }
+.hostc { position: absolute; left: 0; top: 0; width: 400px; height: 600px; transform-origin: 50% 100%; }
+.tagv { position: absolute; left: 0; top: 0; padding: 14px 26px; border-radius: 18px; background: #e63946; color: #fff;
+  font: 900 54px/1 Inter, sans-serif; border: 8px solid #1d1b2e; white-space: nowrap; transform-origin: 50% 100%; }

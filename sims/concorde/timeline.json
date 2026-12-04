@@ -1,0 +1,6 @@
+{
+  "duration": 33.6,
+  "voice": "sims/concorde/narracao-fit.wav",
+  "words": "sims/concorde/narracao-fit-words.json",
+  "accent": ["million", "missed", "bottom", "concorde", "twenty", "twice", "sound", "three", "sixty", "curve", "crash", "retired", "alpha", "bravo", "august", "heathrow", "ever"]
+}
