@@ -63,6 +63,13 @@ export const LOOKS = {
   arkhipov: {coat: '#1f2a44', dark: '#151d30', hat: 'pilot', hatColor: '#1f2a44', band: '#e8c75a', hair: '#3a2a20', tie: '#1d1b2e'},
   sailor1: {coat: '#e8e4d8', dark: '#c9c4b8', hat: 'beanie', hatColor: '#1f2a44'},
   sailor2: {coat: '#e8e4d8', dark: '#c9c4b8', hairStyle: 'short', hair: '#3a2a20', mustache: '#3a2a20'},
+  // vesna (own profile): the flight attendant, the other Vesna, the villager, a nurse
+  vesna: {coat: '#2fb5b0', dark: '#238a86', dress: true, hat: 'cloche', hatColor: '#238a86', hair: '#5a3a22'},
+  vesna2: {coat: '#2fb5b0', dark: '#238a86', dress: true, hairStyle: 'bun', hair: '#e8c06a'},
+  honke: {coat: '#5a4a3a', dark: '#43372b', hat: 'fedora', hatColor: '#3a3a3a', mustache: '#d8d3ca'},
+  vesnaH: {coat: '#cfe0f0', dark: '#a8c0d8', dress: true, hairStyle: 'long', hair: '#5a3a22'},
+  vesnaC: {coat: '#c0392b', dark: '#962d22', dress: true, hairStyle: 'long', hair: '#5a3a22'},
+  nurse: {coat: '#f4f4f4', dark: '#d2d2d2', dress: true, hairStyle: 'bun', hair: '#7a4a2a'},
   autrey: {coat: '#3f5f8a', dark: '#2f4a6e', hat: 'beanie', hatColor: '#1d1b2e', mustache: '#2a1d16'},
   holl: {coat: '#c96a5a', dark: '#a04a3a', hairStyle: 'short', hair: '#7a4a2a'},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
