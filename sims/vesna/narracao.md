@@ -1,4 +1,4 @@
-# Vesna Vulović: she fell 33,000 feet (English, own profile, short format, series "He Should Have Died" #1)
+# Vesna Vulović: she fell 33,333 feet (English, own profile, short format, series "He Should Have Died" #1)
 
 Short format: hook < 2 s, title on screen from frame 0, ~42 s plus a 2 s share card. Script adapted
 from the user's draft (tightened, question moved before the answer, facts corrected). Generic DC-9,
@@ -21,7 +21,7 @@ It's still the record: the highest fall ever survived without a parachute.
 
 | Claim | Source |
 |---|---|
-| Highest fall survived without a parachute: 10,160 m (33,330 ft), Guinness record still standing | Guinness World Records (2022 article), Wikipedia |
+| Highest fall survived without a parachute: 10,160 m (33,333 ft), Guinness record still standing (some sources round to 33,330) | Guinness World Records (2022 article), Wikipedia |
 | She was not scheduled on Flight 367; JAT confused her with another flight attendant also named Vesna | Wikipedia (Vesna Vulović) |
 | JAT Flight 367, DC-9, Stockholm–Copenhagen–Zagreb–Belgrade, 26 January 1972; her crew boarded in Copenhagen | Wikipedia (JAT Flight 367), TWZ |
 | Explosion 46 minutes after leaving Copenhagen (dep. 15:15, explosion 16:01); the aircraft broke apart | Wikipedia |

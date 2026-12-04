@@ -6,7 +6,7 @@ import {at, ball, blobShadow, box, cyl, sign, solid, toon} from '../loteria/worl
 import TL from './timeline.json';
 import WORDS from './narracao-fit-words.json';
 
-// Vesna Vulovic, January 1972: a bomb tears a DC-9 apart at 33,000 ft and the flight attendant
+// Vesna Vulovic, January 1972: a bomb tears a DC-9 apart at 33,333 ft and the flight attendant
 // falls with the tail into a snowy forest, and lives. Short format (hook < 2 s, title at frame 0),
 // series "He Should Have Died" #1. Generic DC-9, no logo, nothing graphic. render(t) is pure.
 
@@ -106,7 +106,7 @@ const SHOTS = [
 ];
 SHOTS.forEach((s, i) => (s.end = i + 1 < SHOTS.length ? SHOTS[i + 1].start : TL.duration));
 const SH = Object.fromEntries(SHOTS.map((s) => [s.id, s]));
-const HOOK = ['SHE FELL 33,000 FEET', 'NO PARACHUTE'];
+const HOOK = ['SHE FELL 33,333 FEET', 'NO PARACHUTE'];
 
 // the tail coming down in the 'land' shot: touches the snow at TD and slides to a stop
 const TD = T.wooded - 0.05;
@@ -1024,10 +1024,10 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   }
   const TAGS = [
     [SH.roster.start + 0.15, T.mixed - 0.2, 'Copenhagen, 1972', 'flight attendant'],
-    [SH.flight.start + 0.1, T.explosion - 0.4, 'January 26, 1972', 'JAT Flight 367'],
+    [SH.flight.start + 0.1, T.explosion - 0.4, 'JAT Flight 367', 'January 26, 1972'],
   ];
   const LBL = [
-    [2.0, SH.hook.end, '33,000 FT'],
+    [2.0, SH.hook.end, '33,333 FT'],
     [T.vesna1, T.mixed - 0.2, 'VESNA VULOVIC'],
     [T.mixed, SH.roster.end, 'THE WRONG VESNA'],
     [T.forty, T.explosion - 0.3, '46 MINUTES IN'],
@@ -1043,7 +1043,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     [T.ten, SH.walk.end, '10 MONTHS LATER'],
     [T.never, SH.fly.end, 'NO FEAR OF FLYING'],
     [T.record, TL.duration + 1, 'WORLD RECORD'],
-    [T.highest, TL.duration + 1, '33,330 FT'],
+    [T.highest, TL.duration + 1, '33,333 FT'],
   ];
   const hookEl = document.createElement('div');
   hookEl.className = 'cover';

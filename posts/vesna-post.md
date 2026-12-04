@@ -1,4 +1,4 @@
-# Post: Vesna Vulović, she fell 33,000 feet (English, own profile, series "He Should Have Died" #1)
+# Post: Vesna Vulović, she fell 33,333 feet (English, own profile, series "He Should Have Died" #1)
 
 File: `videos/vesna.mp4` (1080×1920, 48.8 s, 30 fps, −14 LUFS) | Cover: `posts/capa-vesna.png` (= first frame)
 The last 2.5 s are a share card: "Send this to someone who loves history".

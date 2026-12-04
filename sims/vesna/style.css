@@ -9,7 +9,7 @@ html, body { background: #101018; }
 .tag { position: absolute; left: 56px; top: 210px; padding: 16px 26px 16px 34px; border-radius: 10px; background: #fbefd5; border: 6px solid #1d1b2e;
   font: 900 50px/1 Inter, sans-serif; color: #1d1b2e; opacity: 0; box-shadow: 8px 8px 0 #1d1b2e;
   background-image: linear-gradient(90deg, #d64545 0 14px, transparent 14px); }
-.tag small { display: block; margin-top: 8px; font: 700 30px Inter, sans-serif; color: #5a4a3a; }
+.tag small { display: block; margin-top: 8px; font: 800 38px Inter, sans-serif; color: #1d1b2e; }
 .flash { position: absolute; inset: 0; background: #fff3c4; opacity: 0; }
 .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; font: 900 92px/1 Inter, sans-serif; color: #ffa646;
   -webkit-text-stroke: 18px #1d1b2e; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(29,27,46,0.55); opacity: 0; letter-spacing: -0.01em; }
