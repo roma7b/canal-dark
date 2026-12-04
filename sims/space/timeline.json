@@ -1,0 +1,6 @@
+{
+  "duration": 31.6,
+  "voice": "sims/space/narracao-fit.wav",
+  "words": "sims/space/narracao-fit-words.json",
+  "accent": ["russia", "pluto", "66", "64", "australia", "moon", "2500", "2160", "sahara", "united", "states", "jupiter", "great", "red", "spot", "wider", "earth", "land", "mars"]
+}
