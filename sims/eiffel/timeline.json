@@ -1,0 +1,6 @@
+{
+  "duration": 36.0,
+  "voice": "sims/eiffel/narracao-fit.wav",
+  "words": "sims/eiffel/narracao-fit-words.json",
+  "accent": ["1925", "sold", "eiffel", "lustig", "fortune", "official", "scrap", "tear", "poisson", "bribe", "vienna", "embarrassed", "again", "police", "america", "capone"]
+}

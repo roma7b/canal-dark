@@ -23,6 +23,7 @@ export const LOOKS = {
   grayCoat: {coat: '#6b7078', dark: '#50555c', hat: 'cap', hatColor: '#55595f'},
   redcoat: {coat: '#c62828', dark: '#962020', hat: 'tricorn', hatColor: '#1f1f26', trim: '#f4f1ea', buttons: '#e8b53a'},
   host: {coat: '#6c4fd8', dark: '#5038a8', hat: 'capB', hatColor: '#ffd23f', hoodie: true},
+  conman: {coat: '#2e3440', dark: '#1f242d', hairStyle: 'short', hair: '#2a1d16', mustache: '#2a1d16', tie: '#c0392b'},
   cowboy: {coat: '#c0392b', dark: '#962d22', hat: 'cowboy', hatColor: '#8a5a2b', vest: '#5a3a22'},
   wayne: {coat: '#7a5230', dark: '#5a3a22', hairStyle: 'short', hair: '#4a3426', glasses: true, mustache: '#4a3426', tie: '#2f5d8a'},
   wayneOld: {coat: '#5d6b7a', dark: '#46525e', hairStyle: 'short', hair: '#d8d3ca', glasses: true, mustache: '#e9e5dd'},
