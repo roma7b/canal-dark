@@ -56,6 +56,13 @@ export const LOOKS = {
   sold2: {coat: '#5a6b3a', dark: '#46552c', hat: 'pilot', hatColor: '#4f5f34', band: '#c0392b', mustache: '#3a2a20', tie: '#3a3f2a', glasses: true},
   sold3: {coat: '#5a6b3a', dark: '#46552c', hairStyle: 'short', hair: '#8a6a4a', tie: '#3a3f2a'},
   // autrey (own profile): the subway rescuer and the young man
+  // sugihara (own profile): the vice-consul, and the arkhipov submarine officers
+  sugihara: {coat: '#2e3440', dark: '#1f242d', hairStyle: 'short', hair: '#1d1b2e', glasses: true, tie: '#3f6fa8', buttons: '#8a8f9a'},
+  savitsky: {coat: '#1f2a44', dark: '#151d30', hat: 'pilot', hatColor: '#1f2a44', band: '#e8c75a', mustache: '#3a2a20', tie: '#1d1b2e'},
+  maslen: {coat: '#1f2a44', dark: '#151d30', hairStyle: 'short', hair: '#8a6a4a', glasses: true, tie: '#1d1b2e'},
+  arkhipov: {coat: '#1f2a44', dark: '#151d30', hat: 'pilot', hatColor: '#1f2a44', band: '#e8c75a', hair: '#3a2a20', tie: '#1d1b2e'},
+  sailor1: {coat: '#e8e4d8', dark: '#c9c4b8', hat: 'beanie', hatColor: '#1f2a44'},
+  sailor2: {coat: '#e8e4d8', dark: '#c9c4b8', hairStyle: 'short', hair: '#3a2a20', mustache: '#3a2a20'},
   autrey: {coat: '#3f5f8a', dark: '#2f4a6e', hat: 'beanie', hatColor: '#1d1b2e', mustache: '#2a1d16'},
   holl: {coat: '#c96a5a', dark: '#a04a3a', hairStyle: 'short', hair: '#7a4a2a'},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
