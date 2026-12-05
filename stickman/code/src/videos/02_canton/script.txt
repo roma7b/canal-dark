@@ -1,0 +1,10 @@
+[hook] A man gave money to a hundred and fifty strangers, and never told anyone his name.
+[town] Canton, Ohio. Christmas, nineteen thirty-three. The Great Depression. Many families couldn't afford food, let alone presents.
+[ad] Then a small ad appeared in the newspaper: if you're in need, write and tell me your story, and I will help. It was signed B. Virdot.
+[letters] The letters poured in, asking for food, coal and shoes.
+[split] He had planned to help seventy-five families. After reading the letters, he cut every check in half, so he could help a hundred and fifty.
+[checks] Five dollars each, mailed in secret, just before Christmas.
+[q] So who was B. Virdot?
+[suitcase] For seventy-five years, nobody knew. Then his grandson opened an old suitcase full of letters.
+[reveal] B. Virdot was Sam Stone, an immigrant who had fled poverty in Romania.
+[name] The name came from his three daughters: Barbara, Virginia and Dorothy.

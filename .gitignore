@@ -8,3 +8,5 @@ __pycache__/
 drafts/
 sims/dist/
 sims/*/narracao-fit.wav
+stickman/code/src/videos/*/voice/narracao-fit.wav
+stickman/code/src/videos/*/voice/voice_pad.wav
