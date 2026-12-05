@@ -70,6 +70,10 @@ export const LOOKS = {
   vesnaH: {coat: '#cfe0f0', dark: '#a8c0d8', dress: true, hairStyle: 'long', hair: '#5a3a22'},
   vesnaC: {coat: '#c0392b', dark: '#962d22', dress: true, hairStyle: 'long', hair: '#5a3a22'},
   nurse: {coat: '#f4f4f4', dark: '#d2d2d2', dress: true, hairStyle: 'bun', hair: '#7a4a2a'},
+  // juliane (own profile): the teenager, her mother, her father, Juliane today
+  juliane: {coat: '#e8c96a', dark: '#c9a84a', dress: true, hairStyle: 'long', hair: '#c98a3a'},
+  maria: {coat: '#6b8a5a', dark: '#506b42', dress: true, hairStyle: 'bun', hair: '#8a6a4a', glasses: true},
+  julianeOld: {coat: '#8a7a5a', dark: '#6b5d44', hairStyle: 'short', hair: '#e8dcc0', glasses: true},
   autrey: {coat: '#3f5f8a', dark: '#2f4a6e', hat: 'beanie', hatColor: '#1d1b2e', mustache: '#2a1d16'},
   holl: {coat: '#c96a5a', dark: '#a04a3a', hairStyle: 'short', hair: '#7a4a2a'},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
