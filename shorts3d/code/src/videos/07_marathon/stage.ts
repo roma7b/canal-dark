@@ -10,18 +10,18 @@ export {TOTAL, shotAt};
 export type Dog = {p: V3; ry: number; t: number; col: string};
 export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: CarP[]; meters: MeterP[]; things: Things; clock: number; nStoryCars: number;
   start: number; finish: number; barrel: number; dogs: Dog[]; dust: {p: V3; s: number; a: number}[]; bottles: {p: V3; kind: 'poison' | 'brandy'; k: number}[];
-  testTable: number; signs: {p: V3; a: string; b: string; k: number; s?: number}[]};
+  testTable: number; openCar: {p: V3; spin: number} | null; signs: {p: V3; a: string; b: string; k: number; s?: number}[]};
 
 const mv = (lf: number, f0: number, f1: number, a: V3, b: V3): V3 => { const u = ease((lf - f0) / Math.max(1, f1 - f0)); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; };
 const lin = (lf: number, f0: number, a: V3, v: V3): V3 => { const d = Math.max(0, lf - f0); return [a[0] + v[0] * d, a[1] + v[1] * d, a[2] + v[2] * d]; };
 const ramp = (lf: number, f0: number, n: number) => Math.max(0, Math.min(1, (lf - f0) / n));
 // START / FINISH: the x of the two banners across the road; BARREL: the one water stop; TEST: the drug-test table (today)
-export const START = -2.4, FINISH = 20, BARREL: V3 = [11.85, 0, 6.8], TEST: V3 = [22.4, 0, 6.6], SEAT: V3 = [-0.25, 0.42, 0.3];
+export const START = -2.4, FINISH = 20, BARREL: V3 = [11.85, 0, 6.8], TEST: V3 = [22.4, 0, 6.6], SEAT: V3 = [-0.8, 0.45, 0.2];
 const LANES = [9.6, 10.5, 11.4, 12.3, 13.2];
 
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, n = s.name, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [], th: Things = {};
-  let start = 0, finish = 0, barrel = 0, testTable = 0;
+  let start = 0, finish = 0, barrel = 0, testTable = 0, openCar: Stage['openCar'] = null;
   const dogs: Dog[] = [], dust: Stage['dust'] = [], bottles: Stage['bottles'] = [], signs: Stage['signs'] = [];
   const w = (word: string) => W(n, word);
   const runner = (who: PersonP['who'], a: V3, f0: number, v: number, act: PersonP['act'] = 'walk', expr: PersonP['expr'] = 'neutral', sweat = false) =>
@@ -72,13 +72,14 @@ export function stage(f: number): Stage {
       const stopX = -5.0, arrive = w('rode') - 4, leave = w('car') + 8;
       const cx = lf < leave ? -24 + (stopX + 24) * ease(ramp(lf, arrive - 40, 40)) : stopX + 0.0035 * (lf - leave) ** 2;
       const lz = 10.7;
-      K.push({p: [cx, 0, lz], col: '#7a2f2a', spin: lf * 0.4, driver: '#2f4f6a'});
+      openCar = {p: [cx, 0, lz], spin: -lf * 0.3};
+      P.push({who: 'oldman', p: [cx + 0.35, 0.45, lz - 0.28], act: 'idle', expr: 'neutral', sit: true, inCar: true, view: 'side', dir: 1});
       if (lf < w('car') - 2) P.push({who: 'youngman', p: mv(lf, 0, w('quit'), [-7.4, 0, 12.0], [-6.2, 0, 12.0]), ...seq(lf, [[0, 'walk', 'tired'], [w('quit'), 'tired', 'tired'], [arrive + 10, 'idle', 'smirk']]), sweat: true, gaze: lf > arrive ? [cx, 1.2, lz] : undefined});
-      else P.push({who: 'youngman', p: [cx + SEAT[0], SEAT[1], lz + SEAT[2]], ...seq(lf, [[0, 'wave', 'grin']]), sit: true, inCar: true, view: 'side', dir: 1, gaze: 'cam'});
+      else P.push({who: 'youngman', p: [cx + SEAT[0], SEAT[1], lz + SEAT[2]], ...seq(lf, [[0, 'wave', 'grin']]), sit: true, inCar: true, gaze: 'cam'});
       runner('man', [3.6, 0, 9.0], 0, 0.03, 'tiredWalk', 'tired', true);
       runner('paperboy', [5.4, 0, 9.6], 0, 0.03, 'tiredWalk', 'tired', true);
       if (lf > leave) puffs(cx - 8, cx - 2.4, lz - 1, lz + 1.2, 8, 0.8, 0.4);
-      if (lf >= w('ten') - 3) signs.push({p: [4.4, 0, 7.6], a: '10 MILES', b: 'BY CAR', k: ramp(lf, w('ten') - 3, 6), s: 1.15});
+      if (lf >= w('ten') - 3) signs.push({p: [-2.2, 0, 7.6], a: '10 MILES', b: 'BY CAR', k: ramp(lf, w('ten') - 3, 6), s: 1.15});
       break;
     }
     case 'finish': {   // Lorz jogs through the finish line first; the crowd cheers him
@@ -127,5 +128,5 @@ export function stage(f: number): Stage {
   }
   autoGaze(P, Mt);
   return {people: P, carts: [], extra: [], cars: K, meters: Mt, things: th, clock: 15.05 + f / 30 / 60, nStoryCars: K.length,
-    start, finish, barrel, dogs, dust, bottles, testTable, signs};
+    start, finish, barrel, dogs, dust, bottles, testTable, openCar, signs};
 }

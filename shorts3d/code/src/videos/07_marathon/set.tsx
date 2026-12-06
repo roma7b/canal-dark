@@ -30,7 +30,7 @@ const drawLabel = (kind: 'poison' | 'brandy') => canvasTex(128, 128, (g) => { g.
   else { g.fillStyle = '#7a2f2a'; g.font = `900 40px ${FONT}`; g.textAlign = 'center'; g.fillText('XXX', 64, 80); } });
 
 type Extra = Record<'pole' | 'start' | 'finish' | 'cloth' | 'wood' | 'woodD' | 'iron' | 'water' | 'tin' | 'dust' | 'black' | 'glassG' | 'glassA' | 'cork' | 'labelP' | 'labelB' |
-  'white' | 'table' | 'clip' | 'paper', THREE.Material>;
+  'white' | 'table' | 'clip' | 'paper' | 'carRed' | 'brass' | 'seat' | 'tire' | 'cream', THREE.Material>;
 export const useSetData = () => {
   const m = useMats();
   return useMemo(() => {
@@ -41,6 +41,7 @@ export const useSetData = () => {
       black: new THREE.MeshBasicMaterial({color: '#141018'}), glassG: tone('#2f5a3a', {}, 1), glassA: tone('#8a4a1a', {}, 1), cork: tone('#a07850'),
       labelP: lookToon({map: drawLabel('poison'), emissive: '#2a2418'}), labelB: lookToon({map: drawLabel('brandy'), emissive: '#2a2418'}),
       white: lookToon({color: '#f4f4f0'}), table: tone('#6e5440'), clip: tone('#8a6a48'), paper: lookToon({color: '#f8f6ee'}),
+      carRed: lookToon({color: '#a8322a'}, 1), brass: lookToon({color: '#e0b44a'}, 1), seat: tone('#3a2a22'), tire: tone('#24202a'), cream: lookToon({color: '#f2e3c0'}),
     };
     return {m, x};
   }, [m]);
@@ -108,6 +109,29 @@ const Bottle: React.FC<{x: Extra; p: V3; kind: 'poison' | 'brandy'; k: number; c
     <mesh geometry={plane} material={kind === 'poison' ? x.labelP : x.labelB} position={[0, 0, 0.062]} scale={[0.09, 0.1, 1]} />
   </group>);
 
+/** a 1904 open touring car (front +x): red body, brass lamps, spoked wheels, two bench seats; who rides in it is staged as people */
+const OpenCar: React.FC<{x: Extra; p: V3; spin: number}> = ({x, p, spin}) => (<group position={p}>
+  <mesh geometry={plane} material={MATS_SHADOW} position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[3.4, 1.6, 1]} />
+  <B m={x.carRed} p={[-0.15, 0.62, 0]} s={[2.7, 0.36, 1.3]} />
+  <B m={x.carRed} p={[1.25, 0.82, 0]} s={[0.75, 0.42, 1.0]} />
+  <B m={x.brass} p={[1.64, 0.82, 0]} s={[0.05, 0.4, 0.9]} />
+  {[0.3, -0.85].map((sx) => <group key={sx}><B m={x.seat} p={[sx, 0.86, 0]} s={[0.55, 0.12, 1.22]} /><B m={x.seat} p={[sx - 0.3, 1.08, 0]} s={[0.1, 0.55, 1.22]} /></group>)}
+  <B m={x.carRed} p={[-1.42, 0.92, 0]} s={[0.12, 0.3, 1.3]} />
+  <B m={x.iron} g={cyl} p={[0.72, 1.05, -0.3]} s={[0.025, 0.5, 0.025]} r={[0, 0, 0.5]} />
+  <B m={x.iron} g={cyl} p={[0.62, 1.27, -0.3]} s={[0.17, 0.02, 0.17]} r={[0, 0, 0.5]} sh={false} />
+  {[-0.38, 0.38].map((z) => <B key={z} m={x.brass} g={sph} p={[1.68, 1.08, z]} s={[0.09, 0.09, 0.09]} />)}
+  {[[1.05, 0.72], [1.05, -0.72], [-1.05, 0.72], [-1.05, -0.72]].map(([wx, wz], i) => <group key={i} position={[wx, 0.42, wz]}>
+    <B m={x.iron} g={sph} p={[0, 0.22, 0]} s={[0.46, 0.12, 0.2]} sh={false} />
+    <group rotation={[Math.PI / 2, 0, 0]}><group rotation={[0, spin, 0]}>
+      <B m={x.tire} g={cyl} p={[0, 0, 0]} s={[0.4, 0.1, 0.4]} />
+      <B m={x.cream} g={cyl} p={[0, 0, 0]} s={[0.3, 0.11, 0.3]} />
+      {[0, 1, 2, 3].map((k) => <B key={k} m={x.carRed} p={[0, 0, 0]} s={[0.56, 0.12, 0.04]} r={[0, k * Math.PI / 4, 0]} sh={false} />)}
+      <B m={x.brass} g={cyl} p={[0, 0, 0]} s={[0.07, 0.13, 0.07]} sh={false} />
+    </group></group>
+  </group>)}
+</group>);
+const MATS_SHADOW = new THREE.MeshBasicMaterial({color: '#000000', transparent: true, opacity: 0.22, depthWrite: false});
+
 /** today: a folding table with sample cups and a clipboard */
 const TestTable: React.FC<{x: Extra}> = ({x}) => (<group position={TEST}>
   <B m={x.table} p={[0, 0.76, 0]} s={[1.1, 0.04, 0.7]} />
@@ -127,6 +151,7 @@ export const SetBefore: React.FC<P> = ({d, f, st, cam, tod}) => {
     {st.finish > 0 && <Banner x={x} bx={FINISH} mat={x.finish} f={f} />}
     {st.barrel > 0 && <Barrel x={x} />}
     {st.testTable > 0 && <TestTable x={x} />}
+    {st.openCar && <OpenCar x={x} p={st.openCar.p} spin={st.openCar.spin} />}
     {st.dogs.map((g, i) => <DogV key={i} d={g} />)}
     {st.bottles.map((b, i) => <Bottle key={i} x={x} p={b.p} kind={b.kind} k={b.k} cam={cam} />)}
     {st.dust.map((u, i) => u.a > 0.02 && <mesh key={'du' + i} geometry={plane} material={x.dust} position={u.p} rotation={[0, face(cam, u.p), i]} scale={u.s * (0.6 + 0.8 * u.a)} renderOrder={5} />)}

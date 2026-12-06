@@ -28,7 +28,7 @@ export const TAKES: Take[] = [
     K(R.dogs, ['mechanic'], 'WS', -30, 14, 60, {push: 1.04})]},
   {name: 'car', why: 'Lorz stops at the mile 9 marker; the car pulls up; follow him riding off, waving', keys: [
     K(R.car, ['youngman', 'prop:mile9'], 'FS', -15, 14, 62),
-    K(T('car', 'car') - 0.2, 'youngman', 'WS', 30, 12, 60, {move: 'pan', lead: 0.2, dur: 0.8})]},
+    K(T('car', 'car') - 0.2, ['youngman', 'oldman'], 'WS', 40, 10, 62, {move: 'pan', lead: 0.2, dur: 0.8})]},
   {name: 'finish', why: 'Lorz jogs through the finish banner toward us; widen to the crowd cheering on "cheered"', keys: [
     K(R.finish, ['youngman', 'prop:finishBanner'], 'FS', 60, 6, 62),
     K(T('finish', 'cheered') - 0.2, ['youngman', 'woman', 'teacher', 'kid'], 'FS', 22, 18, 64, {move: 'dolly', lead: 0.2, dur: 0.8})]},
