@@ -20,7 +20,7 @@ const ramp = (lf: number, f0: number, n: number) => Math.max(0, Math.min(1, (lf 
 export const WX = 1.4, WZ = 9.35, SEAT: V3 = [WX + 0.72, 0.78, WZ];
 // FB: First National Bank front; HZ: the wharf (barrel desk at x 0, z HZ)
 export const FB = 22.2, HZ = -45;
-export const VAULT: V3 = [0.35, 1.25, -0.7], TOWER: V3 = [0, 0, -7];
+export const VAULT: V3 = [0.3, 1.15, -1.95], TOWER: V3 = [0, 0, -7];
 
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, n = s.name, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [], th: Things = {};
@@ -51,7 +51,7 @@ export function stage(f: number): Stage {
     }
     case 'wagon': {   // loads the gold, covers it with oranges, drives off to the right
       smoke = 1;
-      const go = w('drove') - 2, dx = lf < go ? 0 : 9 * Math.pow(Math.min(1, (lf - go) / 54), 2);
+      const go = w('drove') - 2, u = Math.min(1, (lf - go) / 49), dx = lf < go ? 0 : 5.2 * (u * u * (3 - 2 * u) * 0.7 + u * 0.3);
       const hop = w('oranges') + 2, seat = go - 6;
       wagon = {p: [WX + dx, 0, WZ], sacks: Math.max(0, Math.min(6, (lf - 2) / 5)), crates: Math.max(0, Math.min(6, (lf - w('covered')) / 4)), walk: lf > go, driver: lf >= seat};
       if (lf < seat) P.push({who: 'banker', p: lf < hop ? [WX - 1.6, 0, WZ + 0.15] : mv(lf, hop, seat - 2, [WX - 1.6, 0, WZ + 0.15], [WX - 0.4, 0, WZ - 0.95]),
@@ -73,8 +73,8 @@ export function stage(f: number): Stage {
     }
     case 'vault': {   // the vault door glows; a banker touches it and jumps
       vault = 1;
-      P.push({who: 'goldman', p: [-0.55, 0, 0.55], ...seq(lf, [[0, 'push', 'neutral'], [w('hot') - 2, 'shrug', 'shock']]), sweat: lf >= w('hot') - 2, gaze: lf > w('hot') + 6 ? 'cam' : [VAULT[0], 1.2, VAULT[2]]});
-      P.push({who: 'preacher', p: [1.55, 0, 0.85], ...seq(lf, [[0, 'cross', 'worried'], [w('open'), 'shrug', 'tired']]), sweat: true, gaze: [-0.55, 1.3, 0.55]});
+      P.push({who: 'goldman', p: [-0.5, 0, -0.85], ...seq(lf, [[0, 'push', 'neutral'], [w('hot') - 2, 'shrug', 'shock']]), sweat: lf >= w('hot') - 2, gaze: lf > w('hot') + 6 ? 'cam' : [VAULT[0], 1.2, VAULT[2]]});
+      P.push({who: 'preacher', p: [1.3, 0, -0.5], ...seq(lf, [[0, 'cross', 'worried'], [w('open'), 'shrug', 'tired']]), sweat: true, gaze: [-0.5, 1.3, -0.85]});
       break;
     }
     case 'plank': {   // the wharf: a plank on two barrels, a loan on a handshake

@@ -171,10 +171,11 @@ const VaultRoom: React.FC<{x: Extra; k: number; f: number; cam: THREE.Vector3}> 
   const glow = k * (0.75 + 0.25 * Math.sin(f * 0.35));
   (x.vault as THREE.MeshBasicMaterial).color.setRGB(0.75 + 0.25 * glow, 0.7 + 0.3 * glow, 0.7 + 0.3 * glow);
   return (<>
-    <B m={x.marble} p={[0, 1.8, -1.0]} s={[7.8, 3.6, 0.1]} />
-    {[-3.1, -1.9, 2.6].map((px) => <B key={px} m={x.marbleD} p={[px, 1.8, -0.9]} s={[0.3, 3.6, 0.16]} />)}
-    <B m={x.marbleD} p={[0, 3.45, -0.9]} s={[7.8, 0.3, 0.2]} />
-    <group position={VAULT}>
+    <B m={x.marble} p={[0, 1.8, -2.2]} s={[7.8, 3.6, 0.1]} />
+    {[-3.1, -1.9, 2.6].map((px) => <B key={px} m={x.marbleD} p={[px, 1.8, -2.1]} s={[0.3, 3.6, 0.16]} />)}
+    <B m={x.marbleD} p={[0, 3.45, -2.1]} s={[7.8, 0.3, 0.2]} />
+    {[-2.2, 2.2].map((px) => <group key={'pd' + px} position={[px, 0, -1.4]}><B m={x.marbleD} p={[0, 0.4, 0]} s={[0.62, 0.8, 0.62]} /><B m={x.marble} p={[0, 0.83, 0]} s={[0.72, 0.06, 0.72]} /></group>)}
+    <group position={VAULT} scale={0.9}>
       <B m={x.iron} g={cyl} p={[0, 0, -0.08]} s={[1.2, 0.12, 1.2]} r={[Math.PI / 2, 0, 0]} />
       <B m={x.vault} g={cyl} p={[0, 0, 0.06]} s={[1.02, 0.18, 1.02]} r={[Math.PI / 2, 0, 0]} />
       {Array.from({length: 12}, (_, i) => <B key={i} m={x.steel} g={sph} p={[Math.cos(i * Math.PI / 6) * 0.86, Math.sin(i * Math.PI / 6) * 0.86, 0.16]} s={[0.05, 0.05, 0.03]} sh={false} />)}
