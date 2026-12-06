@@ -9,18 +9,17 @@ export const PROPS: Props = {
   officeSign: [[FB, 3.62, 4.3], [2.55, 0.48, 0.05]],
   easel: [[FB + 0.55, 1.2, 5.75], [0.45, 0.55, 0.1]],
   patPlaque: [[FB - 1.7, 1.63, 6.3], [0.64, 0.32, 0.05]],
-  sketchA: [[SKA[0], 0.78, SKA[2]], [0.34, 0.05, 0.27]],
-  sketchB: [[SKB[0], 0.78, SKB[2]], [0.34, 0.05, 0.27]],
+  sketchA: [[SKA[0], 0.78, SKA[2]], [0.42, 0.05, 0.33]],
+  sketchB: [[SKB[0], 0.78, SKB[2]], [0.42, 0.05, 0.33]],
   acPlaque: [[2.1, 1.63, HZ - 2.9], [0.64, 0.32, 0.05]],
-  bwSign: [[-1.6, 2.3, HZ - 3.6], [0.7, 0.3, 0.3]],
+  bwSign: [[-1.6, 3.0, HZ - 3.6], [0.8, 0.3, 0.3]],
   sold: [[FB + 1.85, 1.56, 6.3], [0.6, 0.3, 0.05]],
   bags: [[FB - 0.2, 0.45, 6.4], [1.3, 0.45, 0.3]],
-  p500: [[FB - 1.75, 1.63, 6.3], [0.64, 0.32, 0.05]],
-  noRoy: [[FB + 1.9, 1.56, 6.3], [0.6, 0.3, 0.05]],
+  p500: [[FB - 1.5, 1.63, 6.35], [0.64, 0.32, 0.05]],
 };
 export const TAKES: Take[] = [
   {name: 'hook', why: 'close on the board and the houses; pull back to the landlord gloating over his pile while the others slump', keys: [
-    K(R.hook, 'prop:board', 'MCU', 18, 38, 44, {push: 1.05}),
+    K(R.hook, ['prop:board', 'goldman'], 'MS', 18, 30, 46, {push: 1.05}),
     K(T('hook', 'about') - 0.25, ['goldman', 'man', 'woman'], 'FS', 18, 14, 68, {move: 'pullpush', lead: 0.2, dur: 0.8})]},
   {name: 'lizzie', why: 'crane down from U.S. PATENT OFFICE to Lizzie and her board; widen to the patent number on "patented"', keys: [
     K(R.lizzie, 'prop:officeSign', 'FS', -6, -4, 58),
@@ -31,14 +30,14 @@ export const TAKES: Take[] = [
     K(T('rent', 'landlord') - 0.1, ['goldman', 'prop:pile'], 'MS', 10, 10, 48, {move: 'pullpush', lead: 0.2, dur: 0.7}),
     K(T('rent', 'everyone') - 0.1, ['goldman', 'man', 'woman'], 'FS', -14, 14, 68, {move: 'pullpush', lead: 0.2, dur: 0.8})]},
   {name: 'why', why: 'Lizzie steps in by the table; push in to her as she turns to camera on "see"', keys: [
-    K(R.why, ['mary', 'goldman'], 'MS', -15, 8, 56),
+    K(R.why, 'mary', 'MS', -15, 8, 54),
     K(T('why', 'see') - 0.15, 'mary', 'MCU', -10, 4, 44, {move: 'pullpush', lead: 0.2, dur: 0.6, push: 1.04})]},
   {name: 'copies', why: 'overhead on a board being drawn; pull back to both tables on "boards"', keys: [
-    K(R.copies, ['youngwoman', 'oldman', 'prop:sketchA'], 'MS', -4, 26, 50),
-    K(T('copies', 'boards') - 0.15, ['youngwoman', 'oldman', 'teacher', 'kid'], 'FS', 0, 18, 60, {move: 'pullpush', lead: 0.2, dur: 0.8})]},
+    K(R.copies, 'prop:sketchA', 'MCU', -4, 55, 44, {push: 1.04}),
+    K(T('copies', 'boards') - 0.15, ['teacher', 'kid', 'prop:sketchB'], 'MS', 4, 32, 46, {move: 'pan', lead: 0.3, dur: 0.8})]},
   {name: 'atlantic', why: 'the boardwalk and the sea; push to the street sign as it pops on "street"', keys: [
     K(R.atlantic, ['youngwoman', 'oldman', 'prop:acPlaque'], 'FS', 8, 8, 56),
-    K(T('atlantic', 'street') - 0.15, ['oldman', 'prop:bwSign'], 'MS', 10, -2, 50, {move: 'pullpush', lead: 0.2, dur: 0.7})]},
+    K(T('atlantic', 'street') - 0.15, ['youngwoman', 'prop:bwSign'], 'MS', 6, -2, 50, {move: 'pullpush', lead: 0.2, dur: 0.7})]},
   {name: 'darrow', why: 'the game company; Darrow walks up with the board, sells it on "sold", smirks to camera on "said he invented it"', keys: [
     K(R.darrow, ['prop:officeSign', 'youngman'], 'FS', -6, -2, 62),
     K(T('darrow', 'charles') - 0.15, ['youngman', 'banker'], 'FS', -6, 6, 50, {move: 'pullpush', lead: 0.2, dur: 0.8}),
@@ -50,10 +49,10 @@ export const TAKES: Take[] = [
   {name: 'cash', why: 'Lizzie at the same door: $500 pops on "five"; NO ROYALTIES on "royalties"', keys: [
     K(R.cash, ['mary', 'banker'], 'MS', -6, 5, 48),
     K(T('cash', 'five') - 0.15, ['mary', 'prop:p500'], 'MS', -10, 5, 48, {move: 'pullpush', lead: 0.2, dur: 0.6}),
-    K(T('cash', 'royalties') - 0.15, ['mary', 'banker', 'prop:p500', 'prop:noRoy'], 'FS', -6, 6, 62, {move: 'pullpush', lead: 0.2, dur: 0.6})]},
+    K(T('cash', 'royalties') - 0.15, ['mary', 'prop:p500'], 'MS', -8, 4, 42, {move: 'pullpush', lead: 0.2, dur: 0.6, push: 1.05})]},
   {name: 'end', why: 'back in the parlor, the landlord still winning; push in on Lizzie for the last line and her wink on "rich"', keys: [
-    K(R.end, ['mary', 'goldman', 'prop:pile'], 'FS', -15, 10, 60),
-    K(T('end', 'famous') - 0.15, 'mary', 'MCU', -10, 3, 42, {move: 'pullpush', lead: 0.2, dur: 0.8, push: 1.05})]},
+    K(R.end, ['mary', 'goldman', 'prop:pile'], 'FS', -12, 10, 68),
+    K(T('end', 'famous') - 0.15, 'mary', 'MCU', 8, 3, 40, {move: 'dolly', lead: 0.2, dur: 0.8, push: 1.05})]},
 ];
 export const KICKS: Kick[] = [
   {t: T('rent', 'broke'), a: 1.2, z: 0.004}, {t: T('rich', 'millionaire'), a: 1.5, z: 0.006}, {t: T('cash', 'royalties'), a: 0.9, z: 0.004}];

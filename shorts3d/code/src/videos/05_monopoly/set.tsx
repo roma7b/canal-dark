@@ -154,7 +154,7 @@ const BS = 0.72, PILE: V3 = [PT[0] + 0.5, 0.78, PT[2] - 0.15];
 /** the parlor: wallpaper wall closing the store, bookcases over the can pyramids, a hutch over the counter, rug, table, board, houses, the
  *  landlord's pile of money and the rent flying into it, the hanging lamp */
 const Parlor: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
-  const nH = Math.floor(st.houses), fr = st.houses - nH, nP = Math.round(st.pile * 8);
+  const nH = Math.floor(st.houses), fr = st.houses - nH, nP = Math.min(9, Math.round(st.pile * 7));
   const from: V3[] = [[PT[0] - 0.75, 1.05, PT[2] + 0.2], [PT[0] + 0.75, 1.05, PT[2] + 0.25]];
   return (<group>
     <B m={x.wall} p={[0, 1.8, -2.2]} s={[7.9, 3.6, 0.1]} />
@@ -172,8 +172,8 @@ const Parlor: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
         <B m={x.red} p={[0, 0.025, 0]} s={[0.05, 0.05, 0.05]} /><B m={x.red} p={[0, 0.06, 0]} s={[0.042, 0.042, 0.052]} r={[0, 0, Math.PI / 4]} />
       </group>)}
     </group>
-    {Array.from({length: nP}, (_, i) => <group key={'p' + i} position={[PILE[0] + ((i % 4) - 1.5) * 0.07, PILE[1], PILE[2] + (Math.floor(i / 4) - 0.5) * 0.13]}>
-      {Array.from({length: 2 + (i * 7) % 4}, (_, j) => <B key={j} m={x.bill} p={[0, j * 0.012, 0]} s={[0.065, 0.01, 0.12]} r={[0, (j * 0.7 + i) % 0.4, 0]} sh={j === 0} />)}
+    {Array.from({length: nP}, (_, i) => <group key={'p' + i} position={[PILE[0] + ((i % 3) - 1) * 0.11, PILE[1], PILE[2] + (Math.floor(i / 3) - 1) * 0.2]}>
+      {Array.from({length: 3 + (i * 7) % 5}, (_, j) => <B key={j} m={x.bill} p={[0, j * 0.014, 0]} s={[0.1, 0.012, 0.18]} r={[0, (j * 0.7 + i) % 0.4, 0]} sh={j === 0} />)}
     </group>)}
     {st.flow > 0 && Array.from({length: 8}, (_, i) => { const t = (f * 0.05 + i / 8) % 1, a = from[i % 2], p = lerp3(a, [PILE[0], PILE[1] + 0.05, PILE[2]], t);
       return <mesh key={'fl' + i} geometry={plane} material={x.bill} position={[p[0], p[1] + Math.sin(t * Math.PI) * 0.45, p[2]]} rotation={[t * 5 + i, t * 3, i]} scale={[0.14, 0.07, 1]} />; })}
@@ -186,13 +186,13 @@ const Parlor: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
 /** a sidewalk table with a sheet of paper on which a board is being drawn (k 0..1), pencil at the drawing edge */
 const SketchTable: React.FC<{x: Extra; p: V3; k: number; mat: THREE.MeshBasicMaterial; f: number}> = ({x, p, k, mat, f}) => {
   mat.map!.repeat.set(Math.max(0.001, k), 1); mat.map!.offset.set(0, 0);
-  const W = 0.62, D = 0.5, edge = -W / 2 + W * k;
+  const W = 0.8, D = 0.62, edge = -W / 2 + W * k;
   return (<group position={p}>
-    <B m={x.wood} p={[0, 0.72, 0]} s={[0.9, 0.05, 0.7]} />
-    {[[-0.4, -0.3], [0.4, -0.3], [-0.4, 0.3], [0.4, 0.3]].map(([a, b], i) => <B key={i} m={x.woodD} p={[a, 0.35, b]} s={[0.05, 0.7, 0.05]} />)}
+    <B m={x.wood} p={[0, 0.72, 0]} s={[1.0, 0.05, 0.76]} />
+    {[[-0.44, -0.33], [0.44, -0.33], [-0.44, 0.33], [0.44, 0.33]].map(([a, b], i) => <B key={i} m={x.woodD} p={[a, 0.35, b]} s={[0.05, 0.7, 0.05]} />)}
     <B m={x.paper} g={plane} p={[0, 0.748, 0]} s={[W, D, 1]} r={[-Math.PI / 2, 0, 0]} sh={false} />
     {k > 0 && <mesh geometry={plane} material={mat} position={[-W / 2 + (W * k) / 2, 0.75, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[W * k, D, 1]} />}
-    {k > 0 && k < 1 && <B m={x.pencil} g={cyl} p={[edge, 0.82, Math.sin(f * 0.9) * 0.18]} s={[0.012, 0.16, 0.012]} r={[0.5, 0, -0.4]} sh={false} />}
+    {k > 0 && k < 1 && <B m={x.pencil} g={cyl} p={[edge, 0.82, Math.sin(f * 0.9) * 0.18]} s={[0.018, 0.22, 0.018]} r={[0.5, 0, -0.4]} sh={false} />}
   </group>);
 };
 
@@ -215,9 +215,9 @@ const Boardwalk: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
     </group>
     {[-6.5, 6.5].map((lx) => <group key={'l' + lx} position={[lx, 0, z0 + 0.6]}><B m={x.post} g={cyl} p={[0, 1.6, 0]} s={[0.06, 3.2, 0.06]} /><B m={x.lampG} g={sph} p={[0, 3.3, 0]} s={[0.2, 0.2, 0.2]} sh={false} /></group>)}
     {k > 0 && <group position={[-1.6, 0, HZ - 3.6]} scale={[1, pop(k), 1]}>
-      <B m={x.post} g={cyl} p={[0, 1.3, 0]} s={[0.05, 2.6, 0.05]} />
-      <B m={[x.post, x.post, x.post, x.post, x.bladeA, x.bladeA]} p={[0, 2.45, 0]} s={[1.3, 0.24, 0.03]} />
-      <B m={[x.post, x.post, x.post, x.post, x.bladeB, x.bladeB]} p={[0, 2.16, 0]} s={[1.3, 0.24, 0.03]} r={[0, 0.5, 0]} />
+      <B m={x.post} g={cyl} p={[0, 1.4, 0]} s={[0.05, 2.8, 0.05]} />
+      <B m={[x.post, x.post, x.post, x.post, x.bladeA, x.bladeA]} p={[0, 3.18, 0]} s={[1.6, 0.3, 0.03]} />
+      <B m={[x.post, x.post, x.post, x.post, x.bladeB, x.bladeB]} p={[0, 2.86, 0]} s={[1.6, 0.3, 0.03]} r={[0, 0.5, 0]} />
     </group>}
   </group>);
 };

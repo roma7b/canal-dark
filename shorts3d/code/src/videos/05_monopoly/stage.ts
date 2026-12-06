@@ -48,11 +48,11 @@ export function stage(f: number): Stage {
     case 'why': {   // Lizzie at the table: see how unfair it is
       parlor = true; houses = 12; pile = 1.3;
       family(lf + 200, [[0, 'cheer', 'grin']], [[0, 'slump', 'sad']]);
-      P.push({who: 'mary', p: LIZ, ...seq(lf, [[0, 'point', 'angry'], [w('unfair') - 2, 'present', 'worried']]), gaze: lf > w('see') - 2 ? 'cam' : [PT[0], 0.9, PT[2]]});
+      P.push({who: 'mary', p: LIZ, ...seq(lf, [[0, 'point', 'angry'], [w('unfair') - 2, 'present', 'angry']]), gaze: lf > w('see') - 2 ? 'cam' : [PT[0], 0.9, PT[2]]});
       break;
     }
     case 'copies': {   // people draw their own boards on sidewalk tables
-      sketch.push(ramp(lf, w('drew') - 6, 30), ramp(lf, w('boards') - 6, 30));
+      sketch.push(ramp(lf, 4, 40), ramp(lf, w('boards') - 6, 30));
       P.push({who: 'youngwoman', p: [SKA[0] - 0.8, 0, SKA[2] - 0.2], ...seq(lf, [[0, 'think', 'happy'], [w('hand'), 'proud', 'happy']]), gaze: [SKA[0], 0.8, SKA[2]]});
       P.push({who: 'oldman', p: [SKA[0] + 0.8, 0, SKA[2] - 0.25], ...seq(lf, [[0, 'idle', 'neutral'], [w('drew'), 'think', 'happy']]), gaze: [SKA[0], 0.8, SKA[2]]});
       P.push({who: 'teacher', p: [SKB[0] - 0.8, 0, SKB[2] - 0.2], ...seq(lf, [[0, 'think', 'happy'], [w('boards'), 'present', 'happy']]), gaze: [SKB[0], 0.8, SKB[2]]});
@@ -85,8 +85,7 @@ export function stage(f: number): Stage {
       office = 'games';
       P.push({who: 'mary', p: [FB - 0.6, 0, 6.05], ...seq(lf, [[0, 'idle', 'neutral'], [w('dollars'), 'shrug', 'sad'], [w('royalties'), 'slump', 'tired']]), gaze: lf > w('dollars') ? 'cam' : [FB + 0.85, 1.4, 5.95]});
       P.push({who: 'banker', p: [FB + 0.85, 0, 5.95], ...seq(lf, [[0, 'present', 'smug'], [w('royalties'), 'cross', 'smug']]), gaze: [FB - 0.6, 1.4, 6.05]});
-      if (lf >= w('five') - 2) signs.push({p: [FB - 1.75, 0, 6.3], a: '$500', b: '', k: ramp(lf, w('five') - 2, 6), s: 1.15});
-      if (lf >= w('royalties') - 3) signs.push({p: [FB + 1.9, 0, 6.3], a: 'NO', b: 'ROYALTIES', k: ramp(lf, w('royalties') - 3, 6), s: 1.1});
+      if (lf >= w('five') - 2) { const r = lf >= w('royalties') - 3; signs.push({p: [FB - 1.5, 0, 6.35], a: '$500', b: r ? 'NO ROYALTIES' : '', k: r ? ramp(lf, w('royalties') - 3, 6) : ramp(lf, w('five') - 2, 6), s: 1.15}); }
       break;
     }
     case 'end': {   // back at the table: the landlord wins again; Lizzie's look to camera

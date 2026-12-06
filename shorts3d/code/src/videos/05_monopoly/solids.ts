@@ -8,7 +8,7 @@ const STORE: Box[] = [[-12, -3.95, 0, 3.7, -14, 3.95, 'store wall W'], [3.95, 12
   [-2.65, -1.75, 0, 1.7, -1.75, -1.05, 'bookcase'], [1.75, 2.65, 0, 1.7, -1.75, -1.05, 'bookcase'], [-3.3, -1.5, 0, 1.8, 1.15, 2.05, 'hutch over counter']];
 // props people must walk around: the parlor table, the sidewalk sketch tables, the boardwalk table
 const tbl = (c: [number, number, number], hx: number, hz: number, name: string): Box => [c[0] - hx, c[0] + hx, 0, 0.8, c[2] - hz, c[2] + hz, name];
-const PROPS: Box[] = [tbl(PT, 0.65, 0.45, 'parlor table'), tbl(SKA, 0.45, 0.35, 'sketch table A'), tbl(SKB, 0.45, 0.35, 'sketch table B'), tbl(BWT, 0.5, 0.4, 'boardwalk table')];
+const PROPS: Box[] = [tbl(PT, 0.65, 0.45, 'parlor table'), tbl(SKA, 0.5, 0.38, 'sketch table A'), tbl(SKB, 0.5, 0.38, 'sketch table B'), tbl(BWT, 0.5, 0.4, 'boardwalk table')];
 export const SOLIDS: Box[] = [...townSolids(), ...STORE];
 export const LOGIC_SOLIDS: Box[] = [...townSolids().filter((b) => b[2] < 1.0 && !b[6].startsWith('far car')), ...PROPS];
 export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [];
