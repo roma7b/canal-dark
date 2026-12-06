@@ -21,6 +21,9 @@ import * as SETMOD from '@story/set';
 const {AUDIO, SetBefore, SetAfter, useSetData} = SETMOD;
 /** optional story title on frame 0 (a platform auto-thumbnail when covers can't be uploaded), fades out at 1.5-1.9 s */
 const TITLE: [string, string] | undefined = (SETMOD as any).TITLE;
+/** optional share card after the last spoken word */
+const CTA: string | undefined = (SETMOD as any).CTA;
+const LAST_WORD_END = WORDS.length ? WORDS[WORDS.length - 1][2] : 0;
 import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
 const plane = new THREE.PlaneGeometry(1, 1);
@@ -176,6 +179,12 @@ const Title: React.FC<{rt: number; width: number; height: number; t: [string, st
   return <div style={{position: 'absolute', left: 40 * k, right: 40 * k, top: height * 0.085, textAlign: 'center', opacity: o}}>{line(t[0], 64, '#fff')}{line(t[1], 80, '#f2b234')}</div>;
 };
 
+const Cta: React.FC<{rt: number; width: number; height: number; t: string}> = ({rt, width, height, t}) => {
+  const k = width / 1080, u = Math.min(1, rt / 0.3), y = (1 - u) * 60;
+  return <div style={{position: 'absolute', left: 70 * k, right: 70 * k, top: height * 0.38 + y * k, padding: `${34 * k}px ${28 * k}px`, borderRadius: 24 * k, background: '#fbefd5',
+    border: `${8 * k}px solid #241726`, boxShadow: `${12 * k}px ${12 * k}px 0 #241726`, textAlign: 'center', opacity: u, fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 64 * k, lineHeight: 1.15, color: '#241726'}}>{t}</div>;
+};
+
 // ---------- main ----------
 const fontsReady = typeof document !== 'undefined' ? document.fonts.load('400 80px "Archivo Black"').then(() => document.fonts.ready) : Promise.resolve();
 /** the composition every video renders (story = @story) */
@@ -214,6 +223,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       <Caption f={f} width={width} height={height} />
       {TITLE && rt < 1.95 && <Title rt={rt} width={width} height={height} t={TITLE} />}
+      {CTA && rt > LAST_WORD_END + 0.25 && <Cta rt={rt - LAST_WORD_END - 0.25} width={width} height={height} t={CTA} />}
     </AbsoluteFill>
   );
 };

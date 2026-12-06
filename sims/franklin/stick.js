@@ -74,6 +74,10 @@ export const LOOKS = {
   juliane: {coat: '#e8c96a', dark: '#c9a84a', dress: true, hairStyle: 'long', hair: '#c98a3a'},
   maria: {coat: '#6b8a5a', dark: '#506b42', dress: true, hairStyle: 'bun', hair: '#8a6a4a', glasses: true},
   julianeOld: {coat: '#8a7a5a', dark: '#6b5d44', hairStyle: 'short', hair: '#e8dcc0', glasses: true},
+  // alkemade (own profile): the RAF tail gunner in his flying jacket, two generic grey-uniform officers
+  alkemade: {coat: '#7a5232', dark: '#5a3a22', hairStyle: 'short', hair: '#3a2a20', tie: '#e8dcc0'},
+  officer1: {coat: '#6a7068', dark: '#50564e', hat: 'pilot', hatColor: '#5a6058', band: '#3a3e38', tie: '#3a3e38'},
+  officer2: {coat: '#6a7068', dark: '#50564e', hat: 'pilot', hatColor: '#5a6058', band: '#3a3e38', mustache: '#3a2a20', glasses: true, tie: '#3a3e38'},
   autrey: {coat: '#3f5f8a', dark: '#2f4a6e', hat: 'beanie', hatColor: '#1d1b2e', mustache: '#2a1d16'},
   holl: {coat: '#c96a5a', dark: '#a04a3a', hairStyle: 'short', hair: '#7a4a2a'},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},

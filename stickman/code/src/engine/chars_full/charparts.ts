@@ -27,7 +27,8 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary'
-  | 'stone' | 'girl1' | 'girl2' | 'girl3' | 'gup';
+  | 'stone' | 'girl1' | 'girl2' | 'girl3' | 'gup'
+  | 'alkemade' | 'officer1' | 'officer2';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -66,6 +67,10 @@ export const LOOKS: Record<Who, Look> = {
   girl2: {skin: '#f8e6d6', hair: '#3a2a22', hairStyle: 'bun', outfit: 'dress', main: '#3f9a8c', second: '#f4ead6', accent: '#2f6f73', dots: '#bfe3d8', scale: 0.62, headK: 1.12, shoe: '#4a2418'},
   girl3: {skin: '#f8e6d6', hair: '#7a4a2a', hairStyle: 'wave', outfit: 'dress', main: '#f2b234', second: '#f4ead6', accent: '#7a3b22', dots: '#fbe3c0', scale: 0.58, headK: 1.14, shoe: '#4a2418'},
   gup: {skin: '#f4dcc6', hair: '#c8c4be', hairStyle: 'part', outfit: 'vest', main: '#5b7fb5', second: '#f4ead6', accent: '#2c3449', pants: '#3a3a48', glasses: true, shoe: '#2a1d1a'},
+  // alkemade (no parachute, 1944): RAF tail gunner in a leather flying jacket, two generic grey-uniform officers (no insignia)
+  alkemade: {skin: '#f2d6bd', hair: '#3a2a20', hairStyle: 'slick', outfit: 'suit', main: '#7a5232', second: '#f4ead6', accent: '#3a2a20', pants: '#3d4a66', shoe: '#2a1d1a'},
+  officer1: {skin: '#f2d6bd', hair: '#2a2024', hairStyle: 'part', hat: 'cap', hatCol: '#4f564d', outfit: 'suit', main: '#5f665e', second: '#e8eae0', accent: '#3a3e38', pants: '#4f564d', shoe: '#16161c'},
+  officer2: {skin: '#f0d0b2', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#4f564d', outfit: 'suit', main: '#5f665e', second: '#e8eae0', accent: '#3a3e38', pants: '#4f564d', mustache: true, glasses: true, shoe: '#16161c'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -100,6 +105,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   girl2:      {w: 1.02, h: 0.97, jaw: 0.0, sq: 2.0, sk: -0.02, lean: 0.0, tilt: 0.0},
   girl3:      {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0.0},
   gup:        {w: 1.02, h: 0.98, jaw: 0.05, sq: 2.1, sk: -0.02, lean: 0.02, tilt: 0.0},
+  alkemade:   {w: 1.0, h: 0.98, jaw: 0.04, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.0},
+  officer1:   {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.35, sk: 0.0, lean: -0.02, tilt: 0.0},
+  officer2:   {w: 1.0, h: 0.99, jaw: 0.06, sq: 2.3, sk: -0.02, lean: -0.02, tilt: 0.0},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

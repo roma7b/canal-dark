@@ -71,3 +71,8 @@ sfx/dsp.py               filters, oscillators, reverb for longer sound scripts (
 - No hardcoded start times, in components or in cue sheets; read them from the timeline.
 - Colors and fonts only from the video's palette object.
 - Match the existing code style: small helpers, inline styles, comments only for non-obvious constraints.
+
+## Own-profile Reels (user preference, Dec 2026)
+
+New videos for the user's own profile use the stickman format: the Animated Shorts Kit in `stickman/`
+(how to run it here: `stickman/NOTES.md`), not `sims/`. Build any missing set in the kit's style.

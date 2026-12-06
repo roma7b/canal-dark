@@ -1,0 +1,10 @@
+[hook] He jumped out of a burning bomber without a parachute, and lived.
+[intro] March nineteen forty-four. Nicholas Alkemade was the tail gunner on a British bomber over Germany.
+[hit] Then the plane was hit and caught fire. [chute] His parachute was stored inside, and it was already burning.
+[jump] He could stay and burn, or jump. He jumped, [fall] eighteen thousand feet up.
+[woke] Later, he woke up in the snow, staring at the stars.
+[hurt] He had little more than a twisted knee and some burns.
+[q] So how did he survive?
+[trees] Pine branches broke his fall, and deep snow caught him.
+[gestapo] The Germans captured him, and the Gestapo didn't believe a word. [found] Then they found his burned parachute in the wreckage.
+[end] They were so amazed, they gave him a certificate to prove it.
