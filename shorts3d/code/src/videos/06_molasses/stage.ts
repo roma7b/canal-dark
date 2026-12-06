@@ -62,7 +62,7 @@ export function stage(f: number): Stage {
     case 'wave': {   // high over the street: the wave, taller than the shop fronts, sweeps across; people run ahead and out of frame
       wave = front(lf, 0, -24, 0.37);
       run('man', [5.0, 0, 11.2], 0, 0.15); run('woman', [6.2, 0, 13.4], 0, 0.15); run('mechanic', [7.4, 0, 9.6], 0, 0.15);
-      if (lf >= w('feet') - 3) signs.push({p: [12.6, 0, 7.6], a: '25 FEET', b: '', k: ramp(lf, w('feet') - 3, 6), s: 1.2});
+      if (lf >= w('feet') - 3) signs.push({p: [6.0, 0, 7.0], a: '25 FEET', b: '', k: ramp(lf, w('feet') - 3, 6), s: 1.2});
       break;
     }
     case 'died': {   // after: still, the street under brown; hats on the surface; a policeman with his head bowed

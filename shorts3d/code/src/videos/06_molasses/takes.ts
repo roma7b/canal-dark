@@ -17,7 +17,7 @@ export const PROPS: Props = {
   easelA: [[-1.5, 1.3, -0.15], [0.42, 0.48, 0.08]],
   easelB: [[1.5, 1.3, -0.15], [0.42, 0.48, 0.08]],
   desk: [[DESK[0], 1.0, DESK[2]], [0.55, 0.3, 0.35]],
-  bench: [[BENCH[0], 1.2, BENCH[2]], [1.0, 0.4, 0.3]],
+  bench: [[BENCH[0], 0.95, BENCH[2]], [1.0, 0.35, 0.3]],
   judgeSpot: [[BENCH[0], 1.45, BENCH[2] - 0.6], [0.35, 0.5, 0.2]],
 };
 export const TAKES: Take[] = [
@@ -48,17 +48,17 @@ export const TAKES: Take[] = [
     K(R.glue, ['cop', 'mechanic', 'man'], 'FS', -50, 12, 58),
     K(T('glue', 'thick') - 0.15, 'mechanic', 'MS', -50, 4, 44, {move: 'pullpush', lead: 0.2, dur: 0.7})]},
   {name: 'harbor', why: 'the brown harbor; it turns blue again and the old man cheers on "summer"', keys: [
-    K(R.harbor, ['oldman', 'prop:harborSign'], 'FS', 10, 8, 56),
+    K(R.harbor, ['oldman', 'prop:harborSign'], 'FS', 10, 14, 56),
     K(T('harbor', 'summer') - 0.2, ['oldman', 'prop:summerSign'], 'MS', 8, 4, 50, {move: 'pullpush', lead: 0.2, dur: 0.7})]},
   {name: 'court', why: 'the courtroom; the company lawyer points at a bomb on "anarchists"', keys: [
     K(R.court, ['goldman', 'preacher'], 'FS', 8, 8, 58),
-    K(T('court', 'anarchists') - 0.15, ['goldman', 'prop:easelA'], 'MS', 8, 4, 60, {move: 'dolly', lead: 0.2, dur: 0.6})]},
+    K(T('court', 'anarchists') - 0.15, ['goldman', 'prop:easelA'], 'MS', 8, 4, 70, {move: 'dolly', lead: 0.2, dur: 0.6})]},
   {name: 'judge', why: 'the judge; he points at the bad tank on "tank"; the lawyer slumps', keys: [
-    K(R.judge, 'preacher', 'MS', 0, 4, 44),
+    K(R.judge, 'preacher', 'MS', 0, 9, 48),
     K(T('judge', 'tank') - 0.15, ['prop:judgeSpot', 'prop:easelB'], 'FS', 6, 6, 72, {move: 'dolly', lead: 0.2, dur: 0.6})]},
   {name: 'end', why: 'today: over the plans; the APPROVED stamp lands on "sign"; pull out to the engineer and her wink', keys: [
     K(R.end, 'prop:desk', 'MCU', 0, 32, 44, {push: 1.03}),
-    K(T('end', 'plans') + 0.1, 'teacher', 'MS', 6, 4, 46, {move: 'pullpush', lead: 0.2, dur: 0.8})]},
+    K(T('end', 'plans') + 0.1, 'teacher', 'MS', 6, 12, 46, {move: 'pullpush', lead: 0.2, dur: 0.8})]},
 ];
 export const KICKS: Kick[] = [
   ...Array.from({length: 7}, (_, i) => ({t: T('burst', 'burst') + i * 0.1, a: 2.4 * (1 - i / 8), z: 0.006})),

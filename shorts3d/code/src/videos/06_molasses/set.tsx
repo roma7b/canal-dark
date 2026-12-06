@@ -19,7 +19,9 @@ const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 };
 const R = (s: number) => () => ((s = (s * 16807 + 11) % 2147483647) / 2147483647);
-const BROWN = '#5c2c10', BROWN_L = '#8a4818';
+// browns bypass lookColor (it lifts and saturates them to orange under the warm grade): set raw, dark and greyed
+const BROWN = '#2a1307', BROWN_L = '#6a3a1e';
+const tone = (hex: string, o: THREE.MeshToonMaterialParameters = {}, gloss = 0) => { const m = lookToon(o, gloss); m.color.set(hex); return m; };
 const drawCrack = () => canvasTex(256, 512, (g) => { g.strokeStyle = '#1a0c06'; g.lineCap = g.lineJoin = 'round'; const rnd = R(5);
   const branch = (x: number, y: number, a: number, len: number, w: number) => { let px = x, py = y; g.lineWidth = w; g.beginPath(); g.moveTo(px, py);
     for (let i = 0; i < 8; i++) { px += Math.sin(a) * len / 8 + (rnd() - 0.5) * 14; py += Math.cos(a) * len / 8; g.lineTo(px, py); if (w > 3 && rnd() < 0.3) { g.stroke(); branch(px, py, a + (rnd() - 0.5) * 1.6, len * 0.45, w * 0.55); g.lineWidth = w; g.beginPath(); g.moveTo(px, py); } } g.stroke(); };
@@ -28,8 +30,8 @@ const drawGauge = () => canvasTex(64, 1024, (g) => { g.fillStyle = '#f4ecdc'; g.
   for (let i = 0; i <= 50; i++) { const y = 1004 - i * 19.6; g.fillRect(4, y, i % 10 === 0 ? 40 : i % 5 === 0 ? 28 : 16, i % 10 === 0 ? 5 : 3); }
   g.save(); g.translate(50, 980); g.rotate(-Math.PI / 2); g.font = `900 22px ${FONT}`; g.fillText('6 IN', 0, 0); g.restore();
   for (const [ft, y] of [[50, 30], [40, 230], [30, 426], [20, 622], [10, 818]] as [number, number][]) { g.save(); g.translate(56, y + 70); g.rotate(-Math.PI / 2); g.font = `900 20px ${FONT}`; g.fillText(`${ft} FT`, 0, 0); g.restore(); } });
-const drawPanel = () => canvasTex(512, 256, (g) => { g.fillStyle = '#6a4228'; g.fillRect(0, 0, 512, 256); for (let i = 0; i < 4; i++) { g.fillStyle = '#5a3620'; g.fillRect(i * 128 + 10, 20, 108, 216); g.fillStyle = '#7a4e30'; g.fillRect(i * 128 + 16, 26, 96, 204); }
-  g.fillStyle = '#3e2414'; g.fillRect(0, 0, 512, 8); g.fillRect(0, 248, 512, 8); });
+const drawPanel = () => canvasTex(512, 256, (g) => { g.fillStyle = '#4e3a2c'; g.fillRect(0, 0, 512, 256); for (let i = 0; i < 4; i++) { g.fillStyle = '#423024'; g.fillRect(i * 128 + 10, 20, 108, 216); g.fillStyle = '#7a4e30'; g.fillRect(i * 128 + 16, 26, 96, 204); }
+  g.fillStyle = '#2c2018'; g.fillRect(0, 0, 512, 8); g.fillRect(0, 248, 512, 8); });
 const drawSeal = () => canvasTex(256, 256, (g) => { g.fillStyle = '#e9b64a'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.fillStyle = '#7a5410'; g.beginPath(); g.arc(128, 128, 100, 0, 7); g.fill();
   g.strokeStyle = '#f6e7b4'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(128, 60); g.lineTo(128, 196); g.moveTo(70, 90); g.lineTo(186, 90); g.moveTo(90, 196); g.lineTo(166, 196); g.stroke();
   for (const x of [70, 186]) { g.beginPath(); g.moveTo(x, 90); g.lineTo(x - 22, 140); g.lineTo(x + 22, 140); g.closePath(); g.stroke(); } });
@@ -50,15 +52,15 @@ const drawBomb = () => canvasTex(384, 448, (g) => { g.fillStyle = '#f4ecdc'; g.f
   g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(150, 240, 26, 0, 7); g.fill();
   g.fillStyle = '#b2391f'; g.font = `900 50px ${FONT}`; g.textAlign = 'center'; g.fillText('ANARCHISTS!', 192, 72); });
 const drawBadTank = () => canvasTex(384, 448, (g) => { g.fillStyle = '#f4ecdc'; g.fillRect(0, 0, 384, 448); g.strokeStyle = INK; g.lineWidth = 8; g.strokeRect(6, 6, 372, 436);
-  g.fillStyle = '#6a3a1c'; g.fillRect(100, 150, 184, 230); g.beginPath(); g.moveTo(92, 150); g.lineTo(192, 100); g.lineTo(292, 150); g.closePath(); g.fill();
+  g.fillStyle = '#4a3324'; g.fillRect(100, 150, 184, 230); g.beginPath(); g.moveTo(92, 150); g.lineTo(192, 100); g.lineTo(292, 150); g.closePath(); g.fill();
   g.strokeStyle = '#f4ecdc'; g.lineWidth = 5; g.beginPath(); g.moveTo(180, 160); g.lineTo(200, 210); g.lineTo(172, 250); g.lineTo(205, 300); g.lineTo(185, 370); g.stroke();
-  g.fillStyle = '#5c2c10'; for (const x of [130, 250]) { g.beginPath(); g.moveTo(x, 380); g.lineTo(x + 18, 420); g.lineTo(x - 18, 420); g.closePath(); g.fill(); }
+  g.fillStyle = '#2a1307'; for (const x of [130, 250]) { g.beginPath(); g.moveTo(x, 380); g.lineTo(x + 18, 420); g.lineTo(x - 18, 420); g.closePath(); g.fill(); }
   g.fillStyle = '#b2391f'; g.font = `900 46px ${FONT}`; g.textAlign = 'center'; g.fillText('BAD TANK', 192, 72); });
 const drawPuff = (rgb: string, a: number) => canvasTex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, `rgba(${rgb},${a})`); r.addColorStop(0.6, `rgba(${rgb},${a * 0.7})`); r.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
 const drawBoards = () => canvasTex(256, 256, (g) => { g.fillStyle = '#9a7048'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#8e663f' : '#a47a50'; g.fillRect(0, i * 32, 256, 30); g.fillStyle = '#5e3e26'; g.fillRect(0, i * 32 + 30, 256, 2); g.fillRect((i * 97) % 256, i * 32, 2, 30); } });
 const drawWater = () => canvasTex(256, 256, (g) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(160,160,160,0.6)'; g.lineWidth = 4; g.lineCap = 'round';
   for (let i = 0; i < 14; i++) { const x = (i * 71) % 256, y = (i * 37) % 256; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 14, y - 6, x + 28, y); g.stroke(); } });
-const drawGloss = () => canvasTex(256, 256, (g) => { g.fillStyle = BROWN; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(200,120,60,0.45)'; g.lineWidth = 5; g.lineCap = 'round'; const rnd = R(9);
+const drawGloss = () => canvasTex(256, 256, (g) => { g.fillStyle = BROWN; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(150,96,60,0.55)'; g.lineWidth = 5; g.lineCap = 'round'; const rnd = R(9);
   for (let i = 0; i < 16; i++) { const x = rnd() * 256, y = rnd() * 256; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 20, y - 8, x + 44, y + 2); g.stroke(); } });
 const drawHat = () => canvasTex(128, 64, (g) => { g.fillStyle = '#3a2a22'; g.beginPath(); g.ellipse(64, 46, 60, 14, 0, 0, 7); g.fill(); g.fillRect(30, 10, 68, 38); g.fillStyle = '#7a2f2a'; g.fillRect(30, 34, 68, 8); });
 
@@ -70,22 +72,23 @@ export const useSetData = () => {
     const water = drawWater(); water.wrapS = water.wrapT = THREE.RepeatWrapping; water.repeat.set(40, 26);
     const boards = drawBoards(); boards.wrapS = boards.wrapT = THREE.RepeatWrapping; boards.repeat.set(6, 5);
     const gloss = drawGloss(); gloss.wrapS = gloss.wrapT = THREE.RepeatWrapping; gloss.repeat.set(30, 6);
+    const wg = drawGloss(); wg.wrapS = wg.wrapT = THREE.RepeatWrapping; wg.repeat.set(0.18, 0.3);
     const panel = drawPanel(); panel.wrapS = panel.wrapT = THREE.RepeatWrapping; panel.repeat.set(4, 1.4);
     const ow = drawOfficeWall(); ow.wrapS = ow.wrapT = THREE.RepeatWrapping; ow.repeat.set(6, 3);
     const x: Extra = {
-      wave: lookToon({color: BROWN, emissive: '#1a0a02'}), waveL: lookToon({color: BROWN_L, emissive: '#2a1204'}), flood: lookToon({map: gloss, emissive: '#140802'}),
-      stain: new THREE.MeshBasicMaterial({color: '#4a240c', transparent: true, opacity: 0.72, depthWrite: false}),
-      drip: new THREE.MeshBasicMaterial({color: '#3e1e0a', transparent: true, opacity: 1}),
-      steel: lookToon({color: '#9aa2ac'}), steelD: lookToon({color: '#5a626c'}), paintB: lookToon({color: '#6a3a1c'}),
+      wave: tone('#ffffff', {map: wg}, 1), waveL: tone(BROWN_L, {}, 1), flood: tone('#ffffff', {map: gloss}, 1),
+      stain: new THREE.MeshBasicMaterial({color: '#2a1408', transparent: true, opacity: 0.72, depthWrite: false}),
+      drip: new THREE.MeshBasicMaterial({color: '#24110a', transparent: true, opacity: 1}),
+      steel: lookToon({color: '#9aa2ac'}), steelD: lookToon({color: '#5a626c'}), paintB: tone('#4a3324'),
       crack: new THREE.MeshBasicMaterial({map: drawCrack(), transparent: true, depthWrite: false, opacity: 0}),
       gauge: lookToon({map: drawGauge(), emissive: '#202020'}),
-      water: lookToon({map: water, color: '#3f86b0'}), boards: lookToon({map: boards}), wood: lookToon({color: '#8a5a32'}), woodD: lookToon({color: '#5e3e26'}), iron: lookToon({color: '#34323a'}),
+      water: lookToon({map: water, color: '#3f86b0'}), boards: lookToon({map: boards}), wood: tone('#6e5440'), woodD: tone('#463428'), iron: lookToon({color: '#34323a'}),
       hill: lookToon({color: '#7f9fb0'}), hull: lookToon({color: '#2f4f6a'}), sail: lookToon({color: '#f4ecd6'}), white: lookToon({color: '#f4ecdc'}),
       panel: lookToon({map: panel}), seal: lookToon({map: drawSeal(), emissive: '#2a1a04'}), officeWall: lookToon({map: ow}),
       bp: lookToon({map: drawBlueprint(false), emissive: '#0a1a30'}), bpS: lookToon({map: drawBlueprint(true), emissive: '#0a1a30'}),
-      bomb: lookToon({map: drawBomb(), emissive: '#2a2418'}), badTank: lookToon({map: drawBadTank(), emissive: '#2a2418'}), books: lookToon({color: '#4a2a1a'}),
+      bomb: lookToon({map: drawBomb(), emissive: '#2a2418'}), badTank: lookToon({map: drawBadTank(), emissive: '#2a2418'}), books: tone('#3a2a20'),
       red: lookToon({color: '#b2391f'}), blue: new THREE.MeshBasicMaterial({color: '#3a8ad0'}),
-      dust: new THREE.MeshBasicMaterial({map: drawPuff('120,60,20', 0.8), transparent: true, depthWrite: false, side: THREE.DoubleSide}),
+      dust: new THREE.MeshBasicMaterial({map: drawPuff('70,44,28', 0.8), transparent: true, depthWrite: false, side: THREE.DoubleSide}),
       hat: new THREE.MeshBasicMaterial({map: drawHat(), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide}), paper: lookToon({color: '#f4ecdc'}),
     };
     return {m, x};
@@ -111,36 +114,35 @@ const Plaque: React.FC<{p: V3; a: string; b: string; k: number; s?: number; x: E
   <B m={[x.woodD, x.woodD, x.woodD, x.woodD, plaqueMat(a, b), x.woodD]} p={[0, 1.42, 0]} s={[1.1, 0.55, 0.03]} />
 </group>);
 
-/** the wave: a curling crest profile (front at x = 0) extruded across the street; behind it the flood stays ~1 m deep */
+/** the wave: a curling crest profile (front at x = 0) extruded in five lumps across the street, each a little ahead / behind and taller /
+ *  lower than the next so it reads as a rolling mass, not a wall; behind it the flood stays ~1 m deep */
 const waveGeo = (() => {
   const s = new THREE.Shape();
   s.moveTo(-70, 0); s.lineTo(-70, 1.0); s.lineTo(-14, 1.4);
   s.quadraticCurveTo(-6, 2.0, -3.6, 4.4); s.quadraticCurveTo(-2.0, 7.0, 0.2, 7.6); s.quadraticCurveTo(1.6, 7.7, 2.0, 6.6);
   s.quadraticCurveTo(2.1, 5.7, 1.3, 5.6); s.quadraticCurveTo(0.6, 5.7, 0.6, 5.0); s.quadraticCurveTo(0.9, 3.0, 2.2, 0.0); s.lineTo(-70, 0);
-  const g = new THREE.ExtrudeGeometry(s, {depth: 18.2, bevelEnabled: false, curveSegments: 10}); return g;
+  return new THREE.ExtrudeGeometry(s, {depth: 3.8, bevelEnabled: true, bevelSize: 0.35, bevelThickness: 0.5, bevelSegments: 3, curveSegments: 10});
 })();
 const crestGeo = (() => {
   const s = new THREE.Shape();
   s.moveTo(-2.4, 6.4); s.quadraticCurveTo(-1.6, 7.45, 0.2, 7.75); s.quadraticCurveTo(1.7, 7.85, 2.12, 6.6); s.quadraticCurveTo(1.6, 7.35, 0.2, 7.45); s.quadraticCurveTo(-1.4, 7.15, -2.4, 6.4);
-  return new THREE.ExtrudeGeometry(s, {depth: 18.3, bevelEnabled: false, curveSegments: 8});
+  return new THREE.ExtrudeGeometry(s, {depth: 3.6, bevelEnabled: false, curveSegments: 8});
 })();
-const Wave: React.FC<{x: Extra; xf: number; f: number; cam: THREE.Vector3}> = ({x, xf, f, cam}) => {
-  const bob = Math.sin(f * 0.6) * 0.12;
-  return (<group>
-    <group position={[xf, 0, 4.0]} scale={[1, 1 + bob * 0.05, 1]}>
-      <mesh geometry={waveGeo} material={x.wave} castShadow receiveShadow />
-      <mesh geometry={crestGeo} material={x.waveL} position={[0, 0, -0.05]} />
-    </group>
-    {/* blobs thrown ahead of the crest */}
-    {Array.from({length: 26}, (_, i) => { const t = (f * 0.045 + i * 0.173) % 1, z = 4.6 + (i * 7.31) % 17, h = 5 + (i % 5) * 0.7;
-      return <B key={i} m={i % 3 ? x.wave : x.waveL} g={sph} p={[xf + 1.2 + t * (2.5 + (i % 4)), h * (1 - t) + 6 * t * (1 - t) * 0.6, z]} s={[0.28 - t * 0.12, 0.24 - t * 0.1, 0.28 - t * 0.12]} sh={false} />; })}
-    {Array.from({length: 7}, (_, i) => { const z = 5 + i * 2.6; return <mesh key={'d' + i} geometry={plane} material={x.dust} position={[xf + 2.4, 0.9 + (i % 2) * 0.4, z]} rotation={[0, face(cam, [xf, 0, z]), i]} scale={2.2 + (i % 3) * 0.5} />; })}
-  </group>);
-};
+const SEG: [number, number, number, number][] = [[4.1, 0, 1, 0], [7.7, -1.1, 0.86, 1.3], [11.3, 0.7, 1.08, 2.1], [14.9, -0.6, 0.92, 3.4], [18.4, 0.5, 1.0, 4.6]];   // z0, dx, height, phase
+const Wave: React.FC<{x: Extra; xf: number; f: number; cam: THREE.Vector3}> = ({x, xf, f, cam}) => (<group>
+  {SEG.map(([z0, dx, sy, ph], i) => <group key={i} position={[xf + dx + Math.sin(f * 0.21 + ph) * 0.35, 0, z0]} scale={[1, sy * (1 + Math.sin(f * 0.27 + ph) * 0.04), 1]}>
+    <mesh geometry={waveGeo} material={x.wave} castShadow receiveShadow />
+    <mesh geometry={crestGeo} material={x.waveL} position={[0.04, 0.02, 0.1]} />
+  </group>)}
+  {/* blobs thrown ahead of the crest */}
+  {Array.from({length: 26}, (_, i) => { const t = (f * 0.045 + i * 0.173) % 1, z = 4.6 + (i * 7.31) % 17, h = 5 + (i % 5) * 0.7;
+    return <B key={i} m={i % 3 ? x.wave : x.waveL} g={sph} p={[xf + 1.2 + t * (2.5 + (i % 4)), h * (1 - t) + 6 * t * (1 - t) * 0.6, z]} s={[0.28 - t * 0.12, 0.24 - t * 0.1, 0.28 - t * 0.12]} sh={false} />; })}
+  {Array.from({length: 7}, (_, i) => { const z = 5 + i * 2.6; return <mesh key={'d' + i} geometry={plane} material={x.dust} position={[xf + 2.4, 0.9 + (i % 2) * 0.4, z]} rotation={[0, face(cam, [xf, 0, z]), i]} scale={2.2 + (i % 3) * 0.5} />; })}
+</group>);
 
 /** the street after: brown flood across both sidewalks, stains on the facades, hats and a crate on the surface */
 const Flood: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
-  (x.flood as THREE.MeshToonMaterial).map?.offset.set(f * 0.0002, 0);
+  (x.flood as THREE.MeshToonMaterial).map?.offset.set(f * 0.0002, 0); (x.wave as THREE.MeshToonMaterial).map?.offset.set(0, f * 0.004);
   return (<group>
     {st.flood > 0 && <B m={x.flood} g={plane} p={[0, 0.42, 13.06]} s={[100, 17.9, 1]} r={[-Math.PI / 2, 0, 0]} sh={false} />}
     {st.stain > 0 && <>
@@ -157,7 +159,7 @@ const Flood: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
 /** the harbor wharf: plank deck, pilings, bollards, a moored boat, hills across the water (the water's tint follows harborBrown) */
 const Wharf: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
   const wm = x.water as THREE.MeshToonMaterial; wm.map?.offset.set(f * 0.0006, f * 0.0009);
-  wm.color.set('#3f86b0').lerp(new THREE.Color('#5a3214'), st.harborBrown);
+  wm.color.set('#3f86b0').lerp(new THREE.Color('#3a2414'), st.harborBrown);
   const z0 = HZ - 4.5;
   return (<group>
     <B m={x.water} g={plane} p={[0, -0.05, HZ - 80]} s={[320, 152, 1]} r={[-Math.PI / 2, 0, 0]} sh={false} />
@@ -223,7 +225,7 @@ const TankBurst: React.FC<{x: Extra; st: Stage; f: number; cam: THREE.Vector3}> 
       return <B key={'rv' + i} m={x.steelD} g={sph} p={[TK[0] + Math.sin(a) * (TR + 0.1 + t * 2.2), y - t * t * 2, TK[2] + Math.cos(a) * (TR + 0.1 + t * 2.2)]} s={[0.07, 0.07, 0.07]} sh={false} />; })}
     {/* the column of molasses collapsing as the flood spreads over the deck */}
     {b > 0 && <>
-      <B m={x.wave} g={cyl} p={[TK[0], (TH * (1 - eb) + 0.5) / 2, TK[2]]} s={[TR * (1 + eb * 0.6), TH * (1 - eb) + 0.5, TR * (1 + eb * 0.6)]} />
+      <B m={x.wave} g={cyl} p={[TK[0], (TH * (1 - eb) ** 2 + 0.5) / 2, TK[2]]} s={[TR * (0.96 + eb * 0.8), TH * (1 - eb) ** 2 + 0.5, TR * (0.96 + eb * 0.8)]} />
       <B m={x.flood} g={cyl} p={[TK[0], 0.2, TK[2]]} s={[TR + eb * 14, 0.4, TR + eb * 14]} sh={false} />
       {Array.from({length: 22}, (_, i) => { const a = i * 2.39, t = clamp01(b * 1.6 - (i % 5) * 0.06), r = TR + t * (4 + (i % 4) * 1.5);
         return <B key={'bl' + i} m={i % 3 ? x.wave : x.waveL} g={sph} p={[TK[0] + Math.sin(a) * r, 1 + (i % 6) * 0.9 + 4 * t * (1 - t), TK[2] + Math.cos(a) * r]} s={[0.4 * (1 - t * 0.5), 0.35 * (1 - t * 0.5), 0.4 * (1 - t * 0.5)]} sh={false} />; })}
@@ -247,8 +249,8 @@ const Room: React.FC<{x: Extra; st: Stage}> = ({x, st}) => {
     <group position={[-2.4, 0, 1.6]}><B m={x.woodD} p={[0, 0.9, 0]} s={[1.8, 1.8, 0.92]} /></group>
     {court && <>
       <B m={x.seal} g={cyl} p={[0, 2.75, -2.12]} s={[0.55, 0.04, 0.55]} r={[Math.PI / 2, 0, 0]} />
-      <group position={BENCH}><B m={x.woodD} p={[0, 0.6, 0]} s={[2.0, 1.2, 0.5]} /><B m={x.wood} p={[0, 1.22, 0.02]} s={[2.15, 0.06, 0.62]} />
-        {[-0.6, 0, 0.6].map((px) => <B key={px} m={x.wood} p={[px, 0.6, 0.26]} s={[0.5, 0.9, 0.02]} sh={false} />)}</group>
+      <group position={BENCH}><B m={x.woodD} p={[0, 0.47, 0]} s={[2.0, 0.94, 0.5]} /><B m={x.wood} p={[0, 0.96, 0.02]} s={[2.15, 0.06, 0.62]} />
+        {[-0.6, 0, 0.6].map((px) => <B key={px} m={x.wood} p={[px, 0.47, 0.26]} s={[0.5, 0.7, 0.02]} sh={false} />)}</group>
       {([[-1.5, x.bomb, st.easelA], [1.5, x.badTank, st.easelB]] as [number, THREE.Material, number][]).map(([ex, mat, k]) => k > 0 && <group key={ex} position={[ex, 0, -0.2]} rotation={[0, -ex * 0.15, 0]} scale={pop(k)}>
         {[[-0.32, 0.12, 0.12], [0.32, 0.12, -0.12]].map(([lx, lz, rz], i) => <B key={i} m={x.woodD} p={[lx, 0.8, lz]} s={[0.05, 1.7, 0.05]} r={[-0.12, 0, rz]} />)}
         <B m={x.woodD} p={[0, 0.85, -0.28]} s={[0.05, 1.7, 0.05]} r={[0.3, 0, 0]} />
@@ -259,7 +261,7 @@ const Room: React.FC<{x: Extra; st: Stage}> = ({x, st}) => {
       {[-1.1, 1.1].map((px) => <B key={px} m={x.bp} p={[px, 2.2, -2.13]} s={[1.1, 0.8, 0.02]} />)}
       <group position={DESK}>
         {[[-0.5, -0.3], [0.5, -0.3], [-0.5, 0.3], [0.5, 0.3]].map(([a, b], i) => <B key={i} m={x.woodD} p={[a, 0.45, b]} s={[0.05, 0.9, 0.05]} />)}
-        <group position={[0, 0.98, 0]} rotation={[-0.45, 0, 0]}>
+        <group position={[0, 0.98, 0]} rotation={[0.45, 0, 0]}>
           <B m={x.wood} p={[0, 0, 0]} s={[1.25, 0.05, 0.8]} />
           <B m={st.stamp > 0.5 ? x.bpS : x.bp} g={plane} p={[0, 0.03, 0]} s={[1.0, 0.72, 1]} r={[-Math.PI / 2, 0, 0]} sh={false} />
         </group>
