@@ -10,6 +10,7 @@ export const PROPS: Props = {
   guestWin: [[GUEST_WIN[0], 1.3 + GUEST_WIN[1] + 0.5, HOTEL.z], [1.3, 1.3, 0.1]],
   bankS: [[3.0, 0.8, 10.0], [3.0, 0.8, 1.2]],
   openBox: [[SHOPS[1] + 0.1, 1.9, 8.1], [1.4, 1.9, 1.0]],
+  menSign: [[10.7, 1.1, 8.5], [0.8, 1.1, 0.2]],
   fireBox: [[HX + 1.2, 9.6, HOTEL.z], [4.4, 8.0, 0.2]],
   block: [[BX, 5.0, BLOCK.z], [4.05, 5.0, 0.2]],
   blockLow: [[BX, 1.5, BLOCK.z + 0.5], [4.05, 1.5, 0.5]],
@@ -45,10 +46,10 @@ export const TAKES: Take[] = [
     K(T('hotel', 'guests') - 0.2, 'prop:guestWin', 'FS', 6, 2, 50, {move: 'pullpush', lead: 0.2, dur: 0.6})]},
   {name: 'block', why: 'the row of shops with its crew; in on the cranking; out again as the block goes up', keys: [
     K(R.block, ['prop:block', 'goldman'], 'FS', 25, 8, 62),
-    K(T('block', 'thousand') - 0.3, ['man', 'mechanic', 'prop:blockLow'], 'FS', 35, 10, 58, {move: 'dolly', lead: 0.2, dur: 0.8}),
+    K(T('block', 'thousand') - 0.3, ['man', 'mechanic', 'prop:blockLow', 'prop:menSign'], 'FS', 35, 10, 58, {move: 'dolly', lead: 0.2, dur: 0.8}),
     K(T('block', 'block') - 0.3, 'prop:block', 'FS', 10, 6, 62, {move: 'dolly', lead: 0.2, dur: 0.8})]},
   {name: 'open', why: 'up in the air, the shop is open: a customer climbs the steps, the shopkeeper waves', keys: [
-    K(R.open, ['prop:openBox'], 'FS', 22, 10, 64)]},
+    K(R.open, ['prop:openBox', 'woman'], 'FS', -25, 10, 64)]},
   {name: 'roll', why: 'a house rolls by on logs behind a horse; pan to the visitor counting on "visitor"', keys: [
     K(R.roll, ['prop:houseMid', 'mechanic', 'prop:rollEnd'], 'FS', 45, 14, 66),
     K(T('roll', 'visitor') + 0.05, ['magee', 'prop:nineSign'], 'FS', 10, 8, 62, {move: 'pan', lead: 0.2, dur: 0.8})]},

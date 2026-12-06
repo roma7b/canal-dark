@@ -283,7 +283,7 @@ export const SetBefore: React.FC<P> = ({d, f, st, cam, tod}) => {
       {Array.from({length: 5}, (_, i) => <B key={i} m={x.timber} p={[0, (i + 1) * 0.284 - 0.04, 1.62 - i * 0.3]} s={[1.0, 0.07, 0.34]} />)}
       {[-0.5, 0.5].map((sx) => <B key={sx} m={x.timberD} p={[sx, 0.72, 0.95]} s={[0.07, 0.12, 1.85]} r={[-0.69, 0, 0]} />)}
     </group>}
-    {st.openSign > 0 && <group position={[SHOPS[1] - 0.45, st.blockLift + 2.55, BLOCK.z + 0.1]}>
+    {st.openSign > 0 && <group position={[SHOPS[1] - 0.45, st.blockLift + 2.28, BLOCK.z + 0.12]}>
       <B m={[x.timberD, x.timberD, x.timberD, x.timberD, plaqueMat('OPEN', ''), x.timberD]} p={[0, 0, 0]} s={[0.8, 0.4, 0.03]} />
     </group>}
     {st.bow > 0 && <mesh geometry={plane} material={x.bow} position={[SHOPS[0] + 0.85, 1.9, BLOCK.z + 0.03]} scale={0.55} />}

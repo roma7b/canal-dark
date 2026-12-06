@@ -92,7 +92,7 @@ export function stage(f: number): Stage {
       blockLift = BLOCK_LIFT * ease(ramp(lf, w('turned') - 4, w('block') - w('turned') + 12));
       (['man', 'mechanic', 'rancher', 'oldman', 'man', 'mechanic', 'rancher', 'man'] as PersonP['who'][]).forEach((who, i) => crank(who, [CREW_B[i], 0, 7.95], i, i % 3 ? 'tired' : 'neutral', i >= 4));
       P.push({who: 'goldman', p: [12.4, 0, 8.9], ...seq(lf, [[0, 'point', 'happy'], [w('block'), 'cheer', 'grin']]), gaze: [BX, 2, BLOCK.z]});
-      if (lf >= w('hundred') - 3) signs.push({p: [9.9, 0, 9.7], a: '600 MEN', b: '6,000 JACKS', k: ramp(lf, w('hundred') - 3, 6), s: 1.15});
+      if (lf >= w('hundred') - 3) signs.push({p: [10.7, 0, 8.5], a: '600 MEN', b: '6,000 JACKS', k: ramp(lf, w('hundred') - 3, 6), s: 1.15});
       break;
     }
     case 'open': {   // up in the air, the door is open: a customer climbs the steps, the shopkeeper waves her in
