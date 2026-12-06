@@ -38,7 +38,7 @@ export const TAKES: Take[] = [
     K(T('test', 'water') - 0.05, ['prop:gaugeAll', 'banker'], 'FS', 12, -16, 66, {move: 'pullpush', lead: 0.2, dur: 0.9})]},
   {name: 'burst', why: 'the whole tank; rivets fly, cracks run; it bursts on "burst" and the camera is shoved back', keys: [
     K(R.burst, 'prop:tankAll', 'FS', 8, 6, 60, {push: 1.04}),
-    K(T('burst', 'burst') - 0.02, 'prop:tankAll', 'FS', 8, 10, 74, {move: 'dolly', lead: 0.05, dur: 0.5})]},
+    K(T('burst', 'burst') - 0.02, 'prop:tankAll', 'FS', 8, 16, 50, {move: 'dolly', lead: 0.05, dur: 0.6})]},
   {name: 'wave', why: 'high over the street: the wave is taller than the shop fronts; people run ahead and out of frame', keys: [
     K(R.wave, 'prop:waveZone', 'FS', 75, 26, 62),
     K(T('wave', 'flattened') - 0.15, 'prop:waveZone', 'FS', 80, 18, 68, {move: 'dolly', lead: 0.2, dur: 0.9})]},

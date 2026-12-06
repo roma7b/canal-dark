@@ -28,7 +28,7 @@ export const TAKES: Take[] = [
   {name: 'rent', why: 'rent flies across the board into the pile; push to the landlord on "landlord"; the tenants slump on "broke"', keys: [
     K(R.rent, ['prop:board', 'prop:pile'], 'MS', 14, 30, 48),
     K(T('rent', 'landlord') - 0.1, ['goldman', 'prop:pile'], 'MS', 10, 10, 48, {move: 'pullpush', lead: 0.2, dur: 0.7}),
-    K(T('rent', 'everyone') - 0.1, ['goldman', 'man', 'woman'], 'FS', -14, 14, 68, {move: 'pullpush', lead: 0.2, dur: 0.8})]},
+    K(T('rent', 'everyone') - 0.1, ['goldman', 'man', 'woman'], 'FS', 10, 14, 68, {move: 'dolly', lead: 0.2, dur: 0.8})]},
   {name: 'why', why: 'Lizzie steps in by the table; push in to her as she turns to camera on "see"', keys: [
     K(R.why, 'mary', 'MS', -15, 8, 54),
     K(T('why', 'see') - 0.15, 'mary', 'MCU', -10, 4, 44, {move: 'pullpush', lead: 0.2, dur: 0.6, push: 1.04})]},

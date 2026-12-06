@@ -56,7 +56,7 @@ export function stage(f: number): Stage {
       break;
     }
     case 'burst': {   // rivets pop, cracks run, the tank bursts on "burst"
-      wharf = true; tank = 'burst'; leak = 1; paint = 1; crack = ramp(lf, w('tank') - 4, 10); burst = ramp(lf, w('burst'), 22);
+      wharf = true; tank = 'burst'; leak = 1; paint = 1; crack = ramp(lf, w('tank') - 4, 10); burst = ramp(lf, w('burst'), 36);
       break;
     }
     case 'wave': {   // high over the street: the wave, taller than the shop fronts, sweeps across; people run ahead and out of frame
@@ -101,7 +101,7 @@ export function stage(f: number): Stage {
     }
     case 'end': {   // today: an engineer checks the plans and stamps them before anything gets built
       room = 'office'; stamp = ramp(lf, w('sign') - 2, 6);
-      P.push({who: 'teacher', p: [DESK[0], 0, DESK[2] - 0.7], ...seq(lf, [[0, 'think', 'neutral'], [w('sign') - 4, 'push', 'happy'], [w('plans') + 4, 'proud', 'proud'], [w('today'), 'wink', 'wink']]), gaze: lf > w('plans') ? 'cam' : [DESK[0], 0.95, DESK[2]]});
+      P.push({who: 'teacher', p: mv(lf, w('plans') - 2, w('plans') + 22, [DESK[0], 0, DESK[2] - 0.7], [DESK[0] + 1.05, 0, DESK[2] - 0.62]), ...seq(lf, [[0, 'think', 'neutral'], [w('sign') - 4, 'push', 'happy'], [w('plans') - 2, 'walk', 'happy'], [w('plans') + 22, 'proud', 'proud'], [w('today'), 'wink', 'wink']]), gaze: lf > w('plans') ? 'cam' : [DESK[0], 0.95, DESK[2]]});
       break;
     }
   }

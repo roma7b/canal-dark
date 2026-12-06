@@ -60,7 +60,7 @@ const drawPuff = (rgb: string, a: number) => canvasTex(128, 128, (g) => { const 
 const drawBoards = () => canvasTex(256, 256, (g) => { g.fillStyle = '#9a7048'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#8e663f' : '#a47a50'; g.fillRect(0, i * 32, 256, 30); g.fillStyle = '#5e3e26'; g.fillRect(0, i * 32 + 30, 256, 2); g.fillRect((i * 97) % 256, i * 32, 2, 30); } });
 const drawWater = () => canvasTex(256, 256, (g) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(160,160,160,0.6)'; g.lineWidth = 4; g.lineCap = 'round';
   for (let i = 0; i < 14; i++) { const x = (i * 71) % 256, y = (i * 37) % 256; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 14, y - 6, x + 28, y); g.stroke(); } });
-const drawGloss = () => canvasTex(256, 256, (g) => { g.fillStyle = BROWN; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(150,96,60,0.55)'; g.lineWidth = 5; g.lineCap = 'round'; const rnd = R(9);
+const drawGloss = () => canvasTex(256, 256, (g) => { g.fillStyle = BROWN; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(110,72,48,0.4)'; g.lineWidth = 3; g.lineCap = 'round'; const rnd = R(9);
   for (let i = 0; i < 16; i++) { const x = rnd() * 256, y = rnd() * 256; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 20, y - 8, x + 44, y + 2); g.stroke(); } });
 const drawHat = () => canvasTex(128, 64, (g) => { g.fillStyle = '#3a2a22'; g.beginPath(); g.ellipse(64, 46, 60, 14, 0, 0, 7); g.fill(); g.fillRect(30, 10, 68, 38); g.fillStyle = '#7a2f2a'; g.fillRect(30, 34, 68, 8); });
 
@@ -72,11 +72,10 @@ export const useSetData = () => {
     const water = drawWater(); water.wrapS = water.wrapT = THREE.RepeatWrapping; water.repeat.set(40, 26);
     const boards = drawBoards(); boards.wrapS = boards.wrapT = THREE.RepeatWrapping; boards.repeat.set(6, 5);
     const gloss = drawGloss(); gloss.wrapS = gloss.wrapT = THREE.RepeatWrapping; gloss.repeat.set(30, 6);
-    const wg = drawGloss(); wg.wrapS = wg.wrapT = THREE.RepeatWrapping; wg.repeat.set(0.18, 0.3);
     const panel = drawPanel(); panel.wrapS = panel.wrapT = THREE.RepeatWrapping; panel.repeat.set(4, 1.4);
     const ow = drawOfficeWall(); ow.wrapS = ow.wrapT = THREE.RepeatWrapping; ow.repeat.set(6, 3);
     const x: Extra = {
-      wave: tone('#ffffff', {map: wg}, 1), waveL: tone(BROWN_L, {}, 1), flood: tone('#ffffff', {map: gloss}, 1),
+      wave: tone(BROWN, {}, 1), waveL: tone(BROWN_L, {}, 1), flood: tone('#ffffff', {map: gloss}, 1),
       stain: new THREE.MeshBasicMaterial({color: '#2a1408', transparent: true, opacity: 0.72, depthWrite: false}),
       drip: new THREE.MeshBasicMaterial({color: '#24110a', transparent: true, opacity: 1}),
       steel: lookToon({color: '#9aa2ac'}), steelD: lookToon({color: '#5a626c'}), paintB: tone('#4a3324'),
@@ -128,7 +127,7 @@ const crestGeo = (() => {
   s.moveTo(-2.4, 6.4); s.quadraticCurveTo(-1.6, 7.45, 0.2, 7.75); s.quadraticCurveTo(1.7, 7.85, 2.12, 6.6); s.quadraticCurveTo(1.6, 7.35, 0.2, 7.45); s.quadraticCurveTo(-1.4, 7.15, -2.4, 6.4);
   return new THREE.ExtrudeGeometry(s, {depth: 3.6, bevelEnabled: false, curveSegments: 8});
 })();
-const SEG: [number, number, number, number][] = [[4.1, 0, 1, 0], [7.7, -1.1, 0.86, 1.3], [11.3, 0.7, 1.08, 2.1], [14.9, -0.6, 0.92, 3.4], [18.4, 0.5, 1.0, 4.6]];   // z0, dx, height, phase
+const SEG: [number, number, number, number][] = [[4.1, 0, 1, 0], [7.7, -0.6, 0.9, 1.3], [11.3, 0.4, 1.06, 2.1], [14.9, -0.35, 0.94, 3.4], [18.4, 0.3, 1.0, 4.6]];   // z0, dx, height, phase
 const Wave: React.FC<{x: Extra; xf: number; f: number; cam: THREE.Vector3}> = ({x, xf, f, cam}) => (<group>
   {SEG.map(([z0, dx, sy, ph], i) => <group key={i} position={[xf + dx + Math.sin(f * 0.21 + ph) * 0.35, 0, z0]} scale={[1, sy * (1 + Math.sin(f * 0.27 + ph) * 0.04), 1]}>
     <mesh geometry={waveGeo} material={x.wave} castShadow receiveShadow />
@@ -142,7 +141,7 @@ const Wave: React.FC<{x: Extra; xf: number; f: number; cam: THREE.Vector3}> = ({
 
 /** the street after: brown flood across both sidewalks, stains on the facades, hats and a crate on the surface */
 const Flood: React.FC<{x: Extra; st: Stage; f: number}> = ({x, st, f}) => {
-  (x.flood as THREE.MeshToonMaterial).map?.offset.set(f * 0.0002, 0); (x.wave as THREE.MeshToonMaterial).map?.offset.set(0, f * 0.004);
+  (x.flood as THREE.MeshToonMaterial).map?.offset.set(f * 0.0002, 0);
   return (<group>
     {st.flood > 0 && <B m={x.flood} g={plane} p={[0, 0.42, 13.06]} s={[100, 17.9, 1]} r={[-Math.PI / 2, 0, 0]} sh={false} />}
     {st.stain > 0 && <>
@@ -211,14 +210,14 @@ const TankWhole: React.FC<{x: Extra; st: Stage}> = ({x, st}) => {
 const NS = 18;
 const TankBurst: React.FC<{x: Extra; st: Stage; f: number; cam: THREE.Vector3}> = ({x, st, f, cam}) => {
   const b = st.burst, eb = 1 - Math.pow(1 - b, 3), wseg = 2 * Math.PI * TR / NS + 0.02;
-  (x.crack as THREE.MeshBasicMaterial).opacity = st.crack * (1 - b);
+  (x.crack as THREE.MeshBasicMaterial).opacity = st.crack * clamp01(1 - b * 4);
   const rnd = R(3), fly = Array.from({length: NS}, () => 0.6 + rnd() * 0.9);
   return (<group>
     {Array.from({length: NS}, (_, i) => { const a = (i + 0.5) * 2 * Math.PI / NS, k = fly[i], out = eb * 4.5 * k, tilt = eb * (1.2 + 0.35 * k), spin = eb * (i % 2 ? 0.4 : -0.4) * k;
       return <group key={i} position={[TK[0] + Math.sin(a) * (TR + out), 0, TK[2] + Math.cos(a) * (TR + out)]} rotation={[0, a, 0]}>
         <group rotation={[tilt, 0, spin]}><B m={x.paintB} p={[0, TH / 2, 0]} s={[wseg, TH, 0.1]} /></group>
       </group>; })}
-    <mesh geometry={cone} material={x.paintB} position={[TK[0] + eb * 1.5, TH + 0.5 - eb * (TH - 0.2), TK[2] - eb * 1.0]} rotation={[eb * 0.8, 0, eb * 0.5]} scale={[TR + 0.1, 1.0, TR + 0.1]} castShadow />
+    <mesh geometry={cone} material={x.paintB} position={[TK[0] + eb * 0.4, TH + 0.5 - eb * (TH + 2.2), TK[2] - eb * 0.6]} rotation={[-eb * 0.5, 0, eb * 0.3]} visible={eb < 0.5} scale={[TR + 0.1, 1.0, TR + 0.1]} castShadow />
     <mesh geometry={plane} material={x.crack} position={[TK[0] + 0.3, TH * 0.42, TK[2] + TR + 0.09]} scale={[2.6, TH * 0.84, 1]} renderOrder={3} />
     {/* rivets popping off before the burst */}
     {st.crack > 0 && b < 0.5 && Array.from({length: 14}, (_, i) => { const t = ((f * 0.07 + i * 0.29) % 1), a = 0.6 * Math.sin(i * 2.1), y = 1.5 + (i * 0.53) % 6;
@@ -226,7 +225,7 @@ const TankBurst: React.FC<{x: Extra; st: Stage; f: number; cam: THREE.Vector3}> 
     {/* the column of molasses collapsing as the flood spreads over the deck */}
     {b > 0 && <>
       <B m={x.wave} g={cyl} p={[TK[0], (TH * (1 - eb) ** 2 + 0.5) / 2, TK[2]]} s={[TR * (0.96 + eb * 0.8), TH * (1 - eb) ** 2 + 0.5, TR * (0.96 + eb * 0.8)]} />
-      <B m={x.flood} g={cyl} p={[TK[0], 0.2, TK[2]]} s={[TR + eb * 14, 0.4, TR + eb * 14]} sh={false} />
+      <B m={x.flood} g={cyl} p={[TK[0], 0.2, TK[2]]} s={[TR + eb * 7.5, 0.3, TR + eb * 7.5]} sh={false} />
       {Array.from({length: 22}, (_, i) => { const a = i * 2.39, t = clamp01(b * 1.6 - (i % 5) * 0.06), r = TR + t * (4 + (i % 4) * 1.5);
         return <B key={'bl' + i} m={i % 3 ? x.wave : x.waveL} g={sph} p={[TK[0] + Math.sin(a) * r, 1 + (i % 6) * 0.9 + 4 * t * (1 - t), TK[2] + Math.cos(a) * r]} s={[0.4 * (1 - t * 0.5), 0.35 * (1 - t * 0.5), 0.4 * (1 - t * 0.5)]} sh={false} />; })}
       {Array.from({length: 6}, (_, i) => { const a = i * 1.05; return <mesh key={'du' + i} geometry={plane} material={x.dust} position={[TK[0] + Math.sin(a) * (TR + eb * 6), 1.4, TK[2] + Math.cos(a) * (TR + eb * 6)]} rotation={[0, face(cam, TK), i]} scale={3 * eb} />; })}
