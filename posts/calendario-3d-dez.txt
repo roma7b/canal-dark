@@ -13,7 +13,23 @@ Em cada pasta: o vídeo, a capa e a legenda pronta (legenda.txt).
 6. sáb 12/12 21:00 — Piggly Wiggly, o primeiro autosserviço  ->  Could you imagine shopping before this? 🛒
 7. dom 13/12 21:00 — A mulher por trás do Monopoly  ->  $500 for inventing Monopoly. Fair deal? 🎲
 8. seg 14/12 21:00 — Giannini e o ouro sob as laranjas  ->  Would you trust a banker who did this? 🍊
-   (15/12 a 24/12: vídeos novos em produção, 1 por dia)
+
+TESTE DE FORMATOS (15/12 a 24/12): 3 formatos alternados, todos com tema dos EUA, 45–60 s,
+a frase mais forte no primeiro segundo. Comparar no painel views, % EUA e tempo assistido.
+  [3D]   história em 3D com personagens
+  [REAL] foto ou filmagem real de domínio público (Library of Congress, NASA, Arquivo Nacional) + narração
+  [FAKE] lista "sounds fake but true", fatos dos EUA
+
+ 9. ter 15/12 21:00 — [3D]   Universitário tira C e muda a Constituição (27ª Emenda) — dia da Bill of Rights
+10. qua 16/12 21:00 — [3D]   Boston Tea Party: quanto valia o chá em dinheiro de hoje — 253 anos
+11. qui 17/12 21:00 — [REAL] Irmãos Wright: o 1º voo foi mais curto que a asa de um 747 — 123 anos
+12. sex 18/12 21:00 — [FAKE] Dinheiro americano que parece mentira
+13. sáb 19/12 21:00 — [REAL] Filmado em San Francisco dias antes do terremoto de 1906
+14. dom 20/12 21:00 — [FAKE] História dos EUA que parece mentira
+15. seg 21/12 21:00 — [REAL] Apollo 8 e a foto Earthrise (NASA) — lançamento em 21/12/1968
+16. ter 22/12 21:00 — [FAKE] Invenções americanas que parecem mentira
+17. qua 23/12 21:00 — [3D]   Washington abre mão do poder (renúncia ao comando, 23/12/1783)
+18. qui 24/12 21:00 — [FAKE] Natal na história dos EUA que parece mentira
 ★  sex 25/12 21:00 — Washington atravessa o Delaware (Natal de 1776, 55 s)  ->  250 years ago tonight. Would you have crossed? ❄️
 
 Legendas: uma pergunta natural sobre a história (teste). Sem pedir comentário, curtida ou compartilhamento.
