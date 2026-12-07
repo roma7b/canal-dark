@@ -26,15 +26,17 @@ const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks +
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
-  | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary' | 'girl';
+  | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary' | 'girl'
+  | 'washington' | 'soldier' | 'soldier2' | 'hessian' | 'rall' | 'rower';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
-type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'tricorn' | 'mitre' | 'knit';
+type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'coat';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
   glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  belts?: 1 | 2;   // coat: one cartridge strap / two crossed belts
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -60,6 +62,13 @@ export const LOOKS: Record<Who, Look> = {
   baker: {skin: '#fbeadb', hair: '#8a4a2a', hairStyle: 'wave', outfit: 'dress', main: '#e88aa0', second: '#f4ead6', accent: '#b2391f', dots: '#fbe3ea', apron: true, shoe: '#4a2418'},
   mary: {skin: '#f8e6d6', hair: '#5a2e1e', hairStyle: 'bun', hat: 'boater', hatCol: '#3a2a3a', hatBand: '#d8a040', outfit: 'dress', main: '#a8382e', second: '#f4ead6', accent: '#3a2a3a', shoe: '#2a1d1a'},
   girl: {skin: '#f8e6d6', hair: '#a8582a', hairStyle: 'bob', hat: 'cloche', hatCol: '#c8432a', hatBand: '#f4ead6', outfit: 'dress', main: '#4a72b0', second: '#f4ead6', accent: '#c8432a', scale: 0.64, headK: 1.12, shoe: '#3a2620'},
+  // 1776 cast (Trenton): long coats with facings, tricorns, a Hessian grenadier mitre, a Marblehead mariner's knit cap
+  washington: {skin: '#f4dcc6', hair: '#dcd8d6', hairStyle: 'part', hat: 'tricorn', hatCol: '#1e1c24', hatBand: '#d8b040', outfit: 'coat', main: '#2a3a66', second: '#dcc08a', accent: '#dcc08a', pants: '#dcc08a', scale: 1.06, shoe: '#16141a'},
+  soldier: {skin: '#f2d6bd', hair: '#3a2a22', hairStyle: 'part', hat: 'tricorn', hatCol: '#2a2630', hatBand: '#efe4cc', outfit: 'coat', main: '#6a4a32', second: '#efe4cc', accent: '#b2391f', pants: '#efe4cc', belts: 1, shoe: '#2a1d1a'},
+  soldier2: {skin: '#e2b48e', hair: '#7a4a2a', hairStyle: 'part', hat: 'tricorn', hatCol: '#3a3440', hatBand: '#efe4cc', outfit: 'coat', main: '#3a5a8a', second: '#efe4cc', accent: '#efe4cc', pants: '#8a7a62', belts: 1, wide: 1.05, shoe: '#2a1d1a'},
+  hessian: {skin: '#f2d6bd', hair: '#3a2a22', hairStyle: 'part', hat: 'mitre', hatCol: '#c8432a', hatBand: '#d8b040', outfit: 'coat', main: '#26345a', second: '#e8c860', accent: '#c8432a', pants: '#e8c860', mustache: true, belts: 2, shoe: '#16141a'},
+  rall: {skin: '#f4dcc6', hair: '#cfc8c2', hairStyle: 'part', hat: 'tricorn', hatCol: '#1e1c24', hatBand: '#e0c050', outfit: 'coat', main: '#26345a', second: '#e8c860', accent: '#c8432a', pants: '#e8c860', mustache: true, wide: 1.08, shoe: '#16141a'},
+  rower: {skin: '#8a5a3c', hair: '#1e1612', hairStyle: 'part', hat: 'knit', hatCol: '#c8432a', hatBand: '#efe8dc', outfit: 'coat', main: '#2a3654', second: '#efe8dc', accent: '#2a3654', pants: '#efe8dc', bigArms: true, wide: 1.1, shoe: '#2a1d1a'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -90,6 +99,12 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   baker:      {w: 1.02, h: 0.98, jaw: 0.02, sq: 2.05, sk: 0.03, lean: 0.01, tilt: 0.0},
   mary:       {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.05, sk: -0.02, lean: -0.018, tilt: -0.12},
   girl:       {w: 1.0, h: 0.97, jaw: -0.04, sq: 2.0, sk: 0.02, lean: 0.0, tilt: 0.15},      // round, cloche tipped
+  washington: {w: 1.01, h: 1.0, jaw: 0.1, sq: 2.3, sk: 0.0, lean: -0.012, tilt: 0.0},       // long square jaw, upright
+  soldier:    {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.2, sk: 0.03, lean: 0.01, tilt: -0.1},
+  soldier2:   {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.35, sk: -0.03, lean: -0.01, tilt: 0.12},
+  hessian:    {w: 1.03, h: 0.98, jaw: 0.12, sq: 2.4, sk: 0.0, lean: 0.0, tilt: 0.0},          // square, stiff
+  rall:       {w: 1.04, h: 0.97, jaw: 0.12, sq: 2.3, sk: 0.02, lean: 0.02, tilt: 0.06},
+  rower:      {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.02, lean: 0.0, tilt: -0.08},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
@@ -350,6 +365,7 @@ export function sackFor(who: Who, view: View): Sack {
   const fr = side ? 0.1 : 0, bk = side ? 0.07 : 0;
   switch (L.outfit) {
     case 'suit': return {t: wt / 2, m: wb / 2 * 1.04, my: 0.6, b: wb / 2 * 0.95, us: 0.2, ub: 0.07, hem: 0.006, lean: ln, fr, bk};
+    case 'coat': return {t: wt / 2, m: wb / 2 * 1.0, my: 0.55, b: wb / 2 * 1.08, us: 0.2, ub: 0.05, hem: 0.01, lean: ln, fr, bk};   // skirts flare
     case 'dress': return {t: wt / 2 * 0.88, m: wb / 2 * 0.98, my: 0.97, b: wb / 2, us: 0.24, ub: 0.03, hem: 0.016, lean: ln, fr: side ? 0.06 : 0, bk: side ? 0.05 : 0};
     case 'overalls': return {t: wt / 2 * 1.04, m: wb / 2 * 1.05, my: 0.45, b: wb / 2 * 0.9, us: 0.17, ub: 0.14, hem: 0.004, lean: ln, fr: side ? 0.12 : 0, bk};
     case 'vest': return {t: wt / 2 * 0.98, m: wb / 2 * 1.02, my: 0.58, b: wb / 2 * 0.9, us: 0.26, ub: 0.16, hem: 0.004, lean: ln, fr, bk};
@@ -395,6 +411,44 @@ export function bodyTex(who: Who, view: View): PartTex {
         if (!side) { lineP([[0, top + 0.21], [0, L.apron ? -0.22 : bot - 0.085]], 0.005, 'rgba(36,23,38,.55)'); for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.012, y, 0.011, 0, 7); fillInk(g, '#d9c9a8', 0.004); } }
         else for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.115, y, 0.01, 0, 7); fillInk(g, '#d9c9a8', 0.004); }
         if (!side) { g.beginPath(); g.moveTo(-0.13, top + 0.16); g.lineTo(-0.095, top + 0.13); g.lineTo(-0.08, top + 0.16); g.closePath(); fillInk(g, '#f4ead6', 0.004); lineP([[-0.14, top + 0.163], [-0.07, top + 0.163]], 0.005); }
+      }
+    } else if (L.outfit === 'coat') {
+      // 1776 long coat: open front over the waistcoat and breeches, facings (lapels) in the accent colour with brass buttons,
+      // a white neck stock, optional cartridge strap (belts 1) or crossed belts (belts 2)
+      const brass = '#e0b84a', stock = '#f4f0e6';
+      const strap = (x0: number, y0: number, x1: number, y1: number) => { lineP([[x0, y0], [x1, y1]], 0.04, INK); lineP([[x0, y0], [x1, y1]], 0.028, '#f1ebdd'); };
+      if (back) {
+        g.fillStyle = L.accent; g.fillRect(-0.12, top - 0.02, 0.24, 0.05); lineP([[-0.12, top + 0.03], [0.12, top + 0.03]], 0.005);
+        lineP([[0, -0.05], [0, bot]], 0.006, 'rgba(36,23,38,.55)');
+        for (const x of [-0.06, 0.06]) { g.beginPath(); g.arc(x, -0.06, 0.011, 0, 7); fillInk(g, brass, 0.004); }
+        if (L.belts) strap(-0.15, top + 0.03, 0.15, -0.04);
+        if (L.belts === 2) strap(0.15, top + 0.03, -0.15, -0.04);
+      } else {
+        const cx = side ? 0.1 : 0;
+        // opening: waistcoat above the waist, breeches below
+        const open = (y0: number, y1: number, col: string) => { g.beginPath();
+          if (side) { g.moveTo(cx - 0.01 + (y0 - top) * 0.06, y0); g.lineTo(0.5, y0); g.lineTo(0.5, y1); g.lineTo(cx - 0.01 + (y1 - top) * 0.06, y1); }
+          else { const w0 = 0.03 + (y0 - top) * 0.1, w1 = 0.03 + (y1 - top) * 0.1; g.moveTo(-w0, y0); g.lineTo(w0, y0); g.lineTo(w1, y1); g.lineTo(-w1, y1); }
+          g.closePath(); g.fillStyle = col; g.fill(); };
+        open(top + 0.01, -0.04, L.second); open(-0.04, bot + 0.02, L.pants!);
+        lineP([[side ? cx : -0.5, -0.04], [0.5, -0.04]], 0.005, 'rgba(36,23,38,.5)');
+        if (!side) for (const y of [top + 0.2, top + 0.27, top + 0.34, top + 0.41]) { g.beginPath(); g.arc(0, y, 0.006, 0, 7); fillInk(g, '#f6eedc', 0.003); }
+        // facings: a band down each edge of the opening
+        const face = (s: number) => { const x0 = s * 0.03, x1 = s * (0.03 + 0.4 * 0.1), wv = 0.04 * s; g.beginPath();
+          g.moveTo(x0, top + 0.01); g.lineTo(x0 + wv * 1.3, top + 0.01); g.lineTo(x1 + wv, top + 0.4); g.lineTo(x1, top + 0.4); g.closePath(); fillInk(g, L.accent, 0.005);
+          for (let i = 0; i < 4; i++) { const t = (i + 0.6) / 4.4; g.beginPath(); g.arc(x0 + (x1 - x0) * t + wv * 0.55, top + 0.01 + 0.39 * t, 0.012, 0, 7); fillInk(g, brass, 0.004); } };
+        if (side) { g.beginPath(); g.moveTo(cx - 0.05, top + 0.01); g.lineTo(cx + 0.0, top + 0.01); g.lineTo(cx + 0.02, top + 0.4); g.lineTo(cx - 0.03, top + 0.4); g.closePath(); fillInk(g, L.accent, 0.005);
+          for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(cx - 0.015 + i * 0.006, top + 0.08 + i * 0.11, 0.011, 0, 7); fillInk(g, brass, 0.004); } }
+        else { face(-1); face(1); }
+        // edges of the coat opening
+        if (side) lineP([[cx - 0.01, top + 0.01], [cx - 0.01 + (bot - top) * 0.06, bot + 0.02]], 0.007);
+        else { lineP([[-0.03, top + 0.01], [-(0.03 + (bot - top) * 0.1), bot + 0.02]], 0.007); lineP([[0.03, top + 0.01], [0.03 + (bot - top) * 0.1, bot + 0.02]], 0.007); }
+        // neck stock
+        g.beginPath(); g.rect(cx - (side ? 0.03 : 0.055), top - 0.01, side ? 0.08 : 0.11, 0.05); fillInk(g, stock, 0.005);
+        // pocket flaps on the skirts
+        if (!side) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.13, -0.01); g.lineTo(s * 0.22, -0.015); g.lineTo(s * 0.21, 0.02); g.lineTo(s * 0.135, 0.025); g.closePath(); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.6)'; g.stroke(); }
+        if (L.belts) strap(side ? -0.12 : -0.17, top + 0.03, side ? 0.16 : 0.15, -0.03);
+        if (L.belts === 2 && !side) strap(0.17, top + 0.03, -0.15, -0.03);
       }
     } else if (L.outfit === 'vest') {
       // cream shirt, mustard sweater vest, bow tie, trousers
@@ -602,6 +656,51 @@ export function hatTex(who: Who, view: View): PartTex | null {
       const fx = sd ? -rx * 0.45 : rx * 0.62; // flower
       for (let i = 0; i < 5; i++) { const a = i * 1.2566; g.beginPath(); g.arc(fx + Math.cos(a) * 0.022, by - 0.04 + Math.sin(a) * 0.022, 0.019, 0, 7); fillInk(g, '#f2e3c0', 0.005); }
       g.beginPath(); g.arc(fx, by - 0.04, 0.014, 0, 7); fillInk(g, '#f2b234', 0.005);
+    } else if (L.hat === 'tricorn') {
+      // cocked hat: the brim turned up into three points. Front: two horns rise at the sides, the front point dips to the brow.
+      // Side: one horn up behind, the front point forward. Lace binding along the brim edge, a cockade on the wearer's left.
+      const C = sd ? () => { g.moveTo(-rx * 1.32, by - 0.16); g.quadraticCurveTo(-rx * 0.9, by - 0.05, -rx * 0.5, by - 0.13); g.quadraticCurveTo(0, by - 0.25, rx * 0.5, by - 0.12);
+          g.quadraticCurveTo(rx * 1.0, by - 0.05, rx * 1.45, by + 0.0); g.quadraticCurveTo(rx * 0.6, by + 0.065, -rx * 0.4, by + 0.035); g.quadraticCurveTo(-rx * 1.05, by + 0.01, -rx * 1.32, by - 0.16); g.closePath(); }
+        : () => { g.moveTo(-rx * 1.45, by - 0.17); g.quadraticCurveTo(-rx * 0.85, by - 0.085, -rx * 0.5, by - 0.155); g.quadraticCurveTo(0, by - 0.26, rx * 0.5, by - 0.155);
+          g.quadraticCurveTo(rx * 0.85, by - 0.085, rx * 1.45, by - 0.17); g.quadraticCurveTo(rx * 1.08, by + 0.035, 0, by + 0.07); g.quadraticCurveTo(-rx * 1.08, by + 0.035, -rx * 1.45, by - 0.17); g.closePath(); };
+      inkUnder(g, C, 0.6);
+      g.beginPath(); C(); g.fillStyle = col; g.fill(); celBand(g, C, 0.04, 0.02, '#c8bccf');
+      g.save(); g.beginPath(); C(); g.clip();
+      g.beginPath(); if (sd) { g.moveTo(-rx * 1.3, by - 0.13); g.quadraticCurveTo(-rx * 1.0, by + 0.0, -rx * 0.4, by + 0.01); g.quadraticCurveTo(rx * 0.6, by + 0.04, rx * 1.42, by - 0.02); }
+      else { g.moveTo(-rx * 1.43, by - 0.145); g.quadraticCurveTo(-rx * 1.05, by + 0.015, 0, by + 0.045); g.quadraticCurveTo(rx * 1.05, by + 0.015, rx * 1.43, by - 0.145); }
+      g.lineWidth = 0.022; g.strokeStyle = band; g.stroke();
+      g.beginPath(); g.moveTo(-rx * 0.5, by - 0.14); g.quadraticCurveTo(0, by - 0.07, rx * 0.5, by - 0.14); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.45)'; g.stroke();
+      g.restore();
+      g.beginPath(); C(); inkS(g);
+      const kx = sd ? -rx * 0.7 : rx * 0.82, ky = sd ? by - 0.07 : by - 0.075;
+      g.beginPath(); g.arc(kx, ky, 0.03, 0, 7); fillInk(g, '#1a1820', 0.005); g.beginPath(); g.arc(kx, ky, 0.011, 0, 7); fillInk(g, band, 0.003);
+    } else if (L.hat === 'mitre') {
+      // Hessian grenadier cap: tall tapered cloth cap, a brass front plate, a brass headband, a woollen pompom on top
+      const C = sd ? () => { g.moveTo(-rx * 0.72, by + 0.035); g.lineTo(-rx * 0.5, by - 0.2); g.quadraticCurveTo(-rx * 0.1, by - 0.3, rx * 0.22, by - 0.285); g.lineTo(rx * 0.74, by + 0.035); g.quadraticCurveTo(0, by + 0.06, -rx * 0.72, by + 0.035); g.closePath(); }
+        : () => { g.moveTo(-rx * 0.84, by + 0.035); g.lineTo(-rx * 0.6, by - 0.21); g.quadraticCurveTo(0, by - 0.33, rx * 0.6, by - 0.21); g.lineTo(rx * 0.84, by + 0.035); g.quadraticCurveTo(0, by + 0.065, -rx * 0.84, by + 0.035); g.closePath(); };
+      inkUnder(g, C, 0.6);
+      g.beginPath(); C(); g.fillStyle = col; g.fill(); celBand(g, C, 0.04, 0.02, '#c8bccf');
+      g.save(); g.beginPath(); C(); g.clip();
+      if (sd) { g.beginPath(); g.moveTo(rx * 0.12, by - 0.29); g.lineTo(rx * 0.3, by - 0.29); g.lineTo(rx * 0.8, by + 0.05); g.lineTo(rx * 0.58, by + 0.05); g.closePath(); fillInk(g, band, 0.005); }
+      else { g.beginPath(); g.moveTo(-rx * 0.72, by - 0.005); g.lineTo(-rx * 0.5, by - 0.205); g.quadraticCurveTo(0, by - 0.31, rx * 0.5, by - 0.205); g.lineTo(rx * 0.72, by - 0.005); g.closePath(); fillInk(g, band, 0.005);
+        g.beginPath(); g.arc(0, by - 0.11, 0.05, 0, 7); g.lineWidth = 0.006; g.strokeStyle = 'rgba(36,23,38,.55)'; g.stroke();
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(Math.cos(a) * 0.058, by - 0.11 + Math.sin(a) * 0.058); g.lineTo(Math.cos(a) * 0.08, by - 0.11 + Math.sin(a) * 0.08); g.stroke(); }
+        g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(-rx * 0.3, by - 0.15, 0.02, 0.05, 0.4, 0, 7); g.fill(); }
+      g.fillStyle = band; g.fillRect(-rx, by - 0.005, rx * 2, 0.04); g.lineWidth = 0.005; g.strokeStyle = INK; g.beginPath(); g.moveTo(-rx, by - 0.005); g.lineTo(rx, by - 0.005); g.stroke();
+      g.restore();
+      g.beginPath(); C(); inkS(g);
+      g.beginPath(); g.arc(sd ? -rx * 0.12 : 0, sd ? by - 0.29 : by - 0.3, 0.026, 0, 7); fillInk(g, '#f1ebdd', 0.005);
+    } else if (L.hat === 'knit') {
+      // mariner's knit watch cap: a soft dome with a rolled cuff
+      const C = () => { g.moveTo(-rx * 1.06, by + 0.06); g.bezierCurveTo(-rx * 1.12, by - 0.2, rx * 1.08, by - 0.22, rx * 1.08, by + 0.06); g.quadraticCurveTo(0, by + 0.09, -rx * 1.06, by + 0.06); g.closePath(); };
+      inkUnder(g, C, 0.6);
+      g.beginPath(); C(); g.fillStyle = col; g.fill(); celBand(g, C, 0.04, 0.02, '#c8bccf');
+      g.save(); g.beginPath(); C(); g.clip(); g.lineWidth = 0.004; g.strokeStyle = 'rgba(36,23,38,.18)';
+      for (let x = -rx; x < rx; x += 0.024) { g.beginPath(); g.moveTo(x, by - 0.2); g.lineTo(x * 1.05, by + 0.1); g.stroke(); }
+      g.fillStyle = col; g.fillRect(-rx * 1.2, by + 0.0, rx * 2.4, 0.08); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(-rx * 1.2, by + 0.0, rx * 2.4, 0.08);
+      g.lineWidth = 0.006; g.strokeStyle = INK; g.beginPath(); g.moveTo(-rx * 1.2, by + 0.0); g.quadraticCurveTo(0, by - 0.02, rx * 1.2, by + 0.0); g.stroke();
+      g.restore();
+      g.beginPath(); C(); inkS(g);
     } else if (L.hat === 'cap') {
       // crown puffs forward over a pointed peak (side) / a shield-shaped peak (front)
       const C = sd ? () => { g.moveTo(-rx * 1.06, by + 0.02); g.bezierCurveTo(-rx * 1.2, by - 0.2, rx * 1.0, by - 0.23, rx * 1.22, by - 0.01); g.quadraticCurveTo(0, by + 0.05, -rx * 1.06, by + 0.02); g.closePath(); }
