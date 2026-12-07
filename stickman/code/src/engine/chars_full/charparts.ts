@@ -28,7 +28,8 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary'
   | 'stone' | 'girl1' | 'girl2' | 'girl3' | 'gup'
-  | 'alkemade' | 'officer1' | 'officer2';
+  | 'alkemade' | 'officer1' | 'officer2'
+  | 'virginia' | 'philip' | 'church';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -71,6 +72,10 @@ export const LOOKS: Record<Who, Look> = {
   alkemade: {skin: '#f2d6bd', hair: '#3a2a20', hairStyle: 'slick', outfit: 'suit', main: '#7a5232', second: '#f4ead6', accent: '#3a2a20', pants: '#3d4a66', shoe: '#2a1d1a'},
   officer1: {skin: '#f2d6bd', hair: '#2a2024', hairStyle: 'part', hat: 'cap', hatCol: '#4f564d', outfit: 'suit', main: '#5f665e', second: '#e8eae0', accent: '#3a3e38', pants: '#4f564d', shoe: '#16161c'},
   officer2: {skin: '#f0d0b2', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#4f564d', outfit: 'suit', main: '#5f665e', second: '#e8eae0', accent: '#3a3e38', pants: '#4f564d', mustache: true, glasses: true, shoe: '#16161c'},
+  // virginia (Yes, Virginia, 1897): the girl, her father, the editor
+  virginia: {skin: '#f8e6d6', hair: '#6a3a22', hairStyle: 'bob', outfit: 'dress', main: '#5b7fb5', second: '#f4ead6', accent: '#c8432a', dots: '#f4ead6', scale: 0.64, headK: 1.12, shoe: '#2a1d1a'},
+  philip: {skin: '#f2d6bd', hair: '#3a2a20', hairStyle: 'part', hat: 'fedora', hatCol: '#3a3442', hatBand: '#2a1f1a', outfit: 'suit', main: '#3d4a66', second: '#f4ead6', accent: '#7a2f1c', pants: '#2c3449', mustache: true, shoe: '#1a1618'},
+  church: {skin: '#f4dcc6', hair: '#dedad2', hairStyle: 'part', outfit: 'vest', main: '#4a4038', second: '#f4ead6', accent: '#2a2420', pants: '#3a3430', glasses: true, mustache: true, scale: 0.98, shoe: '#1a1618'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -108,6 +113,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   alkemade:   {w: 1.0, h: 0.98, jaw: 0.04, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.0},
   officer1:   {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.35, sk: 0.0, lean: -0.02, tilt: 0.0},
   officer2:   {w: 1.0, h: 0.99, jaw: 0.06, sq: 2.3, sk: -0.02, lean: -0.02, tilt: 0.0},
+  virginia:   {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.0, sk: 0.02, lean: 0.0, tilt: 0.0},
+  philip:     {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.2, sk: -0.02, lean: 0.0, tilt: 0.06},
+  church:     {w: 1.02, h: 0.97, jaw: 0.1, sq: 2.3, sk: 0.03, lean: 0.024, tilt: 0.0},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

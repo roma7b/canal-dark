@@ -1,0 +1,9 @@
+[hook] The most famous answer about Santa Claus was written by a war correspondent, in September.
+[home] New York, eighteen ninety-seven. Eight-year-old Virginia O'Hanlon asked her father if Santa was real.
+[write] Her friends said he wasn't. Her father told her to write to The Sun. If you see it in The Sun, it's so.
+[desk] So she did. Her letter landed on the desk of Francis Church, a tough old editor who had covered the Civil War.
+[q] So what would a man like that tell a little girl?
+[reply] He wrote: Yes, Virginia, there is a Santa Claus. [street] He exists as certainly as love and generosity and devotion exist.
+[unsigned] The Sun printed it without his name. Nobody knew who wrote it until he died, nine years later.
+[teacher] Virginia grew up to be a teacher, and answered letters about it for the rest of her life.
+[end] Today, it's one of the most reprinted editorials ever.

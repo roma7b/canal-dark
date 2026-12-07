@@ -1,6 +1,9 @@
 // 1930s downtown block layout (pure data, no three/React) -> used by town.tsx (render), stage.ts (background life) and the checkers.
 // Street cross-section (z): near facades 4.12 | near sidewalk 4.25-8.3 | parking 8.3-10.6 (cars z 9.45) | lane E 11.7 | lane W 14.4 |
 // far parking (cars z 16.95) | far curb 18.15 | far sidewalk 18.3-22 | far facades 22.  x: block runs -42..42, cross streets, end towers at |x| 52+.
+import * as LOOKMOD from '@story/look';
+/** the newspaper office sign can be renamed by the story (look.ts: export const NEWS_SIGN) */
+const NEWS_SIGN: string = (LOOKMOD as any).NEWS_SIGN ?? 'THE REPOSITORY';
 export type V3 = [number, number, number];
 export type Unit = {x0: number; x1: number; side: 1 | -1; floors: number; wall: 'brickR' | 'brickY' | 'brickD' | string; trim: string;
   sign: string; signBg: string; signFg: string; awn?: [string, string]; door?: number; disp: number; blade?: string; interior?: boolean; tank?: boolean};
@@ -10,7 +13,7 @@ const U = (x0: number, x1: number, side: 1 | -1, floors: number, wall: string, t
 export const UNITS: Unit[] = [
   // near side (the grocery -4.1..4.1 is the hand-built set in Cart.tsx)
   U(4.1, 9.6, 1, 2, 'brickY', '#f2e3c0', 'HATS & DRY GOODS', '#27493f', '#f6e7b4', {awn: ['#2f6f53', '#f2e3c0'], disp: 1, door: 0.4}),
-  U(9.6, 14.4, 1, 3, 'brickD', '#e8d8b0', 'THE REPOSITORY', '#241726', '#f2e3c0', {disp: 2, interior: true, blade: 'NEWS', door: -0.6}),
+  U(9.6, 14.4, 1, 3, 'brickD', '#e8d8b0', NEWS_SIGN, '#241726', '#f2e3c0', {disp: 2, interior: true, blade: 'NEWS', door: -0.6}),
   U(14.4, 19.4, 1, 2, '#efe0c0', '#b2391f', 'DRUG STORE', '#b2391f', '#fbf3e0', {awn: ['#c8432a', '#fbf3e0'], disp: 3, blade: 'DRUGS'}),
   U(19.4, 25.4, 1, 3, '#d8cdb4', '#8a8070', 'FIRST NATIONAL BANK', '#3a4a5a', '#f2e3c0', {disp: 4, tank: true}),
   U(25.4, 30.4, 1, 2, 'brickR', '#f2e3c0', 'SHOES', '#2a5f9a', '#f6e7b4', {awn: ['#2a5f9a', '#f2e3c0'], disp: 5}),
