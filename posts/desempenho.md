@@ -5,7 +5,7 @@ a idade do post. Fonte de cada coleta em `feed/research/`.
 
 Formatos: **história** (personagem, número e reviravolta), **lista** (globo, vários fatos), **curto** (30–40 s).
 
-| Vídeo | Formato | Duração | Postado | Legenda | Coleta 03/12 (views · tempo médio · % assistida) | Coleta ~06/12 | Coleta ~10/12 |
+| Vídeo | Formato | Duração | Postado | Legenda | Coleta 03/12 (views · tempo médio · % assistida) | Coleta 07/12 (MUSE) | Coleta ~14/12 |
 |---|---|---|---|---|---|---|---|
 | recordes | lista | ~70 s | 02/12 01:28 | "Which one surprised you?" | 7.540 · 21 s · 29% | | |
 | franklin | história | ~62 s | 30/11 19:02 | "Benjamin Franklin left two cities £1,000…" | 7.228 · 32 s · 51% | | |
@@ -26,3 +26,7 @@ Observação: o reel "These cliffs are soft rock…" (1.430 views) não foi feit
 ## O que pedir em cada coleta
 Data de postagem, views, views de 3 s e de 1 min, tempo médio, % assistida, gráfico de retenção
 (segundo em que o público sai), reações, comentários, compartilhamentos.
+
+## Coleta 07/12
+Painel lido pelo MUSE, 17 reels com views, tempo médio, % assistida e % EUA: `feed/research/2026-12-07-muse-perguntas.md`.
+Resumo: dinheiro americano (Franklin, Apple) e "sound fake" têm o maior público dos EUA e a melhor retenção; quase todo mundo sai no 0:02.

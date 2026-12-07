@@ -8,13 +8,13 @@ finished around 3 a.m. instead of midnight, the march to Trenton, the Hessians (
 sides, nearly 900 captured, two Americans dead from the cold, and the twist: the famous painting was made in Germany in 1851 and shows
 daylight and a flag adopted only in 1777. The painting is our own 3D tableau, not a copy. Facts, sources and what is not claimed:
 `shorts3d/stories/trenton/narracao.md`.
-Best date: December 25 (anniversary of the crossing), 21:00 Brasília / 19:00 ET.
+Best date: December 25 (250th anniversary of the crossing, America 250 year), 21:00 Brasília / 19:00 ET.
 Caption: a natural question about the story; no call to comment, like, share or tag; subtitle lower, nothing in the top ~18 %.
 
 ## Caption (Facebook)
 
 ```
-Would you have crossed that river? ❄️
+250 years ago tonight. Would you have crossed? ❄️
 
 #history #usa #truestory #facts
 ```
