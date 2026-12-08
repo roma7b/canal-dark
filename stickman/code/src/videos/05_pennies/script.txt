@@ -1,0 +1,10 @@
+[hook] Farmers bought a whole farm for a few pennies, and the bank couldn't stop them.
+[bank] The Great Depression. Crop prices collapsed, and banks were taking farms from families who couldn't pay.
+[crowd] So when a farm went up for auction, the neighbors showed up. Dozens, sometimes hundreds.
+[bids] Someone bid a nickel for the tractor, a few cents for the cows. [warn] Anyone who tried to bid more was warned not to.
+[back] Then they handed everything back to the family. The bank got pennies.
+[spread] In early nineteen thirty-three, it happened at more than seventy auctions in fifteen states.
+[judge] But in Le Mars, Iowa, it went too far. A judge refused to stop signing foreclosures.
+[mob] A mob of farmers dragged him out of his courtroom and put a rope around his neck. [guard] The governor sent in the National Guard.
+[verdict] They saved their neighbors' homes, but they broke the law to do it.
+[end] So were they heroes, or criminals? Tell me in the comments.

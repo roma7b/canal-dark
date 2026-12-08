@@ -29,7 +29,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary'
   | 'stone' | 'girl1' | 'girl2' | 'girl3' | 'gup'
   | 'alkemade' | 'officer1' | 'officer2'
-  | 'virginia' | 'philip' | 'church';
+  | 'virginia' | 'philip' | 'church'
+  | 'auctioneer' | 'judge' | 'guard1' | 'guard2';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -76,6 +77,11 @@ export const LOOKS: Record<Who, Look> = {
   virginia: {skin: '#f8e6d6', hair: '#6a3a22', hairStyle: 'bob', outfit: 'dress', main: '#5b7fb5', second: '#f4ead6', accent: '#c8432a', dots: '#f4ead6', scale: 0.64, headK: 1.12, shoe: '#2a1d1a'},
   philip: {skin: '#f2d6bd', hair: '#3a2a20', hairStyle: 'part', hat: 'fedora', hatCol: '#3a3442', hatBand: '#2a1f1a', outfit: 'suit', main: '#3d4a66', second: '#f4ead6', accent: '#7a2f1c', pants: '#2c3449', mustache: true, shoe: '#1a1618'},
   church: {skin: '#f4dcc6', hair: '#dedad2', hairStyle: 'part', outfit: 'vest', main: '#4a4038', second: '#f4ead6', accent: '#2a2420', pants: '#3a3430', glasses: true, mustache: true, scale: 0.98, shoe: '#1a1618'},
+  // pennies (penny auctions, 1933): the auctioneer, the judge, two National Guardsmen (generic olive, no insignia)
+  auctioneer: {skin: '#f2d6bd', hair: '#3a2a20', hairStyle: 'part', hat: 'boater', hatCol: '#e8c878', hatBand: '#2f6f73', outfit: 'vest', main: '#c8432a', second: '#f4ead6', accent: '#2f6f73', pants: '#3a3a48', mustache: true, shoe: '#2a1d1a'},
+  judge: {skin: '#f4dcc6', hair: '#cfcac2', hairStyle: 'part', outfit: 'suit', main: '#26242c', second: '#f8f4ea', accent: '#26242c', pants: '#24232a', glasses: true, shoe: '#1a1618'},
+  guard1: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#5a6040', outfit: 'suit', main: '#6b7048', second: '#e8e4d0', accent: '#4a5034', pants: '#5a6040', shoe: '#2a2018'},
+  guard2: {skin: '#e8c4a4', hair: '#3a2a20', hairStyle: 'part', hat: 'cap', hatCol: '#5a6040', outfit: 'suit', main: '#6b7048', second: '#e8e4d0', accent: '#4a5034', pants: '#5a6040', mustache: true, shoe: '#2a2018'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -116,6 +122,10 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   virginia:   {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.0, sk: 0.02, lean: 0.0, tilt: 0.0},
   philip:     {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.2, sk: -0.02, lean: 0.0, tilt: 0.06},
   church:     {w: 1.02, h: 0.97, jaw: 0.1, sq: 2.3, sk: 0.03, lean: 0.024, tilt: 0.0},
+  auctioneer: {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.2, sk: 0.03, lean: -0.01, tilt: -0.1},
+  judge:      {w: 1.0, h: 0.99, jaw: 0.08, sq: 2.35, sk: -0.02, lean: -0.02, tilt: 0.0},
+  guard1:     {w: 1.03, h: 0.97, jaw: 0.1, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
+  guard2:     {w: 1.0, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: 0.0, tilt: 0.0},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
