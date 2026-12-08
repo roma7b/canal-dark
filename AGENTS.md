@@ -76,3 +76,4 @@ sfx/dsp.py               filters, oscillators, reverb for longer sound scripts (
 
 New videos for the user's own profile use the stickman format: the Animated Shorts Kit in `stickman/`
 (how to run it here: `stickman/NOTES.md`), not `sims/`. Build any missing set in the kit's style.
+Before scripting one, read `posts/PLAYBOOK.md` (what performs on the profile, the frame-0 and ending rules, the idea queue).
