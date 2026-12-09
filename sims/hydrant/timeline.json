@@ -1,0 +1,28 @@
+{
+  "duration": 22.0,
+  "beats": {
+    "myth": 0.0,
+    "real": 1.4,
+    "hit": 2.2,
+    "cut": 3.2,
+    "flange": 3.7,
+    "empty": 4.9,
+    "valve": 6.1,
+    "frost": 7.2,
+    "pressure": 8.1,
+    "rewind": 9.0,
+    "capoff": 9.85,
+    "open": 10.2,
+    "water": 11.5,
+    "colors": 13.0,
+    "c1": 13.5,
+    "c2": 14.55,
+    "c3": 15.6,
+    "c4": 16.65,
+    "note": 17.6,
+    "warm": 19.0,
+    "hit2": 19.45,
+    "spray": 19.6,
+    "end": 22.0
+  }
+}

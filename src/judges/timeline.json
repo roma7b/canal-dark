@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "duration": 11.0,
+  "clipEnd": 10.0,
+  "hookEnd": 2.3,
+  "scores": [
+    {"t": 3.2, "value": "7.5", "judge": "JUDGE 1", "x": 190},
+    {"t": 4.8, "value": "9.0", "judge": "JUDGE 2", "x": 515},
+    {"t": 8.4, "value": "4.0", "judge": "JUDGE 3", "x": 835}
+  ],
+  "final": 9.1,
+  "average": "6.8"
+}
