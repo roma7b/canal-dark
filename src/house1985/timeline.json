@@ -1,0 +1,52 @@
+{
+  "fps": 30,
+  "duration": 18.0,
+  "image": {
+    "w": 752,
+    "h": 1344
+  },
+  "hookEnd": 1.6,
+  "items": [
+    {
+      "id": "phone",
+      "t": 1.6,
+      "x": 30,
+      "y": 672,
+      "label": "THE EXTRA-LONG<br>PHONE CORD"
+    },
+    {
+      "id": "vcr",
+      "t": 4.1,
+      "x": 390,
+      "y": 712,
+      "label": "THE VCR CLOCK<br>NOBODY SET"
+    },
+    {
+      "id": "books",
+      "t": 6.6,
+      "x": 501,
+      "y": 734,
+      "label": "ENCYCLOPEDIAS<br>= THE INTERNET"
+    },
+    {
+      "id": "boom",
+      "t": 9.1,
+      "x": 115,
+      "y": 486,
+      "label": "THE BOOMBOX<br>(AND THE MIXTAPES)"
+    },
+    {
+      "id": "wagon",
+      "t": 11.6,
+      "x": 624,
+      "y": 850,
+      "label": "THE FAMILY<br>STATION WAGON"
+    }
+  ],
+  "vcrClock": {
+    "x": 390.5,
+    "y": 706.3
+  },
+  "count": 14.1,
+  "ask": 16.6
+}

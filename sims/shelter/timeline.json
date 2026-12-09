@@ -1,0 +1,20 @@
+{
+  "duration": 20.0,
+  "beats": {
+    "hook": 0.0,
+    "enter": 1.4,
+    "lidOpen": 2.6,
+    "descend": 3.3,
+    "camDown": 3.2,
+    "lidClose": 7.0,
+    "label": 7.5,
+    "storm": 8.6,
+    "zzz": 11.6,
+    "calm": 14.6,
+    "lidOpen2": 15.2,
+    "climb": 15.9,
+    "lidClose2": 18.3,
+    "final": 18.6,
+    "end": 20.0
+  }
+}

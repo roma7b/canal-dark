@@ -1,0 +1,27 @@
+html, body { background: #101018; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ov { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+.bars { position: absolute; inset: 0; opacity: 0; }
+.bars::before, .bars::after { content: ''; position: absolute; left: 0; right: 0; height: 130px; background: #0b0a10; }
+.bars::before { top: 0; } .bars::after { bottom: 0; }
+.hook { position: absolute; left: 40px; right: 40px; top: 190px; text-align: center; font: 900 104px/1.02 Inter, sans-serif; color: #fff;
+  -webkit-text-stroke: 20px #1d1b2e; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(29,27,46,0.55); letter-spacing: -0.01em; opacity: 0; }
+.hook .hot { color: #ffb23f; }
+.lbl { position: absolute; left: 0; top: 0; padding: 14px 22px; border-radius: 12px; background: #fbf3df; border: 6px solid #1d1b2e;
+  box-shadow: 7px 7px 0 #1d1b2e; font: 900 44px/1.05 Inter, sans-serif; color: #1d1b2e; opacity: 0; white-space: nowrap; }
+.lbl small { display: block; font: 800 30px/1.1 Inter, sans-serif; color: #6a5a48; margin-top: 4px; }
+.tag { position: absolute; left: 56px; top: 210px; padding: 14px 26px; border-radius: 10px; background: #1d1b2e; color: #fff;
+  font: 900 48px/1 Inter, sans-serif; opacity: 0; letter-spacing: 0.04em; }
+.big { position: absolute; left: 30px; right: 30px; top: 180px; text-align: center; font: 900 72px/1.08 Inter, sans-serif; color: #fff;
+  -webkit-text-stroke: 18px #1d1b2e; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(29,27,46,0.55); opacity: 0; }
+.big .hot { color: #7fd0ff; }
+.col { position: absolute; top: 0; left: 0; text-align: left; opacity: 0; transform-origin: 0 50%; }
+.col b { display: block; font: 900 64px/1 Inter, sans-serif; -webkit-text-stroke: 12px #1d1b2e; paint-order: stroke fill; }
+.col span { display: block; margin-top: 8px; font: 900 52px/1.05 Inter, sans-serif; color: #fff; -webkit-text-stroke: 10px #1d1b2e; paint-order: stroke fill; }
+.note { position: absolute; left: 0; right: 0; top: 385px; text-align: center; font: 800 36px/1.2 Inter, sans-serif; color: #1d1b2e; opacity: 0; }
+svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+svg.lines line { stroke: #1d1b2e; stroke-width: 7; stroke-linecap: round; }
+svg.lines circle { fill: #ffb23f; stroke: #1d1b2e; stroke-width: 6; }
+.hook { font-size: 80px; }
+.zzz { position: absolute; left: 0; top: 0; font: 900 64px/1 Inter, sans-serif; color: #fff; -webkit-text-stroke: 12px #1d1b2e; paint-order: stroke fill; opacity: 0; }
