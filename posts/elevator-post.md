@@ -1,8 +1,11 @@
 # Post: "In movies, this elevator falls." (variation 1 of the hydrant format)
 
-File: `videos/elevator.mp4` (1080×1920, 20 s, 30 fps, −14 LUFS, no narration) | Cover: `posts/capa-elevator.png` (= first frame)
+File: `videos/elevator.mp4` (1080×1920, 25.5 s, 30 fps, −15 LUFS, **with narration**) | Cover: `posts/capa-elevator.png` (= first frame)
+Silent version (not for posting, kept for comparison): `videos/elevator-sem-narracao.mp4` (20 s).
 Format: 3D cartoon cutaway made in code (not AI). No AI label needed.
 Same recipe as the hydrant (6k views, best so far): movie myth → real mechanism in cutaway → a surprising true twist at the end.
+**Narration test:** the hydrant had no voice; this one does. Compare retention (3 s), average watch time, completion and shares with the hydrant.
+Script and sources: `sims/elevator/narracao.md`.
 
 ## Caption (10–50 characters)
 

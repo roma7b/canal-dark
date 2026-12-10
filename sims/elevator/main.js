@@ -334,7 +334,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     real: camPath([[B.real, 2.7, 7.6, 7.0, 0.1, 6.9, CAR_Z, 50], [B.how, 2.5, 7.4, 6.6, 0.1, 6.8, CAR_Z, 50]]),
     how: camPath([
       [B.how, 2.4, 13.9, 4.9, 0.25, 12.4, -0.5, 52],
-      [B.governor + 0.9, 2.3, 13.8, 4.7, 0.3, 12.4, -0.4, 52],
+      [B.governor + 0.6, 2.3, 13.8, 4.7, 0.3, 12.4, -0.4, 52],
       [B.safeties - 0.1, 2.6, 6.9, 5.6, 0.35, 6.4, CAR_Z, 50],
       [B.buffer - 0.2, 2.6, 6.7, 5.5, 0.35, 6.3, CAR_Z, 50],
       [B.buffer + 0.4, 2.2, 1.2, 4.6, 0.1, 0.2, CAR_Z, 52],
@@ -354,7 +354,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   if (cfg.clean) ov.style.display = 'none';
   const LBL = [
     {a: B.cables, b: B.safeties - 0.35, html: 'STEEL CABLES<small>8–12× stronger than needed</small>', anchor: [0.12, 11.2, CAR_Z], box: [60, 560]},
-    {a: B.governor, b: B.safeties - 0.35, html: 'SPEED GOVERNOR<small>trips if the car goes too fast</small>', anchor: [GOV.x, GOV.y, GOV.z], box: [330, 1060]},
+    {a: B.governor + 0.2, b: B.safeties - 0.35, html: 'SPEED GOVERNOR<small>trips if the car goes too fast</small>', anchor: [GOV.x, GOV.y, GOV.z], box: [330, 1060]},
     {a: B.safeties, b: B.buffer - 0.25, html: 'SAFETY BRAKES<small>clamp onto the rails</small>', anchor: [RAIL_X - 0.08, 6.05, CAR_Z], box: [60, 1180]},
     {a: B.buffer + 0.35, b: B.otis - 0.1, html: 'BUFFER<small>a last cushion at the bottom</small>', anchor: [0, PIT + 0.6, CAR_Z], box: [520, 700]},
   ];
@@ -368,8 +368,8 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   const HOOKS = [
     {a: 0, b: B.real - 0.05, html: 'IN MOVIES,<br>THIS ELEVATOR <span class="hot">FALLS.</span>', f: 0},
     {a: B.real + 0.05, b: B.how - 0.1, html: 'IN REAL LIFE,<br>IT <span class="hot">GRABS THE RAILS.</span>', f: 0.12},
-    {a: B.otis + 0.05, b: B.cut - 0.1, html: '1854. HE STOOD<br>ON IT…', f: 0.12},
-    {a: B.cut - 0.1, b: B.otis3, html: '…AND HAD THE<br>ROPE <span class="hot">CUT.</span>', f: 0.12},
+    {a: B.otis + 0.05, b: B.had, html: '1854. HE STOOD<br>ON IT…', f: 0.12},
+    {a: B.had, b: B.otis3, html: '…AND HAD THE<br>ROPE <span class="hot">CUT.</span>', f: 0.12},
     {a: B.otis3, b: B.y1945 - 0.05, html: 'IT DROPPED<br><span class="hot">A FEW INCHES.</span>', f: 0.12},
     {a: B.y1945 + 0.05, b: B.survived - 0.05, html: '1945: ONE <span class="hot">DID</span><br>FALL 75 FLOORS.', f: 0.12},
     {a: B.survived, b: TL.duration + 1, html: 'THE OPERATOR<br><span class="hot">SURVIVED.</span>', f: 0.12},
