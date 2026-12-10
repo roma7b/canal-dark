@@ -1,0 +1,22 @@
+{
+  "duration": 20.0,
+  "beats": {
+    "myth": 0.0,
+    "real": 1.5,
+    "snap": 1.95,
+    "catch": 2.3,
+    "how": 3.5,
+    "cables": 3.7,
+    "governor": 5.1,
+    "safeties": 6.6,
+    "buffer": 8.4,
+    "otis": 10.0,
+    "otis2": 11.0,
+    "cut": 11.7,
+    "otis3": 12.4,
+    "y1945": 15.4,
+    "fall45": 16.0,
+    "survived": 17.6,
+    "end": 20.0
+  }
+}
