@@ -1,0 +1,25 @@
+{
+  "duration": 25.86,
+  "voice": "sims/planedoor/narracao-fit.wav",
+  "words": "sims/planedoor/narracao-fit-words.json",
+  "beats": {
+    "myth": 0.0,
+    "real": 2.55,
+    "pull": 3.4,
+    "section": 5.74,
+    "plugs": 6.72,
+    "inward": 9.83,
+    "pressure": 12.46,
+    "lb": 13.79,
+    "trucks": 15.31,
+    "t1": 15.9,
+    "t2": 16.19,
+    "t3": 16.49,
+    "t4": 16.77,
+    "y2024": 18.32,
+    "blow": 20.46,
+    "bolts": 21.91,
+    "hurt": 23.18,
+    "end": 25.86
+  }
+}
