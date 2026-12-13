@@ -1,0 +1,21 @@
+{
+ "duration": 21.92,
+ "voice": "sims/ducts/narracao-fit.wav",
+ "words": "sims/ducts/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "real": 2.86,
+  "six": 4.78,
+  "office": 6.89,
+  "thin": 7.99,
+  "straps": 8.96,
+  "air": 10.55,
+  "man": 11.93,
+  "sounds": 13.79,
+  "bang": 15.55,
+  "ends": 17.64,
+  "crash": 19.0,
+  "land": 19.45,
+  "end": 21.92
+ }
+}
