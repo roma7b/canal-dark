@@ -1,0 +1,19 @@
+{
+  "duration": 25.35,
+  "voice": "sims/sump/narracao-fit.wav",
+  "words": "sims/sump/narracao-fit-words.json",
+  "beats": {
+    "hook": 0.0,
+    "pit": 2.38,
+    "rain": 5.19,
+    "pipes": 8.38,
+    "pump": 11.23,
+    "float": 12.06,
+    "push": 13.83,
+    "storm": 15.48,
+    "power": 18.78,
+    "battery": 20.01,
+    "ask": 22.53,
+    "end": 25.35
+  }
+}
