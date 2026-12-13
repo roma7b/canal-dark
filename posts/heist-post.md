@@ -5,7 +5,7 @@ File: `videos/heist.mp4` (1080×1920, ~20 s, 30 fps, narrated) | Cover: `posts/c
 
 ## Caption (10–50 characters)
 
-Which one fooled you the longest? 🎬
+Movies lied to you three times 🎬
 
 ## Pinned comment (a fact, no call to comment)
 
