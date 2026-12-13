@@ -1,0 +1,18 @@
+{
+  "duration": 23.13,
+  "voice": "sims/drowning/narracao-fit.wav",
+  "words": "sims/drowning/narracao-fit-words.json",
+  "beats": {
+    "myth": 0.0,
+    "real": 4.19,
+    "cant": 6.25,
+    "body": 10.27,
+    "head": 10.58,
+    "mouth": 11.39,
+    "arms": 12.96,
+    "timer": 14.41,
+    "nearby": 17.01,
+    "ask": 20.27,
+    "end": 23.13
+  }
+}
