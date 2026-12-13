@@ -1,0 +1,17 @@
+{
+ "duration": 12.66,
+ "voice": "sims/train/narracao-fit.wav",
+ "words": "sims/train/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "mile": 2.23,
+  "fields": 3.87,
+  "eighteen": 4.31,
+  "brakes": 5.93,
+  "slide": 7.35,
+  "tracks": 8.74,
+  "cant": 10.05,
+  "you": 10.7,
+  "end": 12.66
+ }
+}
