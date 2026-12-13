@@ -37,3 +37,50 @@ Total for the period: **USD 2.04**. The three 3D cutaways made **USD 1.56 (76%)*
 - **AI tests:** stop the image-pan format. One more Kevin episode only if the squirrel's numbers grow in the next days; otherwise pause.
 - **Target per video:** keep ≥45% watched and reach 5k+ views. Below that, look at where it drops (retention curve) before making the next one.
 - **Ask Muse / the user for:** audience by country and age (last 28 days) and the retention curves of the elevator and the shelter.
+
+## Update: audience and the Muse study (Dec 13)
+
+### Who watched (Insights, "Quem viu seu conteúdo")
+
+- **Countries:** United Kingdom 49.2%, Australia 5.5%, Poland 5.0%, **United States 4.6%**, Netherlands 4.1%, other 31.6%.
+- **Ages:** 35–44 23.2%, 25–34 22.0%, 45–54 17.4%, 55–64 16.1%, 65+ 15.1%, 18–24 small. Mostly men.
+
+Reading:
+- **The audience Facebook found is British, not American.** The American-themed videos (Tornado Alley, US hydrant colours) still worked in the UK. The Muse's "cultural strangeness" point fits: Brits comment on American things that are foreign to them (Wendy and Andrew).
+- **The low pay per view is consistent with a UK/Europe-heavy audience plus short reels.** Getting US viewers is the next lever for money.
+- **Test:** post at 22:00 BRT (20:00 ET, 01:00 UK) for a week and compare the US share with the 13:00–14:00 BRT posts.
+
+### Where the Muse study and our data agree
+
+- **Distribution:** retention drives it; comments extend a post's life.
+- **Comments:** they come from loose ends and strangeness, not from closed facts.
+- **Replies:** reply to everyone and end each reply with a question.
+- **Pinned comment:** pin the source fact.
+- **Execution:** the Zack D. Films model fits. One question per video, quick cuts, and end when the curiosity ends.
+- **Questions:** a question alone doesn't work ("Heroes or criminals?" flopped). It needs a familiar object, a myth and the question together.
+
+### Where the data says otherwise
+
+- **Length:** the Muse says 45–60 s (+19% reach on the panel). Our export says the opposite. The 20–26 s cutaways kept 44–50% and reached 6–7k. The 32–68 s reels kept 12–30% and none passed 1.7k. **Keep 20–30 s.**
+- **Photo posts as cheap tests:** the two photo posts of Dec 12 reached 7 and 14 people. Photos don't get the non-follower test that reels get, so they can't validate a topic. **Drop them.**
+- **Squirrel numbers:** the Muse saw 213 views; the export shows 1,271 a day later. Still far below the series.
+- **Topics with weapons, drugging or explosions (silencers, chloroform, exploding cars, outrunning explosions):** skip them. Violent or weapon topics risk fewer ads on monetised content and don't fit the tone. Prefer everyday objects and safety facts.
+
+### The ending question (new rule)
+
+End with the twist, then **one question that is the subject itself**, spoken and in the caption. Never "comment below", "tell me" or "share". Examples:
+- "Did quicksand scare you as a kid too?"
+- "Would you know what to do for real?" (CPR)
+- "Did you know drowning is silent?"
+
+### Next topics (merged list)
+
+1. Quicksand (you float).
+2. Drowning is silent (a safety fact, very shareable).
+3. Defibrillators don't restart a flatline.
+4. CPR on TV vs real survival.
+5. Freight train needs about a mile to stop.
+6. Air ducts can't hold an adult.
+7. Visible laser beams need dust or smoke.
+8. Bank vault time locks.
+9. Hidden-house cutaways (the shelter's kind): sump pump, manhole and what's under the street.
