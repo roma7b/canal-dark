@@ -1,0 +1,21 @@
+{
+ "duration": 19.74,
+ "voice": "sims/heist/narracao-fit.wav",
+ "words": "sims/heist/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "one": 1.59,
+  "real": 2.65,
+  "cant": 3.95,
+  "two": 5.5,
+  "bank": 7.51,
+  "timelock": 8.17,
+  "even": 9.01,
+  "wont": 10.24,
+  "three": 12.43,
+  "enhance": 13.77,
+  "camera": 14.66,
+  "bigger": 16.67,
+  "end": 19.74
+ }
+}
