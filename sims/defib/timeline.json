@@ -1,0 +1,21 @@
+{
+ "duration": 25.49,
+ "voice": "sims/defib/narracao-fit.wav",
+ "words": "sims/defib/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "movie": 2.38,
+  "clear": 4.07,
+  "shock": 5.04,
+  "cant": 6.78,
+  "fib": 8.78,
+  "called": 11.21,
+  "reset": 13.19,
+  "pacemaker": 15.31,
+  "cpr": 17.1,
+  "aed": 20.38,
+  "check": 21.43,
+  "wont": 22.65,
+  "end": 25.49
+ }
+}

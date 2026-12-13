@@ -51,6 +51,8 @@ export const LOOKS = {
   fo: {coat: '#f4f4f4', dark: '#d2d2d2', hat: 'pilot', hatColor: '#1f2a44', tie: '#1d1b2e', glasses: true},
   // petrov (own profile): Soviet duty officers in the bunker, and Petrov old
   otis: {coat: '#2e3440', dark: '#1f242d', hairStyle: 'short', hair: '#5a4a3a', beard: '#5a4a3a', tie: '#1d1b2e', buttons: '#8a8f9a'},
+  doc: {coat: '#4a9a8a', dark: '#357a6c', hat: 'beanie', hatColor: '#3f8a7a', glasses: true},
+  patient: {coat: '#a9c8e0', dark: '#86a8c4', hairStyle: 'short', hair: '#6b4a32'},
   fire: {coat: '#c9a24a', dark: '#9a7a2a', hat: 'capB', hatColor: '#c0392b', band: '#f2e14a', buttons: '#1d1b2e'},
   petrov: {coat: '#5a6b3a', dark: '#46552c', hat: 'pilot', hatColor: '#4f5f34', band: '#c0392b', tie: '#3a3f2a'},
   petrovOld: {coat: '#6b6f7a', dark: '#50545e', hairStyle: 'short', hair: '#e2ddd4', glasses: true},
