@@ -1,0 +1,19 @@
+{
+ "duration": 25.29,
+ "voice": "sims/winhole/narracao-fit.wav",
+ "words": "sims/winhole/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "name": 2.37,
+  "layers": 5.17,
+  "outer": 6.5,
+  "hole": 9.41,
+  "air": 10.95,
+  "load": 13.09,
+  "backup": 15.63,
+  "fails": 17.55,
+  "moisture": 19.11,
+  "job": 22.34,
+  "end": 25.29
+ }
+}
