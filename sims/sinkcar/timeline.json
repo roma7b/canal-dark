@@ -1,0 +1,24 @@
+{
+ "duration": 24.35,
+ "voice": "sims/sinkcar/narracao-fit.wav",
+ "words": "sims/sinkcar/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "movies": 2.7,
+  "fill": 3.91,
+  "opens": 5.36,
+  "real": 6.35,
+  "float": 9.34,
+  "pressure": 10.93,
+  "exit": 13.48,
+  "window": 14.2,
+  "electric": 14.82,
+  "steps": 17.83,
+  "belt": 18.2,
+  "win": 19.07,
+  "out": 19.71,
+  "kids": 20.6,
+  "kidout": 21.76,
+  "end": 24.35
+ }
+}
