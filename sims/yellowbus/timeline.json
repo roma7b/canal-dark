@@ -1,0 +1,23 @@
+{
+ "duration": 28.29,
+ "voice": "sims/yellowbus/narracao-fit.wav",
+ "words": "sims/yellowbus/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "y1939": 2.41,
+  "states": 5.08,
+  "columbia": 6.13,
+  "prof": 7.76,
+  "fifty": 9.47,
+  "lemon": 10.8,
+  "narrow": 12.75,
+  "picked": 14.32,
+  "called": 15.61,
+  "why": 18.45,
+  "black": 19.44,
+  "dim": 21.17,
+  "late": 22.41,
+  "still": 24.18,
+  "end": 28.29
+ }
+}
