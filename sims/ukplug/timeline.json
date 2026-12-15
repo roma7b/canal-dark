@@ -1,0 +1,21 @@
+{
+ "duration": 27.9,
+ "voice": "sims/ukplug/narracao-fit.wav",
+ "words": "sims/ukplug/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "many": 1.9,
+  "why": 3.36,
+  "ring": 5.31,
+  "loop": 8.23,
+  "amps": 11.18,
+  "thin": 13.98,
+  "fuse": 15.75,
+  "often": 17.97,
+  "wrong": 20.37,
+  "blows": 22.12,
+  "protects": 22.77,
+  "back": 24.5,
+  "end": 27.9
+ }
+}
