@@ -1,0 +1,21 @@
+{
+ "duration": 24.39,
+ "voice": "sims/fourway/narracao-fit.wav",
+ "words": "sims/fourway/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "rule1": 3.88,
+  "rule2": 6.45,
+  "rule3": 11.03,
+  "final": 14.47,
+  "red": 15.18,
+  "blue": 16.09,
+  "tie": 16.79,
+  "order": 20.1,
+  "o_red": 20.76,
+  "o_blue": 21.14,
+  "o_yel": 21.65,
+  "o_green": 22.15,
+  "end": 24.39
+ }
+}
