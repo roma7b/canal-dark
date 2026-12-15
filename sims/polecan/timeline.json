@@ -1,0 +1,23 @@
+{
+ "duration": 30.15,
+ "voice": "sims/polecan/narracao-fit.wav",
+ "words": "sims/polecan/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "lines": 2.8,
+  "thousands": 3.82,
+  "far": 4.99,
+  "inside": 6.7,
+  "many": 9.66,
+  "few": 10.54,
+  "steps": 12.72,
+  "to240": 15.06,
+  "wires": 16.66,
+  "hot": 18.12,
+  "neutral": 19.09,
+  "hotn": 21.51,
+  "hoth": 23.97,
+  "last": 27.06,
+  "end": 30.15
+ }
+}
