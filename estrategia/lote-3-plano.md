@@ -37,6 +37,8 @@ Reserva: tornado (viaduto não é abrigo, NWS).
 
 ## Postagem
 
-- No máximo 2 reels por dia, com 5 h ou mais entre eles.
-- Parar as fotos com texto (7 a 18 views cada).
+- Até 3 reels por dia, espaçados (o objetivo do perfil). Em 13 e 14/12 saíram 4 reels por dia e quase todos chegaram a 5-7 mil views,
+  então o volume sozinho não explica o travamento de 15/12 em diante. A hipótese mais forte é o carro afundando puxando a
+  distribuição; conferir se os novos voltam aos ~5 mil quando ele desacelerar.
+- Fotos com texto: param porque não rendem (7 a 18 views), não porque atrapalhem; não há prova de que atrapalhem.
 - Ordem: alternar água (2, 3) com casa (1, 6) e o resto.
