@@ -1,0 +1,22 @@
+{
+ "duration": 24.3,
+ "voice": "sims/comonox/narracao-fit.wav",
+ "words": "sims/comonox/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "movies": 2.23,
+  "real": 4.45,
+  "sources": 7.6,
+  "furnace": 9.48,
+  "heater": 10.58,
+  "car": 11.3,
+  "flu": 13.18,
+  "asleep": 14.48,
+  "steps": 18.02,
+  "alarm": 18.6,
+  "goes": 20.3,
+  "out": 21.0,
+  "help": 21.69,
+  "end": 24.3
+ }
+}
