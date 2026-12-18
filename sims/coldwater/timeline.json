@@ -1,0 +1,20 @@
+{
+ "duration": 26.5,
+ "voice": "sims/coldwater/narracao-fit.wav",
+ "words": "sims/coldwater/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "movies": 2.09,
+  "real": 5.03,
+  "first": 7.67,
+  "gasp": 9.52,
+  "drown": 11.66,
+  "rule": 14.29,
+  "one": 15.79,
+  "float": 17.76,
+  "noswim": 18.84,
+  "ten": 20.53,
+  "hour": 23.17,
+  "end": 26.5
+ }
+}
