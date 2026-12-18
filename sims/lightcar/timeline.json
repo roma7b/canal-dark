@@ -1,0 +1,20 @@
+{
+ "duration": 26.46,
+ "voice": "sims/lightcar/narracao-fit.wav",
+ "words": "sims/lightcar/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "most": 2.33,
+  "real": 3.96,
+  "runs": 5.5,
+  "only": 9.38,
+  "convertible": 11.9,
+  "miles": 13.66,
+  "steps": 17.04,
+  "indoors": 18.69,
+  "hardtop": 19.61,
+  "touch": 21.34,
+  "wait": 22.79,
+  "end": 26.46
+ }
+}
