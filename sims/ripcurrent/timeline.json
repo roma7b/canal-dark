@@ -1,0 +1,22 @@
+{
+ "duration": 25.43,
+ "voice": "sims/ripcurrent/narracao-fit.wav",
+ "words": "sims/ripcurrent/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "movies": 2.21,
+  "real": 4.83,
+  "gap": 6.8,
+  "rip": 8.12,
+  "under": 9.81,
+  "out": 11.01,
+  "fight": 14.73,
+  "steps": 16.85,
+  "against": 17.35,
+  "parallel": 18.48,
+  "float": 19.85,
+  "wave": 20.69,
+  "angle": 22.21,
+  "end": 25.43
+ }
+}
