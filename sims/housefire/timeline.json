@@ -1,0 +1,22 @@
+{
+ "duration": 25.04,
+ "voice": "sims/housefire/narracao-fit.wav",
+ "words": "sims/housefire/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "movies": 2.1,
+  "walks": 3.31,
+  "real": 6.04,
+  "smoke": 8.34,
+  "kills": 10.76,
+  "eye": 12.73,
+  "floor": 14.54,
+  "two": 16.57,
+  "steps": 18.32,
+  "low": 18.84,
+  "out": 19.54,
+  "close": 20.21,
+  "stay": 21.7,
+  "end": 25.04
+ }
+}
