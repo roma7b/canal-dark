@@ -1,0 +1,20 @@
+{
+ "duration": 24.1,
+ "voice": "sims/quake/narracao-fit.wav",
+ "words": "sims/quake/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "movies": 2.21,
+  "real": 5.16,
+  "falling": 6.64,
+  "move": 7.92,
+  "doorway": 10.12,
+  "steps": 14.09,
+  "drop": 14.66,
+  "cover": 16.08,
+  "hold": 18.5,
+  "stops": 19.6,
+  "final": 21.14,
+  "end": 24.1
+ }
+}
