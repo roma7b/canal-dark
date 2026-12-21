@@ -163,13 +163,14 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     // breath puffs
     let n = 0;
     if (puffOn) {
-      const hx = rz < -0.5 ? x + 1.2 : x + 0.05, hy = rz < -0.5 ? y + 0.1 : y + 1.35;
-      const rate = t < B.one ? 3.2 : 0.9;
+      // two separate little clouds per breath cycle, so it reads as gasping and not as a solid cone
+      const lying = rz < -0.5, hx = lying ? x + 1.25 : x + 0.3, hy = lying ? y + 0.12 : y + 1.08;
+      const rate = t < B.one ? 1.5 : 0.45;
       for (let i = 0; i < NP; i++) {
-        const u = ((t * rate + i / NP) % 1);
-        if (rate < 1 && i % 3) continue;
-        P.set(hx + 0.25 + u * 0.5, hy + u * 0.5, 0.3);
-        M4.compose(P, Q, S1.set(0.6 + u, 0.6 + u, 0.6 + u));
+        const u = (t * rate + (i % 2) / 2) % 1, j = i >> 1, a = j * 2.4;
+        const r = 0.13 * (0.4 + u) * (j ? 1 : 0), k = smooth(u / 0.15) * (1 - smooth((u - 0.55) / 0.45));
+        P.set(hx + u * 0.6 + r * Math.cos(a), hy + u * 0.28 + r * 0.7 * Math.sin(a), 0.3);
+        M4.compose(P, Q, S1.setScalar(Math.max(0.001, k * (0.5 + 0.8 * u) * (j ? 0.8 : 1.15))));
         puffs.setMatrixAt(n++, M4);
       }
     }

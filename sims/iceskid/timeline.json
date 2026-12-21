@@ -1,0 +1,27 @@
+{
+ "duration": 24.96,
+ "voice": "sims/iceskid/narracao-fit.wav",
+ "words": "sims/iceskid/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "instinct": 1.75,
+  "slam": 2.51,
+  "lock": 3.67,
+  "slide": 5.5,
+  "hit": 6.22,
+  "rewind": 6.92,
+  "one": 8.2,
+  "off": 9.2,
+  "two": 10.3,
+  "hands": 12.02,
+  "steer": 13.7,
+  "three": 15.58,
+  "straighten": 17.41,
+  "whips": 18.5,
+  "ten": 20.18,
+  "times": 21.0,
+  "slow": 23.18,
+  "bend": 24.02,
+  "orr": 24.35
+ }
+}
