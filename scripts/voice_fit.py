@@ -48,14 +48,13 @@ def keep(t0, t1):
     parts.append(f"[0:a]{trim},asetpts=PTS-STARTPTS[s{i}]")
     labels.append(f"[s{i}]")
 for t, kind, v in events:
-    if t < pos:
-        continue
-    keep(pos, t)
-    if kind == "pause":
+    if t > pos:
+        keep(pos, t)
+        pos = t
+    if kind == "pause":  # also when the cut falls inside a silence that --maxgap has just shortened
         i = len(parts)
         parts.append(f"anullsrc=r=44100:cl=mono,atrim=duration={v}[z{i}]")
         labels.append(f"[z{i}]")
-        pos = t
     else:
         pos = v
 keep(pos, None)
@@ -69,3 +68,7 @@ def remap(t):
 fit = [{**w, "a": remap(w["a"]), "b": remap(w["b"])} for w in words]
 (d / "narracao-fit-words.json").write_text(json.dumps(fit, ensure_ascii=False, indent=0), encoding="utf-8")
 print(f"{fit[-1]['b']:.2f} s")
+
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(d / "narracao-fit.wav")], check=True, capture_output=True, text=True).stdout)
+if fit[-1]["b"] > dur + 0.12:
+    raise SystemExit(f"word timings end at {fit[-1]['b']:.2f} s but the audio lasts {dur:.2f} s: text and voice are out of sync")

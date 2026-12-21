@@ -55,9 +55,25 @@ Mas afogamento (31%) e incêndio (34%) abrem com perigo e foram mal; porão (50%
 | Quatro carros | ~2 s com tudo parado logo na abertura |
 | Correnteza | A onda gigante parece uma fileira de pedras |
 | Poste | A primeira frase já dá a resposta; não sobra curiosidade |
-| Água fria (não publicado) | A respiração parece um cone branco sólido, inclusive na abertura refeita hoje |
+| Água fria (não publicado) | A respiração parecia um cone branco sólido (corrigido no mesmo dia) |
 
 O carro afundando é o contrário: uma pessoa, um lugar, um problema, e a água subindo o tempo todo.
+
+### Texto fora de sincronia com a voz (achado depois, ao fazer o vídeo do gelo)
+
+O `scripts/voice_fit.py` descartava parte das pausas no áudio, mas contava com elas no tempo do texto. O texto corria à frente da voz,
+e o atraso crescia até o fim do vídeo.
+
+| Vídeo | Adiantamento do texto no fim |
+|---|---|
+| Ônibus | 1,1 s |
+| Quatro carros | 1,0 s |
+| Poste | 0,7 s |
+| Carro, porta de avião, incêndio, afogamento, correnteza, tomada, janela | cerca de 0,2 s |
+| Hidrante, elevador, porão, desfibrilador, trem, dutos, assalto | nenhum |
+
+Os três piores são também os de pior retenção do lote 2 (18%, 32%, 27%), mas há vídeos fracos sem o defeito, então ele não explica tudo.
+Corrigido no script, que agora para se voz e texto não baterem. Raio, terremoto, CO e água fria (0,6 a 0,9 s) foram refeitos antes de publicar.
 
 ## 5. Dinheiro
 
@@ -85,7 +101,7 @@ Na taxa do carro, US$ 100 pedem ~625 mil views, ou 9 vídeos iguais a ele.
 
 1. Parar os lotes de 6. Um vídeo nosso por vez, com revisão do vídeo inteiro antes de entregar.
 2. Ficar no assunto que funcionou: carro e emergência ao volante, em vez de seis assuntos diferentes. Três vídeos: derrapar no gelo, água de enchente na estrada, freio que falha.
-3. Publicar o que está pronto nesta ordem: areia movediça (não aparece em nenhum CSV), raio no carro, terremoto, CO. Água fria só depois de consertar a respiração.
+3. Publicar o que está pronto nesta ordem: areia movediça (não aparece em nenhum CSV), raio no carro, terremoto, CO. Água fria já corrigida.
 4. Final que emenda no começo, para ganhar replay.
 5. Duração de 22 a 30 s. Os de 12 s servem só para testar alcance.
 6. Fotos com texto: não voltar (21 fotos, 6 a 19 views cada, US$ 0).
