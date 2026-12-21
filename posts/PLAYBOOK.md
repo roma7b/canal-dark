@@ -2,6 +2,12 @@
 
 Read this before writing any new own-profile video. It comes from the user's Meta creator-assistant data (8 Dec 2026) plus what we have shipped so far.
 
+**21 Dec 2026, read this first (it overrides the older numbers below):** see `estrategia/analise-completa-2026-12-21.md`.
+- Length 22–30 s, not 45–55 s. The 32–68 s reels kept 12–30% and none passed 1.7k views.
+- The audience is about half UK and under 5% US (13 Dec). Prefer topics that work in any country.
+- One video at a time, not batches of six. Watch the full sheet for cropped figures, empty screens and overlapping text.
+- CSV times are Pacific: Brasília = CSV + 5 h. "% watched" is per viewer and includes replays.
+
 **9 Dec 2026:** the profile is moving to a new strategy (short AI, 3D and humor formats for the US). See `estrategia/missao-1-relatorio.md`. The rules below still apply to any history video, except the corrected rule 3.
 
 ## What the numbers say
