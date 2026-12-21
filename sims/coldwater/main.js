@@ -73,7 +73,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   const set = (s) => { const k = JSON.stringify(s); if (k !== last) { last = k; ch.draw(s); } };
 
   const CAM = (t) => {
-    if (t < B.real) { const k = smooth(t / B.real); return [0, lerp(1.4, 0.9, k), lerp(8.4, 6.6, k), 0, lerp(0.6, 0.2, k), -0.5, 52]; }
+    if (t < B.real) { const k = smooth(t / B.real); return [0, lerp(0.75, 0.9, k), lerp(5.4, 6.6, k), 0, lerp(0.05, 0.2, k), -0.5, 52]; }
     if (t < B.gasp) return [0.2, 0.6, 7.2, 0.2, 0.0, -0.5, 52];
     if (t < B.rule) { const k = sm(t, B.gasp, 0.8); return [lerp(0.2, 0.3, k), lerp(0.6, 0.45, k), lerp(7.2, 4.6, k), 0.2, lerp(0, 0.05, k), -0.5, 52]; }
     if (t < B.ten) return [0.3, 0.7, 5.6, 0.2, 0.0, -0.5, 52];
@@ -130,10 +130,10 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     let x = 0, y = -1.2, rz = 0, s;
     let puffOn = false;
     if (myth) {
-      const fall = sm(t, 0.9, 0.5);
-      x = lerp(-1.8, 0, sm(t, 0.0, 0.9));
-      y = lerp(ICE_T, -1.25, fall);
-      s = {expr: t < 0.9 ? 'neutral' : 'shock', armL: [150, 170], armR: [150, 170]};
+      // already through the ice on frame 0 (the cover): flailing, gasping
+      y = -1.2 + 0.06 * Math.sin(t * 7);
+      s = {expr: 'shock', armL: [150 + 20 * Math.sin(t * 13), 170], armR: [150 - 20 * Math.sin(t * 13), 170]};
+      puffOn = t < B.movies + 1.2;
       if (t > B.movies + 1.3) s = {expr: 'closed', armL: [150, 170], armR: [150, 170]};
     } else if (t < B.one) {
       y = -1.18 + 0.05 * Math.sin(t * 4) - (t > B.drown && t < B.drown + 0.9 ? 0.18 * Math.sin((t - B.drown) / 0.9 * Math.PI) : 0);

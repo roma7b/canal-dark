@@ -168,7 +168,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
 
     green.visible = myth;
     green.children.forEach((m, i) => {
-      const u = m.userData, g = sm(t, 0.4, 1.8);
+      const u = m.userData, g = lerp(0.8, 1, sm(t, 0, 1.8)); // already filling the room on frame 0 (the cover)
       m.position.set(u.x + 0.2 * Math.sin(t + i), u.y * g + 0.1 * Math.sin(t * 1.3 + i), u.z);
       m.scale.setScalar(Math.max(0.001, g));
     });

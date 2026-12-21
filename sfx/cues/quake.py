@@ -29,11 +29,13 @@ def score(mix, tl):
     # rumble: low whooshes, louder in the real part
     t = 0.0
     while t < b["stops"] + 0.4:
-        g = 0.05 if t < b["real"] else 0.12
+        g = 0.1 if t < b["real"] else 0.12
         put(t, whoosh(0.9, 40, 160, peak=0.5, q=0.6), g, rnd.uniform(-0.3, 0.3))
         t += 0.45
     # rattle
-    t = b["real"]
+    for i in range(9):  # the movie part opens with books already falling
+        put(max(0.05, -0.25 + 0.09 * i + 0.5), impact(0.25), 0.06, rnd.uniform(-0.5, 0.2))
+    t = 0.0
     while t < b["stops"]:
         put(t, click(900 + rnd.random() * 1800, dur=0.02), 0.04, rnd.uniform(-0.7, 0.7))
         t += rnd.uniform(0.05, 0.15)

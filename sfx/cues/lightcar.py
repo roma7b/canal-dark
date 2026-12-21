@@ -36,7 +36,7 @@ def score(mix, tl):
     while t < dur - 0.3:
         put(t, whoosh(0.9, 2500, 6000, peak=0.5, q=0.4), 0.03, rnd.uniform(-0.6, 0.6))
         t += 0.45
-    for t0, g in ((0.55, 0.16), (2.5, 0.14), (b["runs"], 0.2), (b["miles"] + 0.5, 0.08)):
+    for t0, g in ((0.0, 0.16), (2.5, 0.14), (b["runs"], 0.2), (b["miles"] + 0.5, 0.08)):
         thunder(put, t0, g, rnd)
     t = b["runs"] + 0.1
     while t < b["only"] - 0.2:

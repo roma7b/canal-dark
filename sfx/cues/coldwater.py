@@ -30,11 +30,13 @@ def score(mix, tl):
     while t < dur - 0.3:
         put(t, whoosh(1.4, 400, 1400, peak=0.5, q=0.5), 0.025, rnd.uniform(-0.6, 0.6))
         t += 1.1
-    for t0 in (0.1, 0.45, 0.8):
-        put(t0, click(400, dur=0.05), 0.06)
-    put(0.88, click(2400, dur=0.04), 0.14)
-    put(0.95, impact(0.6), 0.14)
-    put(1.0, whoosh(0.7, 300, 2400, peak=0.2), 0.12)
+    # opens already in the water: splash, then fast gasps until he freezes
+    put(0.0, impact(0.6), 0.12)
+    put(0.0, whoosh(0.7, 300, 2400, peak=0.1), 0.1)
+    t = 0.35
+    while t < b["movies"] + 1.1:
+        put(t, whoosh(0.22, 900, 2600, peak=0.2, q=0.6), 0.06)
+        t += 0.31
     put(b["movies"] + 1.2, chime([1318.5, 1760.0, 2093.0], dur=1.2, tau=0.4), 0.06)
     for k in ("real", "first", "rule", "one", "ten", "hour"):
         put(b[k] - 0.02, pop(500, 800), 0.07)

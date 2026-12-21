@@ -16,7 +16,8 @@ const inOut = (t, a, b, f = 0.2) => smooth((t - a) / f) * (1 - smooth((t - b) / 
 const pop = (t, a, d = 0.3) => easeOutBack(clamp01((t - a) / d));
 const sm = (t, a, d) => smooth((t - a) / d);
 const H = 2.7, TX = 0.55, TOP = 0.78, DOORX = 1.85;
-const amp = (t) => (t < B.real ? 0.025 : 0.085 * sm(t, B.real, 0.8)) * (1 - sm(t, B.stops, 0.7));
+// shaking hard from frame 0 (the cover), in the movie part too
+const amp = (t) => 0.085 * (1 - sm(t, B.stops, 0.7));
 const shakeX = (t) => amp(t) * (Math.sin(t * 37) + 0.6 * Math.sin(t * 23 + 1));
 const shakeY = (t) => amp(t) * 0.6 * Math.sin(t * 29 + 2);
 const fall = (t, t0, y0, y1) => (t < t0 ? y0 : Math.max(y1, y0 - 4.9 * (t - t0) ** 2));
@@ -142,16 +143,16 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
 
     // things fall (only for real)
     books.forEach((m) => {
-      const u = m.userData, ft = myth ? 1e9 : u.t0;
+      const u = m.userData, ft = myth ? -0.25 + 0.09 * books.indexOf(m) : u.t0;
       const y = fall(t, ft, u.y0, 0.06), k = clamp01((t - ft) / 0.5);
       m.position.set(lerp(u.x0, u.xf, k), y, -1.25 + 0.6 * k);
       m.rotation.set(0, 0, y > 0.07 ? u.spin * k : Math.PI / 2 * Math.sign(u.spin));
     });
     const fy = fall(t, myth ? 1e9 : B.falling + 0.35, 1.9, 0.27);
     frame.position.set(0.0, fy, -1.5 + (fy < 1.9 ? 0.4 : 0));
-    frame.rotation.set(fy < 1.9 ? -1.2 * clamp01((1.9 - fy) / 1.6) : 0, 0, 0.1 * Math.sin(t * 9) * (fy >= 1.9 ? amp(t) * 10 : 0));
+    frame.rotation.set(fy < 1.9 ? -1.2 * clamp01((1.9 - fy) / 1.6) : 0, 0, 0.12 * Math.sin(t * 9 + 1.1) * (fy >= 1.9 ? amp(t) * 10 : 0));
     // lamp swings, then drops onto the table during "hold on"
-    const swing = (amp(t) / 0.085) * 0.45 * Math.sin(t * 3.4);
+    const swing = (amp(t) / 0.085) * 0.45 * Math.sin(t * 3.4 + 1.3);
     const drop = !myth && t >= B.hold + 0.3;
     if (!drop) { lamp.position.set(TX, H, -0.45); lamp.rotation.set(0, 0, swing); cord.visible = true; }
     else {
@@ -161,13 +162,13 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
       cord.visible = false;
     }
     // door swings in the doorway
-    door.rotation.y = myth ? 0.35 : (t > B.real ? (0.6 + 0.55 * Math.sin(t * 4.3)) * (amp(t) / 0.085) : 0);
+    door.rotation.y = (0.6 + 0.55 * Math.sin(t * 4.3)) * (amp(t) / 0.085);
 
     // him
     let x, y = 0, z = -0.2, rz = 0, s;
     if (myth) {
       x = DOORX; z = -1.45;
-      s = {expr: 'smug', armL: [150, 165], armR: [150, 165], lookX: 0.3};
+      s = t < B.movies ? {expr: 'shock', armL: [150, 165], armR: [150, 165], lookX: -0.3, sweat: true} : {expr: 'smug', armL: [150, 165], armR: [150, 165], lookX: 0.3};
     } else if (t < B.drop) {
       const walk = sm(t, B.move, 2.0);
       x = lerp(-0.4, 1.0, walk);

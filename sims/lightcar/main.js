@@ -18,8 +18,10 @@ const pop = (t, a, d = 0.3) => easeOutBack(clamp01((t - a) / d));
 const sm = (t, a, d) => smooth((t - a) / d);
 const ZB = 20, ZC = 50;
 // strikes: [time, x0, y0, x1, y1, seed]
-const STRIKES = [[0.55, -0.6, 11, 0.0, 1.6, 1], [2.5, 0.8, 11, 0.1, 1.6, 2], [B.runs, 0.4, 11, 0.0, 1.6, 3], [B.miles + 0.5, ZC - 4.5, 7.5, ZC + 3.4, 0, 4]];
+const STRIKES = [[0, -0.6, 11, 0.0, 1.6, 1], [2.5, 0.8, 11, 0.1, 1.6, 2], [B.runs, 0.4, 11, 0.0, 1.6, 3], [B.miles + 0.5, ZC - 4.5, 7.5, ZC + 3.4, 0, 4]];
 const STRIKE_LEN = 0.35;
+// the opening strike is already hitting the roof on frame 0 (the cover) and lasts longer
+const slen = (t0) => (t0 === 0 ? 0.75 : STRIKE_LEN);
 
 runSim(DEFAULTS, async ({canvas, cfg}) => {
   await document.fonts.load('900 40px "Inter"').catch(() => {});
@@ -201,9 +203,9 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     const myth = t < B.real;
 
     // which strike is lit
-    const st = STRIKES.find(([t0]) => t >= t0 && t < t0 + STRIKE_LEN);
+    const st = STRIKES.find(([t0]) => t >= t0 && t < t0 + slen(t0));
     let flash = 0;
-    STRIKES.forEach(([t0]) => { if (t >= t0) flash = Math.max(flash, Math.exp(-(t - t0) / 0.12)); });
+    STRIKES.forEach(([t0]) => { if (t >= t0) flash = Math.max(flash, (t0 === 0 ? 0.45 : 1) * Math.exp(-(t - t0) / (t0 === 0 ? 0.4 : 0.12))); });
     segs.forEach((m, i) => {
       m.visible = !!st && Math.floor((t - (st ? st[0] : 0)) * 20) % 3 !== 1;
       if (!st) return;
@@ -246,7 +248,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     rain.count = n;
     rain.instanceMatrix.needsUpdate = true;
 
-    driver.set({expr: t >= B.runs && t < B.runs + 1.2 ? 'shock' : myth ? 'smug' : t >= B.touch ? 'neutral' : 'grin', armL: t >= B.touch ? [30, 60] : [100, 115], armR: t >= B.touch ? [30, 60] : [100, 115], lookX: 0.4});
+    driver.set({expr: t < 0.9 || (t >= B.runs && t < B.runs + 1.2) ? 'shock' : myth ? 'smug' : t >= B.touch ? 'neutral' : 'grin', armL: t >= B.touch ? [30, 60] : [100, 115], armR: t >= B.touch ? [30, 60] : [100, 115], lookX: 0.4});
     convDriver.set({expr: 'worried', armL: [100, 115], armR: [100, 115], lookX: 0.4, sweat: true});
 
     renderer.render(scene, camera);

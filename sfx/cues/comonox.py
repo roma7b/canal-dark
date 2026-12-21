@@ -27,7 +27,7 @@ def score(mix, tl):
     vol = envelope([(0, 0.7), (b["real"], 0.5), (b["flu"], 0.8), (b["goes"], 0.9), (dur - 0.3, 0.8), (dur, 0)])
     mix.put_stereo(0, *pad(dur, [(0, DM), (b["real"], AM), (b["out"], C)], volume=vol, detune=0.4, tremolo=0.2), gain=0.035)
     put(0.0, impact(0.6), 0.1)
-    t = 0.3
+    t = 0.0
     while t < b["real"] - 0.2:
         put(t, whoosh(0.8, 3000, 7000, peak=0.5, q=0.5), 0.06, rnd.uniform(-0.4, 0.4))
         t += 0.4
