@@ -76,8 +76,18 @@ parecido, que varia de cena para cena.
 4. **Juntar as duas frentes** em vez de dividir por IA: a situação do dia a dia (ideia do ChatGPT) com a explicação útil. O "cair dormindo" já é isso.
 5. **Custo de oportunidade:** o Fernando fez 520 mil views em 6 dias. Se monetiza, merece comparação séria com este perfil antes de investir numa biblioteca aqui.
 
-## O que falta saber
+## Atualização (mesmo dia): respostas do Gabriel
 
-- Seguidores ganhos com o carro afundando (é a linha de base de toda a hipótese).
-- Como o ChatGPT produz: código ou gerador de imagem/vídeo.
-- Se o Fernando Castro monetiza, e se houve anúncio pago.
+- **Carro afundando:** 30 a 40 seguidores, o melhor do perfil. São ~0,5 por mil views (68,5 mil).
+- **Fefe Castro:** página criada do zero, em português, com bio e rótulo dizendo que é personagem de IA. 21 mil seguidores. Não monetiza. Dois vídeos (278 mil e
+  263 mil) fazem ~76% das views visíveis nos prints. Taxa de ~27 seguidores por mil views, cerca de 50 vezes a do carro.
+- **ChatGPT produz por código.** Um SVG com peças e um JSON de poses dá exatamente o mesmo personagem nos dois lados.
+
+### O que muda na recomendação
+
+1. **Ele fala em primeira pessoa.** O Fernando converte porque é alguém olhando para a câmera e conversando, não só um rosto repetido. O personagem deixa de ser apenas
+   a cobaia e passa a contar o que aconteceu com ele. Nicho, idioma e público são outros, então a taxa não vai se repetir; o mecanismo é o que se testa.
+2. **Personagem e parte 2 do carro no mesmo vídeo.** Só um vídeo com alcance mede seguidores, e o carro é o único assunto que teve alcance e tem linha de base (0,5 por mil).
+   Meta: 1,5 por mil ou mais, com pelo menos 5 mil views.
+3. **Pedir a monetização do Fefe.** Na taxa do irmão (US$ 0,41 por mil), as ~714 mil views visíveis dariam perto de US$ 295; o perfil fez US$ 15,40 em 28 dias.
+   É conta de ordem de grandeza: a taxa de outra página não é garantia.
