@@ -1,4 +1,4 @@
-// Gabriel MP • v2 — units in local space; facial origin between the eyes.
+// Gabriel MP • v2.1 — units in local space; facial origin between the eyes.
 // Returns SVG strings. No DOM, network or dependencies required.
 const Gabriel = (() => {
 const ink='#241a2c',skin='#ffbb89',shade='#df7659',light='#ffd5a2',hair='#39232a',shine='#72413a',milk='#fff9e9',teal='#126267',orange='#ff892d',gold='#ffcf54';
@@ -91,15 +91,74 @@ function glasses(y,type){
  (y<.94?g(tr(b,-7,0,-1+.62*y,1),frame)+line('M'+(a+27*(1-.2*y))+' -21 L'+(b-27*(1-.62*y))+' -21',7,ink):'')+
  g(tr(a,-7,0,1-.2*y,1),frame)
 }
+// V2.1: a third view of the head. The near ear travels across the contour;
+// waves occlude the jaw and the visible cheek narrows as he turns away.
+function rearHead(o,ear,face){
+ const r=o.rearHead, sweep=r, edge=mix(-40,97,sweep)+18*sin(PI*r)
+ const hairBack=rearWaves()
+ const featureSize=1-sm(r/.76)
+ const jawScale=1-.57*sm(r/.95)
+ const jaw=g(tr(91*(1-jawScale),-9*sm(r/.87),0,jawScale,1-.28*sm(r/.83)),
+ p('M-94 -25 C-95 -103 99 -109 94 -28 L95 37 C100 74 90 110 44 110 C-20 110 -82 78 -88 43Z',skin,5)+
+ p('M-82 29 Q-53 66 -23 82 Q31 119 81 76 Q76 111 44 106 Q-64 95 -82 29','#e98964'))
+ const z0=locks(o)
+ const col=o.id+'nape'
+ const nearEar=g(tr(edge,5*sin(r*PI),0,1.15-.15*r,1),
+ p('M8 7 C-17 -20 -32 14 -12 34 Q2 49 13 37',skin,4.5)+line('M2 27 Q-10 23 -8 14 Q-5 9 2 17',4,shade))
+ const oldLocks=g(tr(-35+120*sweep,-35,0,1.1,.86),p('M-23 -67 Q-63 8 -17 87 Q2 97 21 46 L23 -3 Q53 -9 49 -58Z',hair)+line('M-28 39 Q-45 -1 -14 -14',4,ink))
+ const hairline='M-130 -170 H'+(edge+78)+' L'+(edge+54)+' -77 Q'+(edge+13)+' -55 '+(edge+11)+' -14 Q'+(edge+9)+' 55 '+(edge-14)+' 75 L'+(edge-19)+' 121 H-130Z'
+ const mask='<defs><clipPath id="'+col+'">'+p(hairline,'white')+'</clipPath></defs>'
+ const covered='<g clip-path="url(#'+col+')">'+hairBack+'</g>'
+ const k=featureSize,compressed=g(tr(90*(1-k),o.pitch||0,0,Math.max(.001,k),1),face+glasses(1,o.glasses),'features')
+ const visible=(a,z)=>a<=0?'':a>=1?z:'<g opacity="'+a+'">'+z+'</g>'
+ return z0+mask+visible(sm((r-.47)/.12),g(tr(42*(1-sm((r-.48)/.49)),0,0,-1,1),ear))+visible(sm((r-.92)/.08),ear)+
+ visible(1-sm((r-.66)/.15),jaw)+visible(1-sm((r-.12)/.23),oldLocks)+
+ visible(sm(r/.3),p('M-80 -122 L84 -112 L90 -59 Q36 -69 -61 -45Z',hair))+
+ visible(sm(r/.19),covered)+visible(sm((r-.13)/.16)*(1-sm((r-.72)/.21)),
+ line('M'+(edge+44)+' -70 Q'+(edge+17)+' -50 '+(edge+13)+' -13',4,ink))+visible(1-sm((r-.32)/.12),compressed)+
+ visible(sm((r-.28)/.14)*(1-sm((r-.52)/.14)),
+ g(tr(edge+12,-5,0,1-sm((r-.51)/.16)*.9,1),p('M-3 -22 Q7 -49 35 -53 Q13 -47 18 -20 L9 18 L-2 13Z',hair,3)+line('M7 -22 L10 -31',3,shine)))+
+ visible(sm((r-.29)/.16)*(1-sm((r-.53)/.12)),
+ g(tr(95,25,0,1-sm((r-.5)/.16)*.94,1),p('M-5 -22 Q7 -11 10 -6 Q10 1 -4 3',skin,3.4)+p('M-11 6 Q-5 1 2 9 Q7 16 16 14 Q11 29 -5 24 Q-10 20 -11 6Z',hair,3.7)+line('M-5 10 l7 7',2,shine)))+
+ visible(sm((r-.78)/.18),hairBack)+visible(1-sm((r-.90)/.10),nearEar)+
+ g(tr(14*(1-r),-3*(1-r),0,.925+.075*r,1),gloss(o))
+}
+// Shared grip origin (0,0). Direction of the tapered head is +X.
+function hammer(){
+ return g('',
+ p('M-11 38 L-11 -91 L11 -91 L11 38 Q2 47 -11 38Z','#ef4434',4)+
+ p('M-12 -40 H12 L14 21 H-14Z','#324154',4)+
+ line('M-7 -30 H8 M-7 -24 H8 M-7 27 H7',3,'#9fb7c4')+
+ p('M-23 -98 L-45 -93 V-75 L-23 -72Z','#9bb5c4',4)+
+ p('M24 -96 L56 -85 L24 -74Z','#daeced',4)+
+ p('M-31 -104 H31 L36 -97 V-74 L31 -66 H-31 Q-37 -66 -37 -73 V-97 Q-37 -104 -31 -104Z','#fa4536',5)+
+ line('M-27 -96 H23',5,'#ff9e69')+line('M-29 -74 H28',5,'#bd2d36')+
+ e(0,-85,7,7,'#ffcc62',3)+p('M-11 35 L-16 47 L12 43 L12 31 L2 35 L-2 39Z','#f44d38',3),'hammer')
+}
+function palm(){
+ return g('',p('M-15 -12 Q-24 -7 -24 10 L-28 31 Q-29 39 -23 40 Q-18 41 -16 34 L-13 22 L-12 43 Q-11 50 -5 49 Q1 49 1 42 L2 23 L7 46 Q9 53 15 51 Q21 50 19 41 L14 20 L23 35 Q27 41 32 37 Q37 34 32 26 L20 4 L29 8 Q38 10 39 4 Q40 -1 32 -5 L18 -13 Q13 -16 8 -15Z',skin,4.3)+
+ p('M-19 5 Q-7 15 4 7 Q10 4 19 7 L14 0 Q12 -9 27 -4 L16 -11 Q8 -16 -12 -10Z','#e88c66')+
+ line('M21 5 Q10 5 10 13 M-9 16 Q-4 12 2 13',2.5,'#b35b47'),'open')
+}
+// Defaults only. Callers can override any field, including pose and time.
+function gesture(name,t=0){
+ const wave=sin(t*PI*3.4)
+ switch(name){
+ case 'wave':return {pose:'smile',right:[44+3*wave,112+17*wave,'open'],tilt:-6+wave*2}
+ case 'shrug':return {pose:'doubt',left:[37,86,'open'],right:[35,84,'open'],bob:-6}
+ case 'startle':return {pose:'panic',left:[79,59,'open'],right:[75,61,'open'],bob:4}
+ case 'hammer':return {pose:'cool',target:[-189,108],hold:'hammer',propAngle:-14}
+ case 'peace':return {pose:'cool',right:[32,117,'peace']}
+ default:return {}
+ }
+}
+
 function head(o){
  const y=o.yaw,id=o.id+'Eye',c=109+o.jaw*.17,back=o.back
  const ear=p('M84 9 C99 -15 126 4 113 31 Q104 48 84 41Z',skin,4.5)+line('M96 29 Q109 25 104 15 Q100 10 95 18',4,shade)
  let z=locks(o);
- if(back){
- z+=both(()=>ear)+p('M-92 -39 Q-100 58 -63 69 L-53 65 Q-30 95 0 80 Q37 96 56 64 Q81 71 92 28 L98 -55Z',hair,5)+
- p('M-98 -62 H96 L83 -18 Q78 48 50 43 Q16 78 -18 59 Q-67 71 -83 29Z','#42272d')+
- line('M-68 -50 Q-71 -19 -54 -12 Q-30 1 -37 26 M-9 -65 Q-20 -35 9 -13 Q30 9 19 33 M71 -51 C32 -41 78 -10 50 12 Q26 27 42 49',4,ink)+p('M-8 -25 Q35 -18 27 16 Q17 -6 -8 -25 M-62 -12 Q-28 -8 -33 16 Q-44 -3 -62 -12',shine)+
- gloss(o)
+ if(o.rearHead===1){
+ z+=both(()=>ear)+rearWaves()+gloss(o)
  }else{
  const d='M-94 -25 C-95 -103 99 -109 94 -28 L'+(89+6*y)+' 37 C'+(88+12*y)+' 74 '+(48+42*y)+' '+c+' '+(5+39*y)+' '+c+' C'+(-38+18*y)+' '+c+' -82 78 -88 43Z'
  z+=(y<.53?g(tr(-y*45,0,0,1-y,1),ear):'')+
@@ -112,11 +171,15 @@ function head(o){
  g(tr(y*83,0,0,1-.32*y,1),mouth(o))+
  g(tr(y*83,0),p('M-6 -3 Q'+(7+13*y)+' 5 '+(14+19*y)+' 14 Q'+(23+17*y)+' 29 5 28 Q-21 29 -14 16', '#ff996d')+
  line('M-13 15 Q-21 28 5 28 Q'+(22+20*y)+' 28 '+(14+19*y)+' 14 L'+(10-8*y)+' '+(10-21*y),3.5,y>.5?ink:'#b95343')+e(3+19*y,17,6,3,light))
- z+=g(tr(0,o.pitch||0),face+glasses(y,o.glasses),'features')+
+ if(o.rearHead>0)z=rearHead(o,ear,face)
+ else z+=g(tr(0,o.pitch||0),face+glasses(y,o.glasses),'features')+
  g(tr(14*y,-3*y,0,1-.075*y,1),gloss(o))
  }
  return g(tr(o.dx||0,o.dy||0,o.tilt,1-(o.stretch||0)*.45,1+(o.stretch||0)),z,'head')
 }
+function rearWaves(){return p('M-92 -39 Q-100 58 -63 69 L-53 65 Q-30 95 0 80 Q37 96 56 64 Q81 71 92 28 L98 -55Z',hair,5)+
+ p('M-98 -62 H96 L83 -18 Q78 48 50 43 Q16 78 -18 59 Q-67 71 -83 29Z','#42272d')+
+ line('M-68 -50 Q-71 -19 -54 -12 Q-30 1 -37 26 M-9 -65 Q-20 -35 9 -13 Q30 9 19 33 M71 -51 C32 -41 78 -10 50 12 Q26 27 42 49',4,ink)+p('M-8 -25 Q35 -18 27 16 Q17 -6 -8 -25 M-62 -12 Q-28 -8 -33 16 Q-44 -3 -62 -12',shine)}
 const outfits={
  jacket:{top:orange,shadow:'#d75324',cuff:teal,trim:'#ffbc51',pants:'#39496c',dark:'#262b49',hem:'#7081a3'},
  pajamas:{top:'#9856b7',shadow:'#65378b',cuff:'#f3c169',trim:'#e6acf4',pants:'#74419a',dark:'#492a69',hem:'#f2bb69'},
@@ -134,6 +197,18 @@ function torso(o){
  pj?line('M0 135 V252',4,ink)+both(()=>p('M25 96 L56 107 L30 156 L0 124Z','#be7dd5',4)+spark(42,188,.72)+spark(61,139,.44)+spark(29,229,.44))+[161,197,232].map(Y=>e(0,Y,5,5,milk,2)).join(''):
  p('M-39 98 Q0 178 39 98 L24 95 Q0 137 -24 95Z',f.trim,4)+spark(44,163,1.3)
  const shift=y*53,scale=1-.68*y
+ if(o.rear>0&&o.rear<1){
+  const r=o.rear, seam=-73*(1-r)**2
+  const backDetail=line('M-74 147 Q0 159 74 147 M'+seam+' 155 V247',3,f.shadow)+
+    g(tr(seam*.7,0,0,.44+.56*r,1),p('M-41 98 Q-50 131 -42 134 Q2 145 41 134 Q48 130 40 98Z',f.trim,4))
+  const sliver=sm(1-r*3.15)
+  const fade=(a,z)=>a===0?'':'<g opacity="'+a+'">'+z+'</g>'
+  const sideDesign=pj?spark(50,204,.66)+spark(39,153,.46)+spark(65,177,.37)+spark(50,230,.44)+line('M74 131 V242',3,ink):
+   g(tr(53,0,0,.32,1),detail)+spark(16,155,.8)
+  return g(tr(0,0,0,1-.26*y,1),front+
+    fade(sliver,g(tr(82*(1-sliver),0,0,sliver,1),sideDesign))+
+    fade(sm(r*3),backDetail)+p('M-24 67 L25 67 L26 110 Q0 136 -24 110Z',shade,4),'torso')
+ }
  return g(tr(0,0,0,1-.26*y,1),front+g(tr(shift,0,0,scale,1),(pj&&y>.67?'':detail))+
  (pj&&y>.67? (spark(50,204,.66)+spark(39,153,.46)+spark(65,177,.37)+spark(50,230,.44)+line('M74 131 V242',3,ink)):'')+
  p('M-24 67 L25 67 L26 110 Q0 136 -24 110Z',shade,4)+
@@ -158,17 +233,26 @@ function limb(A,K,B,w,v,u,c,edge,far){
  bone(K,B,line('M'+(-u*.33)+' 0 v'+length(K,B),u*.22,edge)+p('M'+(-u*.4)+' 0 l'+u*.56+' 5 l'+(-u*.55)+' 6Z',edge))+
  (far?line(d,u-2,'#25172e24'):'')
 }
-function shoe(o,x,y,deg,far){
+function shoe(o,x,y,deg,far,rear=0){
  const pj=o.outfit==='pajamas',f=o.f
+ if(rear>0&&rear<1){
+   const u=sm(rear),a=-32-32*u,b=64-32*u,c=1-2*u
+   const detail=pj?spark(31*c,13,.55):line('M'+(22*c)+' 3 l-6 7 M'+(34*c)+' 7 l-6 7',3)
+   const heel=p('M-28 1 Q-17 13 6 10 L-2 24 L-31 24Z',pj?'#ed8b40':'#9955aa')
+   return g(tr(x,y,deg,1-.23*sin(PI*u),1),
+   p('M-25 -7 H25 Q'+(b-19)+' 6 '+(b-10)+' 9 Q'+(b+2)+' 12 '+b+' 34 H'+a+' Q'+(a-3)+' 11 -25 -7Z',pj?'#ffc76c':milk,5)+
+   g(tr(0,0,0,c||.001,1),heel)+
+   p('M'+a+' 25 H'+b+' V36 Q0 39 '+a+' 36Z',pj?'#bf6446':gold,4)+detail,'foot')
+ }
  return g(tr(x,y,deg),p('M-28 -7 L19 -7 Q34 7 49 7 Q68 10 64 34 L-32 34 Q-38 13 -28 -7Z',pj?'#ffc76c':milk,5)+
  p('M-28 1 Q-17 13 6 10 L-2 24 L-31 24Z',pj?'#ed8b40':'#9955aa')+
  p('M-32 25 L64 25 L64 36 Q24 39 -32 36Z',pj?'#bf6446':gold,4)+
  (pj?spark(31,13,.55):line('M22 3 l-6 7 M34 7 l-6 7',3)),'foot')
 }
-function leg(o,A,B,K,footAngle=0,far=false){
+function leg(o,A,B,K,footAngle=0,far=false,rear=0){
  const f=o.f,c=far?f.dark:f.pants
  return g('',limb(A,K,B,54,50,43,c,far?'#211f3b':f.dark,far)+
- shoe(o,...B,footAngle,far)+bone(K,B,g(tr(0,length(K,B)-12),p('M-25 -11 H25 V8 Q0 13 -25 8Z',f.hem,4)+(o.outfit==='pajamas'?spark(7,-46,.52):''))),'leg')
+ shoe(o,...B,footAngle,far,rear)+bone(K,B,g(tr(0,length(K,B)-12),p('M-25 -11 H25 V8 Q0 13 -25 8Z',f.hem,4)+(o.outfit==='pajamas'?spark(7,-46,.52):''))),'leg')
 }
 function mug(t=0,hot=true){
  let steam=''
@@ -185,9 +269,11 @@ function phone(){
  p('M-12 -58 H8 V-38 H-12Z',ink)+e(-5,-52,4,4,'#85bfc4')+e(3,-44,4,4,'#a2dcd1')+spark(9,-14,.56),'phone')
 }
 function hand(type,o){
+ if(type==='open')return palm()
  const fist=p('M-19 -13 Q-30 -1 -20 15 Q-14 24 2 23 Q22 23 21 4 L17 -13Z',skin,4)+line('M-18 17 L-13 6 Q-8 3 -8 13 L-8 18 M3 21 L3 14 M12 20 L12 13',2.8)
  if(type==='point')return p('M-16 -9 Q-30 14 -14 20 L-11 47 Q-4 54 2 47 L3 24 Q29 21 23 1 Q18 -9 13 -10Z',skin,4)+line('M1 23 L1 11 M11 19 L11 11 M-13 17 Q-4 20 -7 6',3)
  if(type==='peace')return p('M-17 -10 Q-30 8 -18 19 L-25 41 Q-27 51 -20 52 Q-15 53 -13 47 L-2 25 L5 48 Q7 55 14 53 Q19 51 17 44 L13 22 Q29 18 22 1 Q20 -8 14 -9Z',skin,4)+line('M-14 17 Q-10 23 2 13 Q6 8 -3 8 L-10 10 M6 21 L5 13 M14 19 L13 12',3)
+ if(type==='hammer')return hammer()+p('M-19 -12 Q-18 -21 -3 -19 L10 -17 Q22 -16 19 -6 Q25 0 19 6 Q22 15 9 18 L-10 18 Q-24 15 -21 3Z',skin,4)+line('M18 -6 L1 -7 M18 5 H4 M-18 -9 Q-12 -13 0 -3 Q4 4 -5 6 L-12 5',3)
  if(type==='mug'||type==='phone')return (type==='mug'?mug(o.time):phone())+
  p('M-19 -11 Q-13 -26 6 -21 Q16 -19 10 -10 L5 -8 Q25 -9 19 5 Q24 17 10 20 Q-11 27 -23 14Z',skin,4)+line('M5 -8 L-3 -6 M19 4 L6 6 M16 14 L5 15',3)
  return fist
@@ -197,7 +283,7 @@ function arm(o,A,W,K,gesture='fist',far=false,rotation=0){
  return g('',limb(A,K,W,41,40,34,tee?skin:f.top,tee?shade:f.shadow,far)+
  (tee?bone(A,K,p('M-24 55 L-24 3 Q-23 -24 1 -24 Q24 -21 25 3 L26 55Z',f.top,4)+line('M-21 47 H23',5,f.trim)):
  bone(K,W,g(tr(0,length(K,W)-16),p('M-20 -12 H20 V8 Q0 12 -20 8Z',f.cuff,4))))+
- g(tr(...W,gesture==='mug'||gesture==='phone'?rotation:ang),hand(gesture,o)),'arm')
+ g(gesture==='open'?tr(...W,ang,o.handSide,1):tr(...W,gesture==='mug'||gesture==='phone'||gesture==='hammer'?rotation:ang),hand(gesture,o)),'arm')
 }
 function stride(phase,amount=1){
  const t=(phase%1+1)%1,u=(t-.5)*2,air=t>.5?sin(PI*u)**2:0
@@ -222,7 +308,7 @@ function rig(o){
  const [x,Y,r]=stride(o.phase+(s>0?.5:0),walk)
  const B=[mix(s*(54-39*y)+x,97+s*5,lie),mix(Y,326+8*s,lie)]
  const L=91.6+8.4*Math.max(walk,sit);const K=ik(A,B,L,L,y*Math.max(.34,walk,sit))
- const legZ=leg(o,A,B,K,r-82*lie,far)
+ const legZ=leg(o,A,B,K,r-82*lie,far,s===-1?o.rear:0)
  if(s<0&&y<.2)return g('translate('+B[0]+' 0) scale(-1 1) translate('+(-B[0])+' 0)',leg(o,[2*B[0]-A[0],A[1]],B,[2*B[0]-K[0],K[1]],r,far))
  return legZ
  }
@@ -234,20 +320,33 @@ function rig(o){
  const elbow=at(shoulder,-aa,77)
  const target=near?o.target:o.farTarget
  const wrist=target||at(elbow,-aa+s*bend*(1-y)+y*(7+51*sit-36*lie),79)
- return arm(o,shoulder,wrist,target?ik(shoulder,wrist,82,82,-1):elbow,near&&o.hold?o.hold:grip,s===1&&y>.3,o.propAngle||0)
+ return arm({...o,handSide:s},shoulder,wrist,target?ik(shoulder,wrist,82,82,near&&o.hold==='hammer'&&wrist[0]<shoulder[0]?1:-1):elbow,near&&o.hold?o.hold:grip,s===1&&y>.3,o.propAngle||0)
  }
  const core=g(tr(...hip,angle)+' scale(1 '+(1+(o.breath||0))+') translate(0 -248)',torso(o)+g(tr(0,-o.bob),face))
  let limbs=o.crop==='bust'?'':lower(1)+lower(-1)
+ if(o.rear>0&&o.rear<1&&y<.35&&!o.hold&&!o.target){
+    const fore=upper(-1), alpha=sm(y/.35)
+    return limbs+upper(1)+fore+core+'<g opacity="'+alpha+'">'+fore+'</g>'
+ }
  return limbs+upper(1)+(y<.22&&!o.target&&!o.hold?upper(-1)+core:core+upper(-1))
 }
 function setup(incoming){
  const t=incoming.time||0, action=incoming.action||'stand'
+ if(incoming.gesture)incoming={...gesture(incoming.gesture,t),...incoming}
  const opts={...expression(incoming.pose),bob:0,phase:t*1.26,time:t,walk:action==='walk'?1:0,lie:action==='lie'?1:0,sit:action==='sit'?1:0,
  outfit:'jacket',id:'gabriel',...incoming}
  const yaw=opts.view??(opts.sit||opts.lie||opts.walk?90:0)
- opts.mirror=yaw<0;opts.back=Math.abs(yaw)>136
- opts.side=opts.back?0:clamp(Math.abs(yaw)/90)
- opts.yaw=opts.back?0:clamp(Math.abs(opts.headView??yaw)/90)
+ const theta=Math.abs(yaw),phi=Math.abs(opts.headView??yaw)
+ opts.mirror=yaw<0
+ opts.rear=opts.legacyView?(theta>136?1:0):clamp((theta-90)/90)
+ opts.rearHead=opts.legacyView||theta>=180?opts.rear:clamp((phi-90)/90)
+ opts.back=opts.rear===1
+ opts.side=clamp(theta/90)*(1-opts.rear)
+ opts.yaw=opts.rearHead===1?0:clamp(phi/90)
+ if(opts.hold==='hammer'&&!opts.target){
+   opts.target=opts.side>.25?[104,137]:[-189,108]
+   opts.propAngle??=opts.side>.25?24:-14
+ }
  opts.f=outfits[opts.outfit]||outfits.jacket
  if(opts.lie>0&&!opts.target){
    const l=opts.lie
@@ -270,6 +369,6 @@ function svg(opts={}){
  let x=opts.crop==='head'?'-165 -210 330 350':opts.lie||opts.action==='lie'?'-520 60 1040 430':'-330 -230 660 735'
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+x+'">'+draw(opts)+'</svg>'
 }
-return {draw,svg,expression,poses,keys,outfits,mug,phone,stride,palette:{ink,skin,shade,light,hair,shine,milk,teal,orange,gold}}
+return {version:"2.1.0",gesture,hammer,draw,svg,expression,poses,keys,outfits,mug,phone,stride,palette:{ink,skin,shade,light,hair,shine,milk,teal,orange,gold}}
 })();
 export default Gabriel;
