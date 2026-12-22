@@ -4,7 +4,8 @@ Read this before writing any new own-profile video. It comes from the user's Met
 
 **21 Dec 2026, read this first (it overrides the older numbers below):** see `estrategia/analise-completa-2026-12-21.md`.
 - Length 22–30 s, not 45–55 s. The 32–68 s reels kept 12–30% and none passed 1.7k views.
-- The audience is about half UK and under 5% US (13 Dec). Prefer topics that work in any country.
+- Each video finds its own audience: the sinking car was 56% US and 70% aged 45+, the defibrillator 37% UK and mostly 25-44 (22 Dec). The topic's country does not decide the viewer's country (the British plug had more US than UK viewers).
+- The leak is the first 3 seconds: about 62% of viewers get past them, and 79% of those count as qualified views.
 - One video at a time, not batches of six. Watch the full sheet for cropped figures, empty screens and overlapping text.
 - CSV times are Pacific: Brasília = CSV + 5 h. "% watched" is per viewer and includes replays.
 

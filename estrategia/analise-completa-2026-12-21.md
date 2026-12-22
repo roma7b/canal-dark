@@ -95,7 +95,7 @@ Na taxa do carro, US$ 100 pedem ~625 mil views, ou 9 vídeos iguais a ele.
 - **"78% assistido":** conta replays. É o tempo por pessoa, e cada pessoa viu o carro 1,48 vez. Por reprodução foram 52%.
 - **"A barra subiu em 15/12":** provável, não certo.
 - **"O problema é a abertura calma":** indício fraco (seção 3).
-- **Público:** em 13/12, 49% era do Reino Unido e 4,6% dos EUA. Mesmo assim o lote 2 teve três temas muito americanos (poste, quatro carros, ônibus: 27%, 32%, 18%).
+- **Público:** em 13/12, 49% era do Reino Unido e 4,6% dos EUA. Mesmo assim o lote 2 teve três temas muito americanos (poste, quatro carros, ônibus: 27%, 32%, 18%). **Corrigido em 22/12:** o carro afundando teve 55,7% de público dos EUA, então tema americano não era o erro; ver `universo-gabriel-analise-2026-12-22.md`.
 
 ## 7. Plano
 
