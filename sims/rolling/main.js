@@ -22,6 +22,7 @@ const pop = (t, a, d = 0.3) => easeOutBack(clamp01((t - a) / d));
 const sm = (t, a, d) => smooth((t - a) / d);
 const talk = talker(MOUTH, DUR);
 const shotOf = (t) => (t < B.slam ? 'window' : t < B.still ? 'pedal' : t < B.never ? 'window' : t < B.eyes ? 'wide' : t < B.fix ? 'head' : 'look');
+const earShot = (t) => t >= B.ear && t < B.won; // close-up of the ear
 const BL = 11.5, F0 = 1.9, V = 1.2, PX = -60; // bus length, its front at t = 0, its speed; where the footwell set is
 // how far his car has really rolled at the end: speed ramps 0 -> 2, back to V so the loop keeps its pace
 const ROLL = [[B.roll, 0], [B.wait + 0.1, 0.8], [B.wait + 1.0, 2.1], [DUR - 0.4, 2.1], [DUR, V]];
@@ -154,7 +155,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   ov.className = 'ov';
   ov.innerHTML = `<div class="flash"></div><svg class="lines"></svg><div class="ring"></div>
 <svg class="art brain" width="300" height="250" viewBox="-150 -130 300 250"><path d="M-6 88 C-70 104 -128 74 -124 26 C-148 -8 -122 -54 -84 -58 C-66 -100 -10 -104 4 -78 C24 -106 84 -96 92 -56 C130 -46 146 2 122 30 C122 74 66 104 6 88 Z" fill="#ff9fb2"/><path d="M0 -76 C-10 -40 10 -10 -2 20 M-84 -56 C-60 -56 -50 -40 -58 -22 M92 -56 C68 -56 54 -42 62 -22 M-122 26 C-98 14 -84 26 -86 42 M122 30 C100 16 84 26 88 42" fill="none"/><ellipse cx="-36" cy="26" rx="25" ry="29" fill="#fff"/><ellipse cx="38" cy="26" rx="25" ry="29" fill="#fff"/><circle cx="-34" cy="28" r="6" fill="#1d1b2e"/><circle cx="36" cy="28" r="6" fill="#1d1b2e"/><path d="M-14 70 Q1 58 16 70" fill="none"/></svg>
-<svg class="art ear" width="300" height="300" viewBox="-150 -150 300 300"><circle r="138" fill="#fff4de"/><path d="M-20 18 C-86 10 -92 -78 -34 -84 C16 -86 18 -20 -6 10" fill="none" style="stroke-width:34"/><path d="M-20 18 C-86 10 -92 -78 -34 -84 C16 -86 18 -20 -6 10" fill="none" style="stroke:#b48be0;stroke-width:18"/><path d="M0 14 C6 -66 74 -84 88 -34 C94 6 44 26 10 22" fill="none" style="stroke-width:34"/><path d="M0 14 C6 -66 74 -84 88 -34 C94 6 44 26 10 22" fill="none" style="stroke:#b48be0;stroke-width:18"/><path d="M-26 20 C10 0 46 18 40 50 C36 86 -18 88 -26 56 C-32 34 2 28 10 48" fill="none" style="stroke-width:36"/><path d="M-26 20 C10 0 46 18 40 50 C36 86 -18 88 -26 56 C-32 34 2 28 10 48" fill="none" style="stroke:#d9b8f5;stroke-width:20"/></svg>
+<svg class="art ear" width="300" height="300" viewBox="-150 -150 300 300"><circle r="138" fill="#fff4de"/><path d="M-20 18 C-86 10 -92 -78 -34 -84 C16 -86 18 -20 -6 10" fill="none" style="stroke-width:34"/><path d="M-20 18 C-86 10 -92 -78 -34 -84 C16 -86 18 -20 -6 10" fill="none" style="stroke:#b48be0;stroke-width:18"/><path d="M0 14 C6 -66 74 -84 88 -34 C94 6 44 26 10 22" fill="none" style="stroke-width:34"/><path d="M0 14 C6 -66 74 -84 88 -34 C94 6 44 26 10 22" fill="none" style="stroke:#b48be0;stroke-width:18"/><path d="M-26 20 C10 0 46 18 40 50 C36 86 -18 88 -26 56 C-32 34 2 28 10 48" fill="none" style="stroke-width:36"/><path d="M-26 20 C10 0 46 18 40 50 C36 86 -18 88 -26 56 C-32 34 2 28 10 48" fill="none" style="stroke:#d9b8f5;stroke-width:20"/><g transform="translate(-52 -132) rotate(-20)"><path d="M-66 8 C-46 -84 30 -112 92 -58 C60 -64 52 -40 66 8 Z" fill="#3d86d8"/><path d="M-74 6 Q0 -16 74 6 L72 32 Q0 10 -72 32 Z" fill="#fff"/><circle cx="98" cy="-52" r="19" fill="#fff"/></g></svg>
 <div class="zz">z</div><div class="zz">z</div><div class="zz">z</div><div class="hook"></div>`;
   app.appendChild(ov);
   const [svg, h1, flash, ring, brain, ear] = ['.lines', '.hook', '.flash', '.ring', '.brain', '.ear'].map((q) => ov.querySelector(q)), zz = [...ov.querySelectorAll('.zz')];
@@ -185,7 +186,8 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     {a: B.bus + 0.05, b: B.bus + 1.0, id: 'bus', cls: 'bad', html: 'MOVING', anchor: () => [bus.position.x - BL + 0.6, 3.7, -1.6], box: null},
     {a: B.never + 0.75, b: B.eyes - 0.1, cls: 'good', html: 'NOT MOVING', anchor: () => [0.1, 0.6, 0.76], box: [470, 1560]},
     {a: B.eyes + 0.35, b: B.fix - 0.1, id: 'eyes', cls: 'bad xl', html: 'EYES<small>\u201Cwe\u2019re moving!\u201D</small>', anchor: () => { const [x, y, z] = eyeP(); return [x + 0.17, y - 0.07, z]; }, box: [70, 1340]},
-    {a: B.nothing - 0.1, b: B.fix - 0.1, id: 'ear', cls: 'xl', html: 'INNER EAR<small>no report</small>', anchor: null, box: [600, 1340]},
+    {a: B.nothing - 0.1, b: B.changes + 0.45, id: 'ear', cls: 'xl', html: 'INNER EAR<small>\u201Czzz\u2026\u201D</small>', anchor: null, box: [560, 1340]},
+    {a: B.changes + 0.5, b: B.fix - 0.1, id: 'ear', cls: 'xl', html: 'INNER EAR<small>no change, no report</small>', anchor: null, box: [560, 1340]},
     {a: B.tree, b: DUR - 0.75, id: 'tree', cls: 'good', html: 'TREE<small>not moving</small>', anchor: () => [TREE[0] + street.position.x, 2.6, TREE[1]], box: null},
   ].map((l) => { const el = document.createElement('div'); el.className = `lbl ${l.cls || ''}`; el.innerHTML = l.html; ov.appendChild(el); return {...l, el}; });
   const proj = (p) => { const v = new THREE.Vector3(...p).project(camera); return {x: (-v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight}; };
@@ -204,7 +206,8 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     const mixCam = (a, b, k) => look(...a.map((v, i) => lerp(v, b[i], k)));
     if (shot === 'window') { const k = t < B.slam ? 0 : 0.35 * sm(t, B.still, 1.2), j = t > B.still ? 0.012 * Math.sin(t * 41) : 0; look(W[0] + j, W[1], W[2] - k, W[3] + j, W[4], W[5]); }
     else if (shot === 'wide') mixCam(W, [0.12, 2.7, 16.4, 0.12, 2.6, 0], easeInOutCubic((t - B.never) / 1.1));
-    else if (shot === 'head') look(-0.02, 1.62, lerp(3.5, 3.32, sm(t, B.eyes, 9)), -0.02, 1.5, 0.7);
+    else if (shot === 'head' && earShot(t)) { const k = sm(t, B.ear, 4.2); look(-0.36 + 0.03 * k, 1.56, lerp(2.95, 2.75, k), -0.34 + 0.03 * k, 1.47, 0.7); }
+    else if (shot === 'head') { const k = t < B.ear ? sm(t, B.eyes, 4) : sm(t, B.won, 2.6); look(-0.02, 1.62, lerp(3.55, 3.3, k), -0.02, 1.5, 0.7); }
     else if (shot === 'look') mixCam([0.2, 1.75, 6.9, 0.12, 2.0, 0], W, easeInOutCubic((t - B.why) / (DUR - B.why - 0.1)));
     else { const sh = 0.09 * Math.exp(-Math.max(0, t - B.stomp) * 8) * (t > B.stomp ? Math.sin(t * 80) : 0); look(PX + 5.6 + sh, 2.7, 4.4, PX + 0.35, 1.95 + sh, -0.45, 40); }
 
@@ -263,18 +266,19 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     ring.style.opacity = rk;
     if (rk > 0) { const e = eyesOn > 0, q = proj(e ? eyeP() : [TREE[0] + X, 3.25, TREE[1]]), s = 1 + 0.05 * Math.sin(t * 8); ring.style.transform = `translate(${q.x}px, ${q.y}px) scale(${(e ? 2.3 : 2.0) * s}, ${(e ? 1.05 : 2.0) * s})`; ring.style.borderColor = e ? '#ffb23f' : t < B.wait ? '#7be08a' : '#ff6a4d'; }
     // brain on top of his head, inner ear in a lens
-    const bk = inOut(t, B.brain, B.ear - 0.05, 0.1), ek = inOut(t, B.ear + 0.1, B.fix - 0.1, 0.12);
+    const bk = inOut(t, B.brain, B.ear - 0.05, 0.1), close = earShot(t), ek = close ? inOut(t, B.ear + 0.08, B.won + 9, 0.12) : t >= B.won ? 1 - smooth((t - B.fix + 0.1) / 0.12) : 0;
     const hp = proj(gab.mesh.localToWorld(P0.set(0.02, 1.62, 0)).toArray());
     brain.style.opacity = bk; brain.style.transform = `translate(${hp.x - 150}px, ${hp.y - 235}px) scale(${(0.7 + 0.6 * pop(t, B.brain)) * (1 + 0.05 * Math.sin(t * 14))}) rotate(${4 * Math.sin(t * 11)}deg)`;
-    const LX = 905, LY = 905; ear.style.opacity = ek; ear.style.transform = `translate(${LX - 150}px, ${LY - 150}px) scale(${0.6 + 0.35 * pop(t, B.ear + 0.1)})`;
-    zz.forEach((z, i) => { const u = (t * 0.7 + i / 3) % 1; z.style.opacity = ek * inOut(t, B.nothing, B.won - 0.1, 0.15) * Math.sin(u * Math.PI); z.style.transform = `translate(${LX + 40 + 34 * u + 14 * Math.sin(u * 6)}px, ${LY - 130 - 170 * u}px) scale(${0.5 + 0.7 * u})`; });
+    const LX = close ? 800 : 905, LY = close ? 800 : 905, LS = close ? 1.5 * (0.6 + 0.4 * pop(t, B.ear + 0.08)) * (1 + 0.025 * Math.sin(t * 2.6)) : 0.88; ear.style.opacity = ek; ear.style.transform = `translate(${LX - 150}px, ${LY - 150}px) scale(${LS})`;
+    zz.forEach((z, i) => { const u = (t * 0.7 + i / 3) % 1; z.style.opacity = ek * smooth((t - B.nothing + 0.2) / 0.15) * Math.sin(u * Math.PI); z.style.transform = `translate(${LX + (close ? 90 : 40) + 34 * u + 14 * Math.sin(u * 6)}px, ${LY - (close ? 210 : 130) - (close ? 190 : 170) * u}px) scale(${(0.5 + 0.7 * u) * (close ? 1.4 : 1)})`; });
     let lines = '';
-    if (ek > 0) { const a = proj(earP()); lines += `<line x1="${LX - 118}" y1="${LY + 10}" x2="${a.x}" y2="${a.y}" opacity="${ek}"/><circle cx="${a.x}" cy="${a.y}" r="12" opacity="${ek}"/>`; }
+    if (ek > 0) { const a = proj(earP()); lines += `<line x1="${LX - 134 * LS}" y1="${LY + 10}" x2="${a.x}" y2="${a.y}" opacity="${ek}"/><circle cx="${a.x}" cy="${a.y}" r="12" opacity="${ek}"/>`; }
     const win = sm(t, B.won, 0.2);
     LBL.forEach((l) => {
       const kk = inOut(t, l.a, l.b, 0.12) * (l.id === 'ear' ? 1 - 0.55 * win : 1);
-      l.el.style.opacity = kk;
-      if (kk <= 0.001) return;
+      const off = l.id === 'eyes' && close;
+      l.el.style.opacity = off ? 0 : kk;
+      if (kk <= 0.001 || off) return;
       const p = pop(t, l.a, 0.3), w = l.el.offsetWidth, h = l.el.offsetHeight, a = l.anchor && proj(l.anchor());
       let [x, y] = l.box || (l.id === 'bus' ? [Math.max(30, a.x - w / 2), a.y - 40] : [Math.max(30, a.x + 150), a.y - 230]), s = 0.7 + 0.3 * p;
       if (l.id === 'eyes') { s *= 1 + 0.12 * pop(t, B.won, 0.3) * (t >= B.won ? 1 : 0); l.el.classList.toggle('win', t >= B.won); }

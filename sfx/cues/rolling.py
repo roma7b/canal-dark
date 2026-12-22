@@ -56,9 +56,11 @@ def score(mix, tl):
     put(b["brain"], pop(260, 620, dur=0.2), 0.05)
     for i in range(6):
         put(b["brain"] + 0.3 + i * 0.22, blip(740 + 60 * (i % 2), dur=0.08, tau=0.03), 0.028)
+    put(b["ear"] - 0.06, whoosh(0.35, 500, 1500, peak=0.6), 0.06, -0.3)
     put(b["ear"] + 0.1, pop(480, 380, dur=0.2), 0.08, -0.4)
     for i, f in enumerate((440.0, 392.0, 349.23)):
         put(b["nothing"] + 0.35 + i * 0.3, blip(f, dur=0.5, tau=0.18), 0.045, -0.4)
+    put(b["changes"] + 0.5, pop(420, 520), 0.05, -0.3)
     put(b["won"] + 0.02, chime([659.25, 880.0], dur=0.9, tau=0.3), 0.05, 0.3)
     put(b["vection"] + 0.35, chime([440.0, 659.25, 880.0], dur=1.2, tau=0.45), 0.05)
     # tree

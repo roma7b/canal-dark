@@ -39,6 +39,6 @@ svg.lines circle { fill: #ffb23f; stroke: #1d1b2e; stroke-width: 6; }
   box-shadow: 0 0 0 7px #1d1b2e, inset 0 0 0 7px #1d1b2e; opacity: 0; }
 .lbl.xl { font-size: 60px; } .lbl.xl small { font-size: 38px; margin-top: 8px; }
 .lbl.win { background: #ffd24d; }
-.art { position: absolute; left: 0; top: 0; opacity: 0; }
+.art { overflow: visible; position: absolute; left: 0; top: 0; opacity: 0; }
 .art path, .art circle, .art ellipse { stroke: #1d1b2e; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .zz { position: absolute; left: 0; top: 0; font: 900 74px/1 Inter, sans-serif; color: #fff; -webkit-text-stroke: 14px #1d1b2e; paint-order: stroke fill; opacity: 0; }
