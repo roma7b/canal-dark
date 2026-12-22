@@ -18,7 +18,7 @@ const sm = (t, a, d) => smooth((t - a) / d);
 const X = {fall: 0, bed: 100, flats: 220, brain: 340, table: 460};
 const JOLTS = [B.jolt + 0.04, B.awake + 0.02, B.oops]; // when the body kicks
 const FLIGHT = 1.12; // seconds the cat spends in the air
-const shotOf = (t) => (t < B.jolt ? 'fall' : t < B.up ? 'bed' : t < B.nobody ? 'flats' : t < B.awake ? 'brain' : t < B.coffee ? 'bed' : t < B.harmless ? 'table' : t < B.except_ ? 'bed' : t < B.relax ? 'cat' : t < B.and_ ? 'bed' : 'fall');
+const shotOf = (t) => (t < B.jolt ? 'fall' : t < B.up ? 'bed' : t < B.nobody ? 'flats' : t < B.drift - 0.1 ? 'brain' : t < B.muscles ? 'bed' : t < B.awake ? 'brain' : t < B.coffee ? 'bed' : t < B.harmless ? 'table' : t < B.except_ ? 'bed' : t < B.relax ? 'cat' : t < B.and_ ? 'bed' : 'fall');
 const lastJolt = (t) => { let r = -1; for (const j of JOLTS) if (t >= j) r = t - j; return r; };
 
 runSim(DEFAULTS, async ({canvas, cfg}) => {
@@ -292,12 +292,14 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
       light('#cfd8ff', '#584a90', lerp(1.35, 0.85, off), '#ffe0ae', lerp(1.75, 0.55, off), 4, 9, 4.5, 'bed');
       shade.material = off > 0.5 ? lampOff : lampOn; lampGlow.material.opacity = 0.7 * (1 - off); dimK = 0.3 * off;
       const shake = j >= 0 ? 0.13 * Math.exp(-j * 8) : 0;
-      if (shot === 'bed') { const push = calm ? sm(t, B.relax, 1.8) : 0; look('bed', shake * Math.sin(t * 80), lerp(8.0, 7.3, push), lerp(4.9, 4.4, push) + shake * Math.sin(t * 67), 0, 0.5, lerp(-0.3, -0.35, push), 42); }
+      const doze = t > B.drift - 0.2 && t < B.muscles, dk = sm(t, B.drift - 0.1, 1.05); // close on her face as she drifts off
+      if (doze) look('bed', 0, lerp(4.9, 4.6, dk), lerp(1.6, 1.35, dk), 0.05, 0.75, -1.2, 42);
+      else if (shot === 'bed') { const push = calm ? sm(t, B.relax, 1.8) : 0; look('bed', shake * Math.sin(t * 80), lerp(8.0, 7.3, push), lerp(4.9, 4.4, push) + shake * Math.sin(t * 67), 0, 0.5, lerp(-0.3, -0.35, push), 42); }
       else look('bed', 0.35 + shake * Math.sin(t * 80), 2.15, 5.0, 0.4, 1.42, 1.0, 41);
       if (shot === 'cat') { sleeper.rotation.x = -0.18; sleeper.position.set(-0.4, -0.42, -1.05); }
       else { sleeper.rotation.x = -Math.PI / 2 + 0.17 + 0.5 * up; sleeper.position.set(0, 0.88 + 0.25 * Math.max(0, kick), 0.82); }
       const jolted = j >= 0 && j < 1.3 && !calm;
-      sleepP.set(shot === 'cat' ? {expr: 'grin', armL: [30, 150], armR: [30, 150]} : jolted ? {expr: 'shock', armL: [120 + 14 * Math.sin(t * 22), 160], armR: [120 - 14 * Math.sin(t * 22), 160]} : {expr: calm && t < B.close ? 'grin' : 'closed', armL: [52, 8], armR: [52, 8]});
+      sleepP.set(doze ? {expr: dk < 0.52 ? 'bored' : 'closed', tilt: Math.round(12 * dk), armL: [Math.round(lerp(120, 52, dk)), Math.round(lerp(150, 8, dk))], armR: [52, 8]} : shot === 'cat' ? {expr: 'grin', armL: [30, 150], armR: [30, 150]} : jolted ? {expr: 'shock', armL: [120 + 14 * Math.sin(t * 22), 160], armR: [120 - 14 * Math.sin(t * 22), 160]} : {expr: calm && t < B.close ? 'grin' : 'closed', armL: [52, 8], armR: [52, 8]});
       const pa = qGeo.attributes.position;
       for (let i = 0; i < pa.count; i++) { const x = qBase[i * 3], z = 0.88 - qBase[i * 3 + 1]; pa.setXYZ(i, Math.sign(x) * Math.min(1.56, Math.abs(x)), quiltY(x, z, kick, t, up), z); }
       pa.needsUpdate = true; qGeo.computeVertexNormals();
@@ -321,7 +323,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
         cat.g.position.set(CATP[0], rest, CATP[1]); cat.g.rotation.set(-0.35, -0.25, 0); cat.g.scale.set(1.12 * (1 + 0.15 * sq), 1.12 * (1 - 0.3 * sq), 1.12 * (1 + 0.15 * sq));
         cat.set('curl', !calm && s >= 0 ? 'bored' : 'sleep', {breathe: Math.sin(t * 2.4), wear: wears ? 1 : 0});
       }
-      const showZ = shot === 'bed' && (calm ? t > B.close : j > 1.25 || j < 0 || t >= B.harmless && t < B.oops);
+      const showZ = shot === 'bed' && (doze ? dk > 0.5 : calm ? t > B.close : j > 1.25 || j < 0 || t >= B.harmless && t < B.oops);
       zs.forEach((m, i) => { const u = ((t * 0.55 + i / 3) % 1); m.visible = showZ; m.position.set(0.62 + 0.75 * u, 1.35 + 0.25 * u, -1.35 - 0.6 * u); m.scale.setScalar(0.3 + 0.45 * u); m.quaternion.copy(camera.quaternion); });
       fl = j >= 0 && !calm ? 0.55 * Math.exp(-j * 16) : 0;
     }

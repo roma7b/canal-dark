@@ -39,7 +39,7 @@ def score(mix, tl):
     put(0.0, pop(1000, 240, dur=2.3), 0.035)
     for i in range(6):
         put(i * 0.4, whoosh(0.6, 500, 1500, peak=0.5, q=0.6), 0.035, rnd.uniform(-0.5, 0.5))
-    jolt(b["jolt"] + 0.04)
+    jolt(b["jolt"] + 0.04, 0.7)
     for k in range(7):
         put(b["seven"] - 0.1 + k * 0.19, pop(300 * 2 ** (k / 7), 480 * 2 ** (k / 7), dur=0.12), 0.055, -0.3 if k % 2 else 0.3)
     put(b["nobody"] + 0.1, pop(420, 300, dur=0.25), 0.05)
@@ -50,12 +50,12 @@ def score(mix, tl):
         t += 0.36 + 0.25 * k
     t = b["falling"]
     while t < b["press"] - 0.05:
-        put(t, blip(932 if int((t - b["falling"]) / 0.22) % 2 else 698, dur=0.2, tau=0.09), 0.055)
+        put(t, blip(932 if int((t - b["falling"]) / 0.22) % 2 else 698, dur=0.2, tau=0.09), 0.036)
         t += 0.22
-    put(b["press"] - 0.2, whoosh(0.25, 300, 1500, peak=0.8), 0.07)
-    put(b["press"], impact(0.7), 0.15)
+    put(b["press"] - 0.2, whoosh(0.25, 300, 1500, peak=0.8), 0.04)
+    put(b["press"], impact(0.7), 0.11)
     put(b["press"], click(500, dur=0.06), 0.12)
-    jolt(b["awake"] + 0.02)
+    jolt(b["awake"] + 0.02, 0.7)
     for i in range(3):
         put(b["coffee"] + 0.1 + i * 0.12, click(700 + 180 * i, dur=0.05), 0.1, -0.3)
         put(b["coffee"] + 0.1 + i * 0.12, impact(0.2), 0.05, -0.3)
@@ -67,7 +67,7 @@ def score(mix, tl):
     put(b["nights"] + 0.11, impact(0.35), 0.09, 0.2)
     for t in (b["nights"] + 0.35, b["nights"] + 0.6, b["nights"] + 0.85):
         put(t, blip(1047, dur=0.12, tau=0.05), 0.035, 0.2)
-    jolt(b["oops"], 0.8)
+    jolt(b["oops"], 0.6)
     put(b["except_"] + 0.2, impact(0.4), 0.1)
     put(b["cat"], click(850, dur=0.06), 0.14)
     put(b["cat"], blip(392, dur=0.3, tau=0.1), 0.07)
