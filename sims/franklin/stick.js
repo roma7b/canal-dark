@@ -86,6 +86,8 @@ export const LOOKS = {
   officer2: {coat: '#6a7068', dark: '#50564e', hat: 'pilot', hatColor: '#5a6058', band: '#3a3e38', mustache: '#3a2a20', glasses: true, tie: '#3a3e38'},
   autrey: {coat: '#3f5f8a', dark: '#2f4a6e', hat: 'beanie', hatColor: '#1d1b2e', mustache: '#2a1d16'},
   holl: {coat: '#c96a5a', dark: '#a04a3a', hairStyle: 'short', hair: '#7a4a2a'},
+  // sleepfall (own profile): the sleeper in her pyjamas
+  pj: {coat: '#f7c948', dark: '#c98d1c', hairStyle: 'bun', hair: '#7a4a2a'},
   teller: {coat: '#3f6fa8', dark: '#2f5583', hat: 'cap', hatColor: '#b5653f', glasses: true, mustache: '#f1ede6', tie: '#d64545'},
 };
 

@@ -1,0 +1,31 @@
+{
+ "duration": 24.7,
+ "voice": "sims/sleepfall/narracao-fit.wav",
+ "words": "sims/sleepfall/narracao-fit-words.json",
+ "beats": {
+  "hook": 0.0,
+  "jolt": 2.42,
+  "hypnic": 3.34,
+  "up": 4.62,
+  "seven": 5.03,
+  "feeling": 6.17,
+  "nobody": 7.28,
+  "theory": 9.04,
+  "drift": 10.34,
+  "muscles": 11.31,
+  "falling": 12.64,
+  "yanks": 14.46,
+  "press": 15.2,
+  "awake": 15.6,
+  "coffee": 16.84,
+  "stress": 17.37,
+  "nights": 17.83,
+  "harmless": 19.46,
+  "oops": 20.15,
+  "except_": 20.7,
+  "cat": 21.2,
+  "relax": 22.08,
+  "close": 23.08,
+  "and_": 23.92
+ }
+}
