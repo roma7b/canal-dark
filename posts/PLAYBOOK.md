@@ -7,6 +7,7 @@ Read this before writing any new own-profile video. It comes from the user's Met
 - Each video finds its own audience: the sinking car was 56% US and 70% aged 45+, the defibrillator 37% UK and mostly 25-44 (22 Dec). The topic's country does not decide the viewer's country (the British plug had more US than UK viewers).
 - The leak is the first 3 seconds: about 62% of viewers get past them, and 79% of those count as qualified views.
 - One video at a time, not batches of six. Watch the full sheet for cropped figures, empty screens and overlapping text.
+- Recurring character (22 Dec 2026, chosen by the user): Gabriel MP tells and lives the story in first person, the advice talks to "you". Drawing: `personagem/gabriel/LEIA-ME.md`. Mouth: `scripts/mouth.py`. First episode: `sims/hammer/`.
 - CSV times are Pacific: Brasília = CSV + 5 h. "% watched" is per viewer and includes replays.
 
 **9 Dec 2026:** the profile is moving to a new strategy (short AI, 3D and humor formats for the US). See `estrategia/missao-1-relatorio.md`. The rules below still apply to any history video, except the corrected rule 3.

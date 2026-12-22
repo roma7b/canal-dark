@@ -1,7 +1,7 @@
 # Carro afundando, parte 2: o martelo e o vidro laminado
 
-Estreia do Gabriel (`personagem/gabriel/`). Responde aos comentários do primeiro vídeo. Cena de abertura pronta em `sims/hammer/`
-(quadros em `personagem/gabriel/teste-martelo.png`). **Falta o Gabriel escolher a narração (A ou B) para gravar e montar o resto.**
+**Feito em 22/12/2026** com a narração A (ele conta e vive): `videos/hammer.mp4`, roteiro final e fontes em `sims/hammer/narracao.md`, post em `posts/hammer-post.md`.
+Abaixo, o rascunho que deu origem ao vídeo.
 
 ## Roteiro (cerca de 25 s, versão A)
 

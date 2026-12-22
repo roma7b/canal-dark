@@ -4,7 +4,7 @@
 |---|---|
 | `gabriel-mp.mjs` | Motor do ChatGPT, **V.02.1**, sem alterações (só o `export` no fim). Enviado pelo Gabriel em 22/12/2026 |
 | `textura.js` | Ponte para os cenários 3D: `createGabriel(THREE)` devolve `{mesh, draw(estado)}`, igual ao `stick.js` |
-| `gabriel.js`, `folha.mjs`, `folha.png`, `cena-teste.png`, `teste-andando.mp4` | Versão do Claude (V2). Sai se a do ChatGPT for aprovada |
+| `gabriel.js`, `folha.mjs`, `folha.png`, `cena-teste.png`, `teste-andando.mp4` | Versão do Claude (V2), aposentada. Não usar |
 
 ## Regras
 
@@ -15,6 +15,11 @@
 - Dentro do carro, usar `crop: 'bust'`, senão as pernas aparecem embaixo.
 - **Não usar a mão `point` virada para cima:** parece o dedo do meio. De lado está certa.
 - Usar um `id` por personagem quando houver mais de um na mesma página SVG.
+
+## Padrão dos vídeos (escolhido pelo Gabriel em 22/12/2026)
+
+Ele conta e vive a história, em primeira pessoa; o conselho fala com quem assiste ("you"). A boca acompanha a voz:
+`python3 scripts/mouth.py sims/<nome>` gera `boca.json`, e `talk()` em `sims/hammer/main.js` mostra como usar. Debaixo d'água a boca fica fechada.
 
 ## Teste da V.02.1 (22/12/2026)
 

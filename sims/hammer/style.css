@@ -37,3 +37,6 @@ svg.lines circle { fill: #ffb23f; stroke: #1d1b2e; stroke-width: 6; }
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
 .ring { position: absolute; left: 0; top: 0; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%; border: 16px solid #ffb23f; box-sizing: border-box;
   box-shadow: 0 0 0 7px #1d1b2e, inset 0 0 0 7px #1d1b2e; opacity: 0; }
+.lbl.hotl { background: #ffd24d; }
+.tint { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 42%, rgba(6,40,84,0) 32%, rgba(4,22,54,0.45) 100%); }
+.lbl.xl { font-size: 60px; } .lbl.xl small { font-size: 38px; margin-top: 8px; }

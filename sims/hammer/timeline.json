@@ -1,4 +1,29 @@
 {
- "duration": 6,
- "beats": { "hook": 0, "again": 1.4, "brought": 2.0, "bounce": 3.6, "end": 6 }
+ "duration": 24.4,
+ "voice": "sims/hammer/narracao-fit.wav",
+ "words": "sims/hammer/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "again": 1.01,
+  "brought": 2.01,
+  "hit": 3.45,
+  "bounce": 3.96,
+  "lam": 5.64,
+  "sheets": 6.91,
+  "plastic": 8.05,
+  "aaa": 9.66,
+  "six": 10.68,
+  "all": 11.93,
+  "failed": 12.46,
+  "back": 14.33,
+  "tempered": 15.55,
+  "shatter": 16.9,
+  "how": 17.79,
+  "printed": 18.5,
+  "corner": 19.16,
+  "drive": 20.96,
+  "lake": 22.49,
+  "rise": 23.95,
+  "end": 24.4
+ }
 }
