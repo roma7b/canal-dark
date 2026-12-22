@@ -11,6 +11,8 @@ import MOUTH from './boca.json';
 // Two sets: the lake (x = 0), camera at the driver's window, and a dry driveway (x = 60) with "your car".
 // The last shot is the same framing at the bottom of the lake; the car pops back up into frame 0 (loop).
 // World: 1 unit = 1 m, water surface y = 0, the car's nose is +x, the near door faces +z. render(t) is pure.
+// The canvas is mirrored (scaleX(-1)) so he sits on the left, as in a US car: text inside the scene has scale.x = -1 and proj()
+// and the label boxes are mirrored too.
 
 const B = TL.beats;
 const DEFAULTS = {duration: TL.duration, fps: 30, hud: {enabled: false, title: 'hammer', subtitle: ''}, director: {enabled: false}, watermark: ''};
@@ -41,6 +43,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  canvas.style.transform = 'scaleX(-1)';
   const scene = new THREE.Scene();
   scene.background = sky('#5f9ede', '#ffe2cc');
   const camera = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 400);
@@ -102,7 +105,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   const pane = (pts, color, op, order = 10) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(pathOf(new THREE.Shape(), pts)), basic(color, op, side)); m.renderOrder = order; return m; };
   const etched = (word) => {
     const s = sign(0.27, 0.105, 540, 210, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = '900 84px Inter'; c.fillText(word, w / 2, 86); c.font = '700 42px Inter'; c.fillText('SAFETY GLASS', w / 2, 142); c.fillRect(110, 168, 320, 8); }).mesh;
-    s.material.transparent = true; s.renderOrder = 14; return s;
+    s.material.transparent = true; s.renderOrder = 14; s.scale.x = -1; return s;
   };
   const makeCar = (color, shade, seamC, front1, rear1) => {
     const g = new THREE.Group();
@@ -188,7 +191,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   patch.add(new THREE.Mesh(new THREE.ShapeGeometry(pathOf(new THREE.Shape(), [[-1.93, 0.95], [-0.83, 0.97], [-0.85, 1.94], [-1.74, 1.96]])), basic('#c99a62', 1, side)));
   for (const [x, y, r] of [[-1.82, 1.02, 0.8], [-0.9, 1.04, -0.8], [-0.92, 1.86, 0.8], [-1.68, 1.88, -0.7]]) { const m = plane(0.34, 0.09, basic('#dfe6ee', 1, side)); m.rotation.z = r; patch.add(at(m, x, y, 0.004)); }
   const sorry = sign(0.62, 0.3, 640, 310, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#1d1b2e'; c.textAlign = 'center'; c.font = '900 190px Inter'; c.save(); c.translate(w / 2, 215); c.rotate(-0.05); c.fillText('SORRY', 0, 0); c.restore(); }).mesh;
-  sorry.material.transparent = true; patch.add(at(sorry, -1.34, 1.45, 0.006)); patch.position.z = 0.74; yours.g.add(patch);
+  sorry.material.transparent = true; sorry.scale.x = -1; patch.add(at(sorry, -1.34, 1.45, 0.006)); patch.position.z = 0.74; yours.g.add(patch);
   // the tempered window: small cubes
   const NC = 340, shards = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 0.6), basic('#d3f0fb', 0.92), NC), shardInk = new THREE.InstancedMesh(new THREE.BoxGeometry(1.35, 1.35, 0.5), basic('#5f9fc4'), NC);
   for (const m of [shards, shardInk]) { m.frustumCulled = false; yard.add(m); }
@@ -243,7 +246,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     {a: B.printed + 0.35, b: B.drive - 0.1, cls: 'bad xl', html: 'LAMINATED<small>tools can\u2019t get through</small>', anchor: null, box: [36, 1330]},
     {a: B.corner + 0.45, b: B.drive - 0.1, cls: 'good xl', html: 'TEMPERED<small>your best way out</small>', anchor: null, box: [600, 1330]},
   ].map((l) => { const el = document.createElement('div'); el.className = `lbl ${l.cls || ''}`; el.innerHTML = l.html; ov.appendChild(el); return {...l, el}; });
-  const proj = (p) => { const v = new THREE.Vector3(...p).project(camera); return {x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight}; };
+  const proj = (p) => { const v = new THREE.Vector3(...p).project(camera); return {x: (-v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight}; };
   const look = (px, py, pz, tx, ty, tz, fov = 38) => { camera.position.set(px, py, pz); camera.lookAt(tx, ty, tz); camera.fov = fov; camera.updateProjectionMatrix(); };
 
   const render = (t) => {
@@ -398,10 +401,10 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
       const kk = inOut(t, l.a, l.b, 0.12);
       l.el.style.opacity = kk;
       if (kk <= 0.001) return;
-      const p = pop(t, l.a, 0.3), r = l.el.getBoundingClientRect();
-      l.el.style.transform = `translate(${l.box[0]}px, ${l.box[1]}px) scale(${0.7 + 0.3 * p})`;
+      const p = pop(t, l.a, 0.3), w = l.el.offsetWidth, h = l.el.offsetHeight, bx0 = innerWidth - l.box[0] - w;
+      l.el.style.transform = `translate(${bx0}px, ${l.box[1]}px) scale(${0.7 + 0.3 * p})`;
       if (!l.anchor) return;
-      const a = proj(l.anchor()), bx = Math.max(l.box[0] + 20, Math.min(l.box[0] + r.width - 20, a.x)), by = a.y < l.box[1] ? l.box[1] : l.box[1] + r.height;
+      const a = proj(l.anchor()), bx = Math.max(bx0 + 20, Math.min(bx0 + w - 20, a.x)), by = a.y < l.box[1] ? l.box[1] : l.box[1] + h;
       lines += `<line x1="${bx}" y1="${by}" x2="${a.x}" y2="${a.y}" opacity="${kk}"/><circle cx="${a.x}" cy="${a.y}" r="${12 * p}" opacity="${kk}"/>`;
     });
     svg.innerHTML = lines;

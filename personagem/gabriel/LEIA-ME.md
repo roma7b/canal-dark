@@ -21,6 +21,9 @@
 Ele conta e vive a história, em primeira pessoa; o conselho fala com quem assiste ("you"). A boca acompanha a voz:
 `python3 scripts/mouth.py sims/<nome>` gera `boca.json`, e `talk()` em `sims/hammer/main.js` mostra como usar. Debaixo d'água a boca fica fechada.
 
+No carro, ele dirige do lado esquerdo (Estados Unidos): a cena é montada com o bico para +x e a imagem é espelhada (`canvas.style.transform = 'scaleX(-1)'`);
+textos dentro da cena levam `scale.x = -1`. Carro, fala e utilidades prontos em `sims/gabriel/kit.js`.
+
 ## Teste da V.02.1 (22/12/2026)
 
 21.069 combinações de expressão, roupa, óculos, ângulo, ação, gesto e objeto: sem erro e sempre o mesmo desenho. De 0° a 90° e em 180° sai idêntica à V.02,

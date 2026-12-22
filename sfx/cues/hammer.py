@@ -20,7 +20,8 @@ F = [87.31, 174.61, 220.0, 261.63, 349.23]
 
 
 def score(mix, tl):
-    b, dur, put = tl["beats"], tl["duration"], mix.put
+    b, dur = tl["beats"], tl["duration"]
+    put = lambda t, x, g, pan=0.0: mix.put(t, x, g, -pan)  # the picture is mirrored, so are the pans
     rnd = random.Random(7)
 
     def bubbles(a, z, g, step=0.17):

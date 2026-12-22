@@ -1,0 +1,28 @@
+{
+ "duration": 25.6,
+ "voice": "sims/rolling/narracao-fit.wav",
+ "words": "sims/rolling/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "slam": 2.35,
+  "stomp": 3.06,
+  "still": 3.52,
+  "never": 5.0,
+  "bus": 6.49,
+  "eyes": 8.05,
+  "brain": 9.86,
+  "ear": 12.0,
+  "nothing": 12.9,
+  "changes": 13.4,
+  "won": 15.88,
+  "vection": 16.91,
+  "fix": 18.4,
+  "past": 19.26,
+  "thing": 20.35,
+  "tree": 21.61,
+  "roll": 22.3,
+  "wait": 23.1,
+  "why": 23.39,
+  "end": 25.6
+ }
+}
