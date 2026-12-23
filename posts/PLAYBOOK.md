@@ -8,6 +8,7 @@ Read this before writing any new own-profile video. It comes from the user's Met
 - The leak is the first 3 seconds: about 62% of viewers get past them, and 79% of those count as qualified views.
 - One video at a time, not batches of six. Watch the full sheet for cropped figures, empty screens and overlapping text.
 - Recurring character (22 Dec 2026, chosen by the user): Gabriel MP tells and lives the story in first person, the advice talks to "you". Drawing: `personagem/gabriel/LEIA-ME.md`. Mouth: `scripts/mouth.py`. First episode: `sims/hammer/`.
+- Gabriel also has his own accounts, @itsgabrieluniverse, on Instagram, YouTube and TikTok, posted automatically by Muse (23 Dec 2026). First screenshot, new accounts, posting times unknown: Instagram workshop 2,219 / hammer 1,602 / hardest call 874; YouTube 719 / about 1,000 / 264; TikTok 0 on all three (check that the posts are public). "Workshop" and "hardest call" are ChatGPT's. Deliver text for each network (title, description, TikTok caption) with every new video. The hammer there is the first version (driver on the right).
 - CSV times are Pacific: Brasília = CSV + 5 h. "% watched" is per viewer and includes replays.
 
 **9 Dec 2026:** the profile is moving to a new strategy (short AI, 3D and humor formats for the US). See `estrategia/missao-1-relatorio.md`. The rules below still apply to any history video, except the corrected rule 3.

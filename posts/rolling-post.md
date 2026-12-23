@@ -18,3 +18,12 @@ on the viewer, and the end is the opening (he really is rolling past the same bu
 Target: over 40% watched and 800 impressions; followers per 1,000 views compared with hammer.
 
 Sources: `sims/rolling/narracao.md`.
+
+## Other networks (posted by Muse on @itsgabrieluniverse)
+
+**YouTube title:** I blamed the brakes. It was the bus. 🚌 (the train illusion)
+
+**YouTube description / Instagram caption after the first line** (the fact goes here, since the pinned comment may not be automatic):
+It's called vection, and it also happens on trains: the one on the next track pulls out, and you feel yours leaving the station. Your inner ear senses changes in speed, not speed itself. Look past the bus, at something that can't move.
+
+**TikTok:** I blamed the brakes. It was the bus. 🚌 It's called vection. #vection #illusion #driving
