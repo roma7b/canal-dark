@@ -36,8 +36,12 @@ export function paint(c, svg) {
 }
 
 const VB = {x: -330, y: -250, w: 660, h: 726}; // soles at y = 466 in the engine's units
-/** Billboard with the same interface as franklin/stick.js: {mesh, draw(state)}. Feet on y = 0, 2 units tall. extra: SVG drawn on top. */
-export function createGabriel(THREE, res = 1.5) {
+/** Units of the engine per world unit of the billboard: a point (ux, uy) of the drawing sits at (ux * UNIT, (466 - uy) * UNIT). */
+export const UNIT = 2 / (466 - VB.y);
+export const createGabriel = (THREE, res = 1.5) => createFigure(THREE, Gabriel, res);
+/** Billboard with the same interface as franklin/stick.js: {mesh, draw(state)}. Feet on y = 0, 2 units tall. engine: any drawing
+ *  with Gabriel's API (his dad, ...). extra: SVG drawn on top, under: SVG drawn behind him. */
+export function createFigure(THREE, engine, res = 1.5) {
   const cv = document.createElement('canvas');
   cv.width = Math.round(VB.w * res); cv.height = Math.round(VB.h * res);
   const c = cv.getContext('2d'), tex = new THREE.CanvasTexture(cv);
@@ -46,8 +50,8 @@ export function createGabriel(THREE, res = 1.5) {
   geo.translate(0, (VB.h * k) / 2 - (VB.y + VB.h - 466) * k, 0);
   const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, toneMapped: false}));
   let last = '';
-  const draw = (state = {}, extra = '') => {
-    const svg = Gabriel.draw(state) + extra;
+  const draw = (state = {}, extra = '', under = '') => {
+    const svg = under + engine.draw(state) + extra;
     if (svg === last) return;
     last = svg;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);

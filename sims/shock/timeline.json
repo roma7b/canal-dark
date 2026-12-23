@@ -1,0 +1,32 @@
+{
+ "duration": 26.2,
+ "voice": "sims/shock/narracao-fit.wav",
+ "words": "sims/shock/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "knuckles": 1.8,
+  "elbow": 2.47,
+  "hip": 2.95,
+  "nothing": 3.47,
+  "notcar": 4.95,
+  "me": 5.91,
+  "slide": 7.2,
+  "rub": 8.12,
+  "leave": 9.06,
+  "hold": 10.55,
+  "grab": 11.15,
+  "before": 11.79,
+  "letgo": 12.81,
+  "standing": 14.01,
+  "pump": 15.75,
+  "spark": 17.55,
+  "fire": 18.3,
+  "back": 19.7,
+  "touch": 20.54,
+  "nozzle": 21.34,
+  "home": 23.15,
+  "dad": 24.3,
+  "zap": 25.05,
+  "end": 26.2
+ }
+}

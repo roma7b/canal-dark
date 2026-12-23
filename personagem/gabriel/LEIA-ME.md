@@ -24,6 +24,9 @@ Ele conta e vive a história, em primeira pessoa; o conselho fala com quem assis
 No carro, ele dirige do lado esquerdo (Estados Unidos): a cena é montada com o bico para +x e a imagem é espelhada (`canvas.style.transform = 'scaleX(-1)'`);
 textos dentro da cena levam `scale.x = -1`. Carro, fala e utilidades prontos em `sims/gabriel/kit.js`.
 
+Outros personagens com o mesmo motor: `createFigure(THREE, Motor)` em `textura.js`; o 3º argumento de `draw` é desenhado atrás deles.
+Os arquivos ficam em `personagem/familia/`, fora do git enquanto o repositório for público.
+
 ## Teste da V.02.1 (22/12/2026)
 
 21.069 combinações de expressão, roupa, óculos, ângulo, ação, gesto e objeto: sem erro e sempre o mesmo desenho. De 0° a 90° e em 180° sai idêntica à V.02,

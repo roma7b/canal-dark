@@ -10,3 +10,6 @@ sims/dist/
 sims/*/narracao-fit.wav
 stickman/code/src/videos/*/voice/narracao-fit.wav
 stickman/code/src/videos/*/voice/voice_pad.wav
+
+# family characters: only commit once the repository is private
+personagem/familia/
