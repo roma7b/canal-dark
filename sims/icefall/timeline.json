@@ -1,0 +1,28 @@
+{
+ "duration": 25.2,
+ "voice": "sims/icefall/narracao-fit.wav",
+ "words": "sims/icefall/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "movies": 3.2,
+  "punch": 5.43,
+  "real": 7.6,
+  "coat": 8.56,
+  "air": 9.3,
+  "float": 10.3,
+  "turn": 12.42,
+  "behind": 13.54,
+  "held": 14.32,
+  "kick": 16.22,
+  "slide": 17.3,
+  "chest": 18.14,
+  "roll": 19.5,
+  "stay": 20.45,
+  "stand": 21.25,
+  "said": 22.62,
+  "down": 23.2,
+  "crack": 23.0,
+  "fall": 23.78,
+  "end": 25.2
+ }
+}
