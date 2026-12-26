@@ -1,0 +1,28 @@
+{
+ "duration": 24.6,
+ "voice": "sims/crash/narracao-fit.wav",
+ "words": "sims/crash/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "movies": 2.95,
+  "explodes": 3.86,
+  "real": 5.71,
+  "almost": 6.42,
+  "people": 8.32,
+  "drag": 9.04,
+  "neck": 10.17,
+  "para": 11.23,
+  "unless": 13.44,
+  "fire": 14.14,
+  "water": 14.79,
+  "traffic": 15.35,
+  "leave": 16.11,
+  "call": 18.06,
+  "hold": 19.18,
+  "stay": 20.26,
+  "walk": 21.99,
+  "holly": 23.18,
+  "boom": 24.05,
+  "end": 24.6
+ }
+}
