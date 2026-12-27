@@ -1,0 +1,28 @@
+{
+ "duration": 24.2,
+ "voice": "sims/zipper/narracao-fit.wav",
+ "words": "sims/zipper/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "polite": 2.01,
+  "longer": 3.2,
+  "closes": 4.41,
+  "crawl": 5.42,
+  "both": 6.57,
+  "cones": 7.46,
+  "turns": 8.92,
+  "one": 10.2,
+  "zipper": 10.78,
+  "dot": 11.84,
+  "shorten": 13.28,
+  "forty": 14.5,
+  "fast": 16.15,
+  "early": 17.66,
+  "here": 19.19,
+  "right": 19.95,
+  "nobody": 20.97,
+  "ever": 21.95,
+  "merge": 22.55,
+  "end": 23.36
+ }
+}
