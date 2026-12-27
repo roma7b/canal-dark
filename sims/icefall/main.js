@@ -144,7 +144,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
       const c = proj([HX + 0.5, 0.05, -0.05]); for (let i = 0; i < 5; i++) { const an = -0.9 + i * 0.42; let d = `M${c.x} ${c.y}`; for (let j = 1; j < 5; j++) d += ` L${c.x + Math.cos(an) * 62 * j + 16 * (hash(i * 7 + j) - 0.5)} ${c.y + Math.sin(an) * 30 * j + 22 * (hash(i * 3 + j) - 0.5)}`; lines += `<path d="${d}" style="stroke:#5f93bd;stroke-width:6;fill:none;stroke-linejoin:round"/>`; }
     } else if (shot === 'climb') {
       const th = easeInOutCubic((t - B.kick - 0.05) / 0.85), sl = easeInOutCubic((t - B.slide - 0.05) / 1.65), kick = inOut(t, B.kick + 0.15, B.chest + 0.55, 0.2);
-      look(0.2 - 0.32 * sl, 0.62, 5.7 - 0.2 * sm(t, B.kick, 3), 0.2 - 0.32 * sl, 0.12, 0);
+      look(0.2 - 0.6 * sl, 0.62, 5.7 - 0.2 * sm(t, B.kick, 3), 0.2 - 0.6 * sl, 0.12, 0);
       place(lerp(lerp(HX - 0.1, HX + 0.4, th), HX - 0.62, sl), lerp(lerp(-0.9, 0.0, th), 0.13, clamp01(sl * 1.6)) + 0.015 * Math.sin(t * 16) * kick, -0.14, lerp(0, 1.3, th));
       gab.draw({...base, view: -90, ...ex('mad', 'prep', sl > 0.05 ? 0.35 : 0), jaw: 4, walk: 0.75 * kick, phase: t * 2.1, target: [lerp(70, 92, th), lerp(110, 8, th)], farTarget: [lerp(80, 74, th), lerp(120, -20, th)], tilt: lerp(0, -58, th), gx: 0.4});
     } else if (shot === 'roll') {
