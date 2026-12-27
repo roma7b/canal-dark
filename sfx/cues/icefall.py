@@ -54,6 +54,8 @@ def score(mix, tl):
     mix.put_stereo(0, *pad(dur, [(0, DM), (b["coat"], F), (b["turn"], C), (b["roll"], F), (b["fall"], DM)], volume=vol, detune=0.4, tremolo=0.2), gain=0.035)
     knocks(0.0, b["real"] - 0.05, 0.085)
     bubbles(0.1, b["real"] + 1.1, 0.03, 0.24)
+    put(b["movies"] - 0.12, whoosh(0.3, 200, 600, peak=0.6, q=0.8), 0.05)
+    put(b["punch"] - 0.15, whoosh(0.3, 600, 200, peak=0.5, q=0.8), 0.045)
     # up he goes
     put(b["real"] + 0.35, whoosh(0.95, 180, 700, peak=0.85, q=0.8), 0.06, 0.2)
     splash(b["real"] + 1.3, 0.09, 0.6)

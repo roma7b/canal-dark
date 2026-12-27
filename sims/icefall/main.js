@@ -103,12 +103,12 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
   ].map((l) => { const el = document.createElement('div'); el.className = `lbl ${l.cls || ''}`; el.innerHTML = l.html; ov.appendChild(el); return {...l, el}; });
   const proj = (p) => { const v = new THREE.Vector3(...p).project(camera); return {x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight}; };
   const look = (px, py, pz, tx, ty, tz, fov = 38) => { camera.position.set(px, py, pz); camera.lookAt(tx, ty, tz); camera.fov = fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); };
-  const W = [0.26, 0.2, 5.95, 0.26, -0.02, 0], ST = [HX - 0.22, 0.85, 7.0, HX - 0.22, 0.62, 0];
+  const W = [0.26, 0.14, 5.95, 0.26, -0.08, 0], ST = [HX - 0.22, 0.85, 7.0, HX - 0.22, 0.62, 0];
   // the puffed-up jacket behind him
   const puff = (k) => (k <= 0.01 ? '' : `<g stroke-linecap="round" stroke-linejoin="round"><path d="M${-70 - 52 * k} 176 C${-74 - 62 * k} 118 ${-50 - 20 * k} 92 0 92 C${50 + 20 * k} 92 ${74 + 62 * k} 118 ${70 + 52 * k} 176 C${76 + 58 * k} 236 ${62 + 30 * k} 282 0 282 C${-62 - 30 * k} 282 ${-76 - 58 * k} 236 ${-70 - 52 * k} 176Z" fill="#ff892d" stroke="#241a2c" stroke-width="6"/><path d="M${-60 - 48 * k} 150 Q${-90 - 40 * k} 186 ${-60 - 46 * k} 224 M${60 + 48 * k} 150 Q${90 + 40 * k} 186 ${60 + 46 * k} 224" fill="none" stroke="#ffbc51" stroke-width="8"/></g>`);
 
   const render = (t) => {
-    const shot = shotOf(t), fell = t - B.fall, w = t >= B.fall ? t - DUR : t, movie = shot === 'under' || fell > 0.3;
+    const near = t >= B.movies && t < B.punch - 0.03, shot = shotOf(t), fell = t - B.fall, w = t >= B.fall ? t - DUR : t, movie = shot === 'under' || fell > 0.3;
     const top = shot === 'turn' || shot === 'roll', holed = shot !== 'stand' || fell >= 0;
     back.forEach(([a, b], i) => { a.visible = b.visible = holed === !!i; }); apron.forEach((m) => { m.visible = top; });
     pool.visible = top; film.visible = deep.visible = !top; lip.visible = beam.visible = holed && !top; lip.children[0].visible = shot === 'under' || fell > 0.45 || (shot === 'float' && t < B.real + 0.8);
@@ -119,19 +119,19 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     // pounding the ice from below, also the pose he drifts into after the fall
     const pound = (u, k = 1) => {
       const p = Math.sin(u * 11), a = Math.max(0, p), b = Math.max(0, -p);
-      place(-0.2 + 0.03 * Math.sin(u * 2.1), -1.93 + 0.02 * Math.sin(u * 22), -0.35);
-      gab.draw({...base, view: 0, ...ex('panic'), jaw: 0, width: 15, smile: -0.4, target: [-104, lerp(-84, -158, a * k)], farTarget: [104, lerp(-84, -158, b * k)], gx: 0, gy: -0.55, tilt: 3 * p, hair: 5 * Math.sin(u * 2.4), bounce: 0.1 + 0.05 * Math.sin(u * 3), whisk: 5 * Math.sin(u * 3), walk: 0.55, phase: u * 1.1});
+      const low = 0.06; place(-0.2 + 0.03 * Math.sin(u * 2.1), -1.93 - low + 0.02 * Math.sin(u * 22), -0.35);
+      gab.draw({...base, view: 0, ...ex('panic'), jaw: 0, width: 15, smile: -0.4, target: [-104, lerp(-84, -158 - low / S / UNIT, a * k)], farTarget: [104, lerp(-84, -158 - low / S / UNIT, b * k)], gx: 0, gy: -0.55, tilt: 3 * p, hair: 5 * Math.sin(u * 2.4), bounce: 0.1 + 0.05 * Math.sin(u * 3), whisk: 5 * Math.sin(u * 3), walk: 0.55, phase: u * 1.1});
       const star = (x, y, s) => { const q = proj(pt(x, y)); let d = ''; for (let i = 0; i < 14; i++) { const an = (i / 14) * 6.283 + 0.2, r = (i % 2 ? 26 : 62) * s; d += `${i ? 'L' : 'M'}${q.x + Math.cos(an) * r} ${q.y + Math.sin(an) * r * 0.75} `; } return `<path d="${d}Z" fill="#fff6c4" stroke="#1d1b2e" stroke-width="8" stroke-linejoin="round"/>`; };
-      if (a > 0.86) lines += star(-104, -196, 1); if (b > 0.86) lines += star(104, -196, 1);
+      if (a > 0.86) lines += star(-104, -196 - low / S / UNIT, 1); if (b > 0.86) lines += star(104, -196 - low / S / UNIT, 1);
     };
 
     if (shot === 'under') {
-      const k = sm(t, 0.2, B.real); look(W[0], W[1], W[2] - 0.35 * k, W[3], W[4] - 0.04 * k, 0); pound(w);
+      const k = sm(t, 0.2, B.real), c = sm(t, B.movies, 2.4); if (near) look(-0.15, -0.38, 3.35 - 0.3 * c, -0.15, -0.5 - 0.03 * c, 0); else look(W[0], W[1], W[2] - 0.35 * k, W[3], W[4] - 0.04 * k, 0); pound(w);
     } else if (shot === 'float') {
       const go = easeInOutCubic((t - B.real - 0.35) / 0.75), up = clamp01((t - B.real - 0.95) / 0.85), rise = 1 - Math.pow(1 - up, 3), bob = up >= 1 ? 0.03 * Math.sin((t - B.real) * 3.2) : 0, cam = easeInOutCubic((t - B.real - 0.3) / 1.3);
-      look(lerp(W[0], HX, cam), lerp(W[1], 0.55, cam), lerp(5.6, 5.2, cam), lerp(W[3], HX, cam), lerp(-0.06, 0.16, cam), 0);
+      look(lerp(W[0], HX, cam), lerp(W[1], 0.55, cam), lerp(5.6, 5.2, cam), lerp(W[3], HX, cam), lerp(W[4] - 0.04, 0.16, cam), 0);
       const air = pop(t, B.air - 0.1, 0.45), over = 0.16 * Math.sin(clamp01((t - B.real - 1.45) / 0.6) * Math.PI);
-      place(lerp(-0.2, HX, go), lerp(-1.93, -0.9, rise) + over + bob, lerp(-0.35, -0.17, go));
+      place(lerp(-0.2, HX, go), lerp(-1.99, -0.9, rise) + over + bob, lerp(-0.35, -0.17, go));
       gab.draw({...base, view: lerp(0, 25, inOut(t, B.real + 0.25, B.real + 0.95, 0.2)), ...(t < B.real + 0.25 ? ex('panic') : t < B.air ? ex('doubt', 'panic', sm(t, B.real + 1.3, 0.2)) : ex('panic', 'cool', sm(t, B.air + 0.25, 0.3))), jaw: 0, left: [52 * air + 8, 20 * air, 'fist'], right: [52 * air + 8, 20 * air, 'fist'], gx: t < B.real + 1.1 ? 0.7 : 0, gy: 0, hair: up < 1 ? 5 * Math.sin(t * 2.4) : 0, bounce: up < 1 ? 0.08 : 0, tilt: 3 * Math.sin(t * 3.2), blink: inOut(t, 10.0, 10.08, 0.06) + inOut(t, 11.7, 11.78, 0.06)}, '', puff(air));
     } else if (shot === 'turn') {
       const k = sm(t, B.turn, 3.5), r = easeInOutCubic((t - B.turn - 0.4) / 0.4);
@@ -177,7 +177,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     bub.visible = !top;
     if (!top) { for (let i = 0; i < NB; i++) { const u = (((hash(i * 3.7) + w * (0.2 + hash(i) * 0.22)) % 1) + 1) % 1, mine = i < 16, x = mine ? -0.2 + (i % 2 ? 1 : -1) * (0.36 + 0.2 * hash(i * 5)) : lerp(-1.3, 1.9, hash(i * 5.3)); const show = mine ? (shot === 'under' || fell > 0.6 ? 1 : 0) : 1; M.compose(V.set(x + 0.03 * Math.sin(w * 4 + i), lerp(mine ? -0.75 : -2.7, -0.22, u), 0.03), Q, S1.setScalar(show * (0.012 + hash(i * 9) * 0.026) * Math.min(1, u * 6) * (u > 0.94 ? 0.4 : 1))); bub.setMatrixAt(i, M); } bub.instanceMatrix.needsUpdate = true; }
     fish.visible = shot === 'under' || (shot === 'float' && t < B.real + 1.6) || fell > 0.35;
-    { const drift = shot === 'float' ? 0.5 * sm(t, B.real, 1.6) : 0; fish.position.set(-0.86 - drift + 0.05 * Math.sin(w * 1.3), -1.0 + 0.04 * Math.sin(w * 2.6), 0.0); fish.rotation.y = 0.16 * Math.sin(w * 13); fish.scale.setScalar(0.78); }
+    { const drift = shot === 'float' ? 0.5 * sm(t, B.real, 1.6) : 0; fish.position.set(-0.86 - drift + 0.05 * Math.sin(w * 1.3), -1.0 + 0.04 * Math.sin(w * 2.6), 0.0); fish.rotation.y = 0.16 * Math.sin(w * 13); fish.scale.setScalar(0.78); if (shot === 'under' && t < B.real) fish.position.x += near ? 0.25 * easeInOutCubic((t - B.movies) / 1.1) : 0.25 * (t >= B.punch - 0.03 ? 1 - easeInOutCubic((t - B.punch) / 1.4) : 0); }
     for (let i = 0; i < NF; i++) { const f = (((hash(i) * 5 - t * (0.45 + hash(i * 2) * 0.4)) % 5) + 5) % 5; M.compose(V.set(camera.position.x + (hash(i * 3) - 0.5) * 7 + 0.2 * Math.sin(t + i), f + 0.05, 0.6 - hash(i * 5) * 7), Q, S1.setScalar(1)); flakes.setMatrixAt(i, M); }
     flakes.instanceMatrix.needsUpdate = true;
     renderer.render(scene, camera);
@@ -191,7 +191,7 @@ runSim(DEFAULTS, async ({canvas, cfg}) => {
     h1.style.opacity = hk.f ? clamp01((t - hk.a) / 0.08) : 1;
     h1.style.transform = `scale(${hk.f ? 0.8 + 0.2 * pop(t, hk.a) : 1})`;
     LBL.forEach((l) => {
-      const kk = inOut(t, l.a, l.b, 0.12);
+      const kk = near ? 0 : inOut(t, l.a, l.b, 0.12);
       l.el.style.opacity = kk;
       if (kk <= 0.001) return;
       const p = pop(t, l.a, 0.3), bw = l.el.offsetWidth, bh = l.el.offsetHeight, [x, y] = l.box, a = proj(l.anchor()), lx = Math.max(x + 20, Math.min(x + bw - 20, a.x)), ly = a.y < y ? y : y + bh;
