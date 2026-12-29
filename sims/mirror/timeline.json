@@ -1,0 +1,31 @@
+{
+ "duration": 25.1,
+ "voice": "sims/mirror/narracao-fit.wav",
+ "words": "sims/mirror/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "wrong": 1.95,
+  "isnt": 3.07,
+  "truck": 4.33,
+  "lean": 6.1,
+  "window": 6.96,
+  "turn": 7.55,
+  "until": 8.58,
+  "gone": 9.65,
+  "back": 10.2,
+  "middle": 10.95,
+  "other": 11.98,
+  "now": 13.47,
+  "one": 14.31,
+  "two": 15.31,
+  "three": 15.95,
+  "hide": 17.23,
+  "still": 19.31,
+  "over": 19.9,
+  "dad": 21.07,
+  "who": 21.74,
+  "mirrors": 22.58,
+  "answer": 23.24,
+  "end": 24.38
+ }
+}
