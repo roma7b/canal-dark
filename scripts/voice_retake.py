@@ -35,12 +35,8 @@ def ending(x, ws):
 
 def take(job):
     i, seed, text, stab = job
-    p = {"text": text, "model_id": tts.MODEL, "voice_settings": {**tts.SETTINGS, "stability": stab}, "language_code": tts.LANG, "seed": seed}
-    if i > 0:
-        p["previous_text"] = lines[i - 1]
-    if i + 1 < len(lines):
-        p["next_text"] = lines[i + 1]
-    r = tts.call(p, "mp3_44100_128")
+    p = {"text": text, "model_id": tts.MODEL, "voice_settings": {**tts.SETTINGS, "stability": stab}, "language_code": tts.LANG, "seed": seed, **tts.context(lines, i)}
+    r = tts.call(p, "mp3_44100_128", tts.speaker(lines[i])[0])
     x = dec(["-f", "mp3", "-i", "pipe:0"], base64.b64decode(r["audio_base64"]))
     ws = tts.words_from_alignment(text, r["alignment"])
     return ending(x, ws), x, ws
@@ -48,7 +44,8 @@ def take(job):
 
 parts, out, pos = [], [], 0.0
 starts = [next(w["a"] for w in words if w["line"] == i) for i in range(len(lines))] + [len(audio) / SR]
-for i, line in enumerate(lines):
+for i, raw_line in enumerate(lines):
+    line = tts.speaker(raw_line)[1]
     ws = [{**w, "a": w["a"] - starts[i], "b": w["b"] - starts[i]} for w in words if w["line"] == i]
     x = audio[int(starts[i] * SR):int(starts[i + 1] * SR)]
     if i in todo:

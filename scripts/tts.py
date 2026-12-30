@@ -8,6 +8,9 @@ text-to-speech with-timestamps, and writes <dir>/narracao.mp3 plus
 
 The API key is never read here: the session's network proxy adds it to
 requests for api.elevenlabs.io. Locally, set ELEVEN_API_KEY instead.
+
+A line that starts with a name in capitals ("DAD: Pump the brakes!") is read by that character's voice,
+set in ELEVEN_VOICE_DAD. The name itself is not spoken.
 """
 
 import base64
@@ -37,6 +40,19 @@ def read_text(md):
     return "\n".join(l.strip() for l in m.group(1).strip().splitlines() if l.strip())
 
 
+def speaker(line):
+    """(voice id, text to speak) of a line: "DAD: ..." uses ELEVEN_VOICE_DAD, anything else the narrator."""
+    m = re.match(r"([A-Z]{2,}): (.+)", line)
+    return (os.environ[f"ELEVEN_VOICE_{m.group(1)}"], m.group(2)) if m else (VOICE, line)
+
+
+def context(lines, i):
+    """Neighbouring lines of the same voice, so a character does not continue another one's sentence."""
+    who = speaker(lines[i])[0]
+    near = lambda j: 0 <= j < len(lines) and speaker(lines[j])[0] == who
+    return {k: speaker(lines[j])[1] for k, j in (("previous_text", i - 1), ("next_text", i + 1)) if near(j)}
+
+
 def words_from_alignment(text, al):
     chars, starts, ends = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
     out, cur, line = [], None, 0
@@ -62,9 +78,9 @@ SR = 44100
 GAP = 0.22  # silence between lines, seconds
 
 
-def call(payload, fmt):
+def call(payload, fmt, voice=None):
     cmd = ["curl", "-sS", "-m", "180", "-X", "POST",
-           f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format={fmt}",
+           f"https://api.elevenlabs.io/v1/text-to-speech/{voice or VOICE}/with-timestamps?output_format={fmt}",
            "-H", "Content-Type: application/json", "--data-binary", "@-"]
     if os.environ.get("ELEVEN_API_KEY"):
         cmd[4:4] = ["-H", f"xi-api-key: {os.environ['ELEVEN_API_KEY']}"]
@@ -90,13 +106,10 @@ def main():
     # One request per line, with the neighbouring lines as context: long single
     # generations drift and turn robotic towards the end; short ones stay natural.
     pcm, words = bytearray(), []
-    for i, line in enumerate(lines):
-        payload = {"text": line, "model_id": MODEL, "voice_settings": SETTINGS, "language_code": LANG, "seed": 7}
-        if i > 0:
-            payload["previous_text"] = lines[i - 1]
-        if i + 1 < len(lines):
-            payload["next_text"] = lines[i + 1]
-        data = call(payload, "mp3_44100_128")
+    for i, raw_line in enumerate(lines):
+        voice, line = speaker(raw_line)
+        payload = {"text": line, "model_id": MODEL, "voice_settings": SETTINGS, "language_code": LANG, "seed": 7, **context(lines, i)}
+        data = call(payload, "mp3_44100_128", voice)
         off = len(pcm) / 2 / SR
         for w in words_from_alignment(line, data["alignment"]):
             words.append({**w, "a": round(w["a"] + off, 3), "b": round(w["b"] + off, 3), "line": i})
