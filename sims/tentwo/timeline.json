@@ -1,0 +1,32 @@
+{
+ "duration": 24.47,
+ "voice": "sims/tentwo/narracao-fit.wav",
+ "words": "sims/tentwo/narracao-fit-words.json",
+ "beats": {
+  "hook": 0,
+  "punch": 1.31,
+  "wheel": 3.32,
+  "opens": 5.07,
+  "blink": 6.07,
+  "arms": 7.12,
+  "flying": 8.85,
+  "so": 10.08,
+  "down": 10.71,
+  "nine": 11.34,
+  "three": 11.64,
+  "same": 13.1,
+  "crash": 13.34,
+  "now": 13.98,
+  "bag": 15.68,
+  "job": 16.36,
+  "only": 17.35,
+  "ten": 18.38,
+  "wheel2": 19.37,
+  "chest": 19.93,
+  "dad": 20.82,
+  "learned": 22.15,
+  "airbags": 22.74,
+  "but": 23.25,
+  "end": 24.47
+ }
+}
